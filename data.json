@@ -3,20 +3,20 @@
  "tenis": [
   {
    "id": 1,
-   "nome": "Nike LeBron Witness 2",
-   "tamanho": "",
-   "preco": null,
+   "nome": "Nike LeBron Witness 3",
+   "tamanho": "42",
+   "preco": 200,
    "fotos": [
     "fotos/01-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "Tênis muito bom, porém está soltando a sola, por isso esse preço"
   },
   {
    "id": 2,
    "nome": "Nike Air Zoom G.T. Cut 2",
-   "tamanho": "",
-   "preco": null,
+   "tamanho": "43",
+   "preco": 900,
    "fotos": [
     "fotos/02-1.jpg"
    ],
