@@ -52,6 +52,10 @@
   <div class="box">
     <label>WhatsApp (com 55 + DDD)</label>
     <input type="text" id="whats" inputmode="numeric">
+    <div style="margin-top:12px"><label>Texto padrão de estado</label><input type="text" id="padrao"></div>
+    <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap">
+      <button class="btn" id="todosOn">Marcar em todos</button><button class="btn" id="todosOff">Desmarcar em todos</button>
+    </div>
   </div>
   <div style="display:flex; gap:8px;">
     <button class="btn acc" id="novo">+ Novo tênis</button>
@@ -76,6 +80,7 @@ let dados = null, shaDados = null, sujo = false, alvoFoto = null;
 const novasFotos = {};   // caminho -> base64 (sem prefixo)
 const previews = {};     // caminho -> dataURL para mostrar antes de publicar
 const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function marcar(){ sujo = true; $("status").textContent = "Alterações não publicadas"; $("status").style.color = "#f59e0b"; }
 
@@ -95,6 +100,8 @@ async function carregar(){
     shaDados = f.sha; dados = JSON.parse(unb64(f.content));
     $("setup").classList.add("hide"); $("app").classList.remove("hide"); $("bar").classList.remove("hide");
     $("whats").value = dados.whatsapp || "";
+    dados.textoPadrao = dados.textoPadrao || "Tênis em ótimo estado, usado poucas vezes.";
+    $("padrao").value = dados.textoPadrao;
     render();
   } catch(e){
     $("setup").classList.remove("hide");
@@ -118,12 +125,14 @@ function render(){
         ${t.fotos.map((f, k) => `<div class="foto"><img src="${src(f)}" alt=""><button data-del="${k}" title="Remover foto">×</button>${k ? `<button class="l" data-left="${k}" title="Mover para a esquerda">‹</button>` : ""}</div>`).join("")}
         <div class="add" data-add>+</div>
       </div>
-      <div style="margin-top:10px"><label>Nome</label><input type="text" data-k="nome" value="${t.nome.replace(/"/g, "&quot;")}"></div>
+      <div style="margin-top:10px"><label>Nome</label><input type="text" data-k="nome" value="${esc(t.nome)}"></div>
       <div class="grid">
-        <div><label>Tamanho</label><input type="text" data-k="tamanho" inputmode="decimal" value="${t.tamanho ?? ""}" placeholder="ex: 42"></div>
+        <div><label>Tamanho</label><input type="text" data-k="tamanho" inputmode="decimal" value="${esc(t.tamanho)}" placeholder="ex: 42"></div>
         <div><label>Preço (R$)</label><input type="number" data-k="preco" inputmode="numeric" value="${t.preco ?? ""}" placeholder="vazio = Consulte"></div>
       </div>
-      <div style="margin-top:8px"><label>Descrição (estado, detalhes, acompanha caixa...)</label><textarea data-k="descricao" rows="2" placeholder="ex: usado poucas vezes, com caixa">${(t.descricao || "").replace(/</g, "&lt;")}</textarea></div>
+      <div style="margin-top:8px"><label>Descrição</label><textarea data-k="descricao" rows="2" placeholder="detalhes extras (opcional)">${(t.descricao || "").replace(/</g, "&lt;")}</textarea>
+        <label class="tog" style="margin-top:8px"><input type="checkbox" data-k="otimoEstado" ${t.otimoEstado ? "checked" : ""}> ${esc(dados.textoPadrao)}</label>
+        <label class="tog" style="margin-top:6px"><input type="checkbox" data-k="caixa" ${t.caixa ? "checked" : ""}> Acompanha caixa original</label></div>
       <div style="margin-top:10px; text-align:right"><button class="btn red" data-remover>Excluir tênis</button></div>
     </div>`;
   }).join("");
@@ -132,7 +141,8 @@ function render(){
 $("lista").addEventListener("input", e => {
   const el = e.target, k = el.dataset.k; if (!k) return;
   const t = dados.tenis[el.closest(".item").dataset.i];
-  if (k === "vendido") { t.vendido = el.checked; el.closest(".item").classList.toggle("vendido", el.checked); }
+  if (k === "otimoEstado" || k === "caixa") t[k] = el.checked;
+  else if (k === "vendido") { t.vendido = el.checked; el.closest(".item").classList.toggle("vendido", el.checked); }
   else if (k === "preco") t.preco = el.value === "" ? null : Number(el.value);
   else t[k] = k === "descricao" ? el.value : el.value.trim();
   marcar();
@@ -178,10 +188,13 @@ $("arquivo").addEventListener("change", async e => {
 
 $("novo").onclick = () => {
   const id = Math.max(0, ...dados.tenis.map(t => t.id)) + 1;
-  dados.tenis.unshift({ id, nome: "Novo tênis", tamanho: "", descricao: "", preco: null, fotos: [], vendido: false });
+  dados.tenis.unshift({ id, nome: "Novo tênis", tamanho: "", descricao: "", otimoEstado: true, caixa: false, preco: null, fotos: [], vendido: false });
   $("busca").value = ""; marcar(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
 };
 $("busca").oninput = render;
+$("padrao").onchange = e => { dados.textoPadrao = e.target.value.trim(); marcar(); render(); };
+$("todosOn").onclick = () => { dados.tenis.forEach(t => t.otimoEstado = true); marcar(); render(); };
+$("todosOff").onclick = () => { dados.tenis.forEach(t => t.otimoEstado = false); marcar(); render(); };
 $("whats").oninput = e => { dados.whatsapp = e.target.value.replace(/\D/g, ""); marcar(); };
 
 $("publicar").onclick = async () => {

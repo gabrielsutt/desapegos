@@ -55,7 +55,8 @@
 <div class="zoom" id="zoom"><img alt=""></div>
 
 <script>
-let WHATSAPP = "", TENIS = [];
+let WHATSAPP = "", TENIS = [], PADRAO = "";
+const descricao = t => [t.otimoEstado && PADRAO, t.caixa && "Acompanha caixa original.", t.descricao].filter(Boolean).join("\n");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
@@ -91,7 +92,7 @@ function render(){
       </div>
       <div class="info">
         <div class="nome">${esc(t.nome)}</div>
-        ${t.descricao?`<div class="desc">${esc(t.descricao)}</div>`:""}
+        ${(d=>d?`<div class="desc">${esc(d)}</div>`:"")(descricao(t))}
         <div class="meta">
           <span class="tam">${t.tamanho?"Nº "+t.tamanho:"Tam. a consultar"}</span>
           <span class="preco">${t.preco?brl(t.preco):"Consulte"}</span>
@@ -106,7 +107,7 @@ function render(){
   el.querySelectorAll(".fotos img").forEach(img=>img.onclick=()=>{ const z=document.getElementById("zoom"); z.querySelector("img").src=img.src; z.classList.add("on"); });
 }
 document.getElementById("zoom").onclick = e => e.currentTarget.classList.remove("on");
-fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{ WHATSAPP=d.whatsapp; TENIS=d.tenis; filtros(); render(); });
+fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{ WHATSAPP=d.whatsapp; TENIS=d.tenis; PADRAO=d.textoPadrao||"Tênis em ótimo estado, usado poucas vezes."; filtros(); render(); });
 </script>
 </body>
 </html>

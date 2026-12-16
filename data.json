@@ -10,7 +10,9 @@
     "fotos/01-1.jpg"
    ],
    "vendido": false,
-   "descricao": "Tênis muito bom, porém está soltando a sola, por isso esse preço"
+   "descricao": "Tênis muito bom, porém está soltando a sola, por isso esse preço",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 2,
@@ -21,7 +23,9 @@
     "fotos/02-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 3,
@@ -32,7 +36,9 @@
     "fotos/03-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 4,
@@ -43,7 +49,9 @@
     "fotos/04-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 5,
@@ -54,7 +62,9 @@
     "fotos/05-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 6,
@@ -65,7 +75,9 @@
     "fotos/06-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 7,
@@ -76,7 +88,9 @@
     "fotos/07-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 8,
@@ -87,7 +101,9 @@
     "fotos/08-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 9,
@@ -98,7 +114,9 @@
     "fotos/09-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 10,
@@ -109,7 +127,9 @@
     "fotos/10-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 11,
@@ -120,7 +140,9 @@
     "fotos/11-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 12,
@@ -131,7 +153,9 @@
     "fotos/12-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 13,
@@ -142,7 +166,9 @@
     "fotos/13-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 14,
@@ -153,7 +179,9 @@
     "fotos/14-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 15,
@@ -164,7 +192,9 @@
     "fotos/15-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 16,
@@ -175,7 +205,9 @@
     "fotos/16-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 17,
@@ -186,7 +218,9 @@
     "fotos/17-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 18,
@@ -197,7 +231,9 @@
     "fotos/18-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 19,
@@ -208,7 +244,9 @@
     "fotos/19-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 20,
@@ -219,7 +257,9 @@
     "fotos/20-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 21,
@@ -230,7 +270,9 @@
     "fotos/21-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 22,
@@ -241,7 +283,9 @@
     "fotos/22-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 23,
@@ -252,7 +296,9 @@
     "fotos/23-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 24,
@@ -263,7 +309,9 @@
     "fotos/24-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 25,
@@ -274,7 +322,9 @@
     "fotos/25-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 26,
@@ -285,7 +335,9 @@
     "fotos/26-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 27,
@@ -296,7 +348,9 @@
     "fotos/27-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 28,
@@ -307,7 +361,9 @@
     "fotos/28-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 29,
@@ -318,7 +374,9 @@
     "fotos/29-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 30,
@@ -329,7 +387,9 @@
     "fotos/30-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 31,
@@ -340,7 +400,9 @@
     "fotos/31-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 32,
@@ -351,7 +413,9 @@
     "fotos/32-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 33,
@@ -362,7 +426,9 @@
     "fotos/33-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 34,
@@ -373,7 +439,9 @@
     "fotos/34-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   },
   {
    "id": 35,
@@ -384,7 +452,10 @@
     "fotos/35-1.jpg"
    ],
    "vendido": false,
-   "descricao": ""
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false
   }
- ]
+ ],
+ "textoPadrao": "Tênis em ótimo estado, usado poucas vezes."
 }
