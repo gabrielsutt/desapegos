@@ -156,7 +156,7 @@
   },
   {
    "id": 10,
-   "nome": "Nike LeBron 21 (multicolor)",
+   "nome": "Nike LeBron 21 multicolor",
    "tamanho": "43",
    "preco": 900,
    "fotos": [
@@ -173,7 +173,7 @@
   },
   {
    "id": 11,
-   "nome": "adidas AE 1 Low \"Nick's Gift\"",
+   "nome": "Adidas AE 1 Low \"Nick's Gift\"",
    "tamanho": "43",
    "preco": 1000,
    "fotos": [
@@ -190,9 +190,9 @@
   },
   {
    "id": 12,
-   "nome": "BAPE x adidas Dame 9 \"Black Scarlet\"",
+   "nome": "BAPE x Adidas Dame 9 \"Black Scarlet”",
    "tamanho": "44",
-   "preco": null,
+   "preco": 1200,
    "fotos": [
     "fotos/12-1.jpg"
    ],
@@ -219,7 +219,7 @@
    "caixa": false,
    "sobre": "",
    "defeito": false,
-   "interesse": false,
+   "interesse": true,
    "relevancia": 4
   },
   {
@@ -389,7 +389,7 @@
    "caixa": false,
    "sobre": "Volta aos anos 80. A linha Dunk High 1985 recria o formato original do Dunk, e essa versão ganhou o efeito acid wash, o mesmo das calças jeans lavadas da época. Vermelho manchado com marrom e sola amarela, bem vintage.",
    "defeito": false,
-   "interesse": false,
+   "interesse": true,
    "relevancia": 7
   },
   {
@@ -498,7 +498,7 @@
    "id": 30,
    "nome": "Concepts x Nike SB Dunk Low \"Orange Lobster\"",
    "tamanho": "42",
-   "preco": 1500,
+   "preco": 1450,
    "fotos": [
     "fotos/30-1.jpg"
    ],
