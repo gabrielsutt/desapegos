@@ -27,6 +27,7 @@
   .dots { position:absolute; bottom:8px; left:0; right:0; display:flex; justify-content:center; gap:5px; pointer-events:none; }
   .dots i { width:6px; height:6px; border-radius:50%; background:#fff8; }
   .dots i.on { background:#fff; }
+  .ntam { position:absolute; left:8px; bottom:8px; background:#000; color:#fff; font-size:12px; font-weight:700; line-height:1; padding:4px 7px; border-radius:6px; pointer-events:none; }
   .selo { position:absolute; top:10px; left:10px; background:#ef4444; color:#fff; font-weight:700; font-size:12px; padding:4px 10px; border-radius:999px; }
   .info { padding:12px; display:flex; flex-direction:column; gap:6px; flex:1; }
   .nome { font-weight:650; font-size:15px; line-height:1.25; }
@@ -91,6 +92,7 @@ function render(){
         <div class="fotos">${t.fotos.map(f=>`<img src="${f}" alt="${esc(t.nome)}" loading="lazy">`).join("")}</div>
         ${t.fotos.length>1?`<div class="dots">${t.fotos.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join("")}</div>`:""}
         ${t.vendido?'<span class="selo">VENDIDO</span>':""}
+        ${t.tamanho?`<span class="ntam">${esc(t.tamanho)}</span>`:""}
       </div>
       <div class="info">
         <div class="nome">${esc(t.nome)}</div>
