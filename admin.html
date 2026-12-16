@@ -76,7 +76,7 @@
 <script>
 const REPO = "gabrielsutt/desapegos", BRANCH = "main", API = "https://api.github.com/repos/" + REPO + "/contents/";
 let token = localStorage.getItem("gh_token_desapegos") || "";
-let dados = null, shaDados = null, sujo = false, alvoFoto = null;
+let dados = null, shaDados = null, shaCarregado = null, sujo = false, alvoFoto = null;
 const novasFotos = {};   // caminho -> base64 (sem prefixo)
 const previews = {};     // caminho -> dataURL para mostrar antes de publicar
 const $ = id => document.getElementById(id);
@@ -97,7 +97,7 @@ const unb64 = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ""))));
 async function carregar(){
   try {
     const f = await gh("data.json");
-    shaDados = f.sha; dados = JSON.parse(unb64(f.content));
+    shaDados = shaCarregado = f.sha; dados = JSON.parse(unb64(f.content));
     $("setup").classList.add("hide"); $("app").classList.remove("hide"); $("bar").classList.remove("hide");
     $("whats").value = dados.whatsapp || "";
     dados.textoPadrao = dados.textoPadrao || "Tênis em ótimo estado, usado poucas vezes.";
@@ -211,9 +211,16 @@ $("publicar").onclick = async () => {
       delete novasFotos[p];
     }
     $("status").textContent = "Salvando dados...";
-    const atual = await gh("data.json"); shaDados = atual.sha;
+    const atual = await gh("data.json");
+    if (atual.sha !== shaCarregado) {
+      $("status").textContent = "O catálogo foi alterado em outro lugar. Recarregue a página e refaça a última mudança.";
+      $("status").style.color = "#ef4444"; btn.disabled = false;
+      if (confirm("O catálogo foi atualizado em outro lugar depois que você abriu este painel.\nPublicar agora apagaria essas mudanças.\n\nRecarregar o painel agora? (sua última edição não salva será perdida)")) { sujo = false; location.reload(); }
+      return;
+    }
+    shaDados = atual.sha;
     const r = await gh("data.json", { method: "PUT", body: JSON.stringify({ message: "Atualiza catálogo", content: b64(JSON.stringify(dados, null, 1)), sha: shaDados, branch: BRANCH }) });
-    shaDados = r.content.sha; sujo = false;
+    shaDados = shaCarregado = r.content.sha; sujo = false;
     $("status").textContent = "Publicado! O site atualiza em 1 a 2 min."; $("status").style.color = "#25d366";
   } catch(e){
     $("status").textContent = "Erro ao publicar: " + e.message; $("status").style.color = "#ef4444";
