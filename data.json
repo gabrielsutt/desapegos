@@ -409,7 +409,7 @@
    "fotos": [
     "fotos/26-1.jpg"
    ],
-   "vendido": false,
+   "vendido": true,
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
