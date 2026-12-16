@@ -133,7 +133,8 @@ function render(){
       <div style="margin-top:8px"><label>Sobre o tênis (modelo, edição, história)</label><textarea data-k="sobre" rows="3" placeholder="ex: edição especial, collab, história do modelo">${esc(t.sobre)}</textarea></div>
       <div style="margin-top:8px"><label>Estado do tênis</label><textarea data-k="descricao" rows="2" placeholder="detalhes extras (opcional)">${(t.descricao || "").replace(/</g, "&lt;")}</textarea>
         <label class="tog" style="margin-top:8px"><input type="checkbox" data-k="otimoEstado" ${t.otimoEstado ? "checked" : ""}> ${esc(dados.textoPadrao)}</label>
-        <label class="tog" style="margin-top:6px"><input type="checkbox" data-k="caixa" ${t.caixa ? "checked" : ""}> Acompanha caixa original</label></div>
+        <label class="tog" style="margin-top:6px"><input type="checkbox" data-k="caixa" ${t.caixa ? "checked" : ""}> Acompanha caixa original</label>
+        <label class="tog" style="margin-top:6px; color:#f59e0b"><input type="checkbox" data-k="defeito" ${t.defeito ? "checked" : ""} style="accent-color:#f59e0b"> Tem defeito (vai pra seção "Com defeito")</label></div>
       <div style="margin-top:10px; text-align:right"><button class="btn red" data-remover>Excluir tênis</button></div>
     </div>`;
   }).join("");
@@ -142,7 +143,8 @@ function render(){
 $("lista").addEventListener("input", e => {
   const el = e.target, k = el.dataset.k; if (!k) return;
   const t = dados.tenis[el.closest(".item").dataset.i];
-  if (k === "otimoEstado" || k === "caixa") t[k] = el.checked;
+  if (k === "defeito") { t.defeito = el.checked; if (el.checked && t.otimoEstado) { t.otimoEstado = false; marcar(); render(); return; } }
+  else if (k === "otimoEstado" || k === "caixa") t[k] = el.checked;
   else if (k === "vendido") { t.vendido = el.checked; el.closest(".item").classList.toggle("vendido", el.checked); }
   else if (k === "preco") t.preco = el.value === "" ? null : Number(el.value);
   else t[k] = (k === "descricao" || k === "sobre") ? el.value : el.value.trim();

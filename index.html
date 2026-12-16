@@ -27,6 +27,10 @@
   .capa img { width:100%; height:100%; object-fit:cover; display:block; }
   .ntam { position:absolute; left:6px; bottom:6px; background:#000; color:#fff; font-size:11px; font-weight:700; line-height:1; padding:4px 6px; border-radius:5px; }
   .nfotos { position:absolute; right:6px; bottom:6px; background:#000a; color:#fff; font-size:11px; line-height:1; padding:4px 6px; border-radius:5px; }
+  .secao { grid-column:1/-1; margin:26px 4px 4px; padding-top:18px; border-top:1px solid var(--line); }
+  .secao h2 { font-size:20px; color:#f59e0b; }
+  .secao p { color:var(--mute); font-size:13px; margin-top:4px; line-height:1.45; }
+  .selo.def { background:#f59e0b; color:#1a1300; }
   .selo { position:absolute; top:8px; left:8px; background:#ef4444; color:#fff; font-weight:700; font-size:11px; padding:3px 8px; border-radius:999px; }
   .info { padding:9px 10px 10px; display:flex; flex-direction:column; gap:3px; flex:1; }
   .nome { font-weight:650; font-size:14px; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
@@ -105,19 +109,13 @@ function filtros(){
   nav.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ filtro=b.dataset.t; filtros(); render(); });
 }
 
-function render(){
-  const lista = TENIS.filter(t => t.fotos.length || t.nome)
-                     .filter(t => filtro=="Todos" || String(t.tamanho)==filtro)
-                     .sort((a,b)=>a.vendido-b.vendido);
-  const el = document.getElementById("lista");
-  if (!lista.length) { el.innerHTML = '<p class="vazio">Nada nesse tamanho por enquanto.</p>'; return; }
-  el.innerHTML = lista.map(t=>`
+function cardHTML(t){ return `
     <div class="card ${t.vendido?'vendido':''}" data-id="${t.id}" role="button" tabindex="0">
       <div class="capa">
         ${t.fotos[0]?`<img src="${esc(t.fotos[0])}" alt="${esc(t.nome)}" loading="lazy">`:""}
         ${t.tamanho?`<span class="ntam">${esc(t.tamanho)}</span>`:""}
         ${t.fotos.length>1?`<span class="nfotos">${t.fotos.length} fotos</span>`:""}
-        ${t.vendido?'<span class="selo">VENDIDO</span>':""}
+        ${t.vendido?'<span class="selo">VENDIDO</span>':(t.defeito?'<span class="selo def">COM DEFEITO</span>':"")}
       </div>
       <div class="info">
         <div class="nome">${esc(t.nome)}</div>
@@ -128,7 +126,15 @@ function render(){
           ${t.vendido?"":`<a class="zapmini" href="${linkZap(t)}" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">${zap}</a>`}
         </div>
       </div>
-    </div>`).join("");
+    </div>`; }
+function render(){
+  const base = TENIS.filter(t => filtro=="Todos" || String(t.tamanho)==filtro).sort((a,b)=>a.vendido-b.vendido);
+  const bons = base.filter(t => !t.defeito), ruins = base.filter(t => t.defeito);
+  const el = document.getElementById("lista");
+  if (!base.length) { el.innerHTML = '<p class="vazio">Nada nesse tamanho por enquanto.</p>'; return; }
+  el.innerHTML = bons.map(cardHTML).join("") + (ruins.length ? `
+    <div class="secao"><h2>Com defeito</h2><p>Tênis com algum problema (ex.: sola descolando), por isso o preço mais baixo. O defeito está descrito em cada um. Ótimos pra quem conserta ou quer um par pra usar sem dó.</p></div>
+    ${ruins.map(cardHTML).join("")}` : "");
 }
 
 function abrir(id, empurrar = true){
