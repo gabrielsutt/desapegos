@@ -17,8 +17,7 @@
   .insta svg { width:18px; height:18px; }
   header p { color:var(--mute); margin-top:10px; font-size:14px; line-height:1.45; max-width:460px; }
   .barra { max-width:1100px; margin:0 auto; padding:14px 12px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
-  .btn-filtros { display:inline-flex; align-items:center; gap:7px; background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:999px; padding:8px 14px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
-  .btn-filtros svg { width:16px; height:16px; }
+  .btn-filtros { font-family:inherit; }
   .btn-filtros .seta-f { transition:transform .2s; }
   .btn-filtros[aria-expanded=true] .seta-f { transform:rotate(180deg); }
   .qtd:empty { display:none; }
@@ -36,7 +35,11 @@
   .chip { flex:none; border:1px solid var(--line); background:transparent; color:var(--txt); padding:7px 13px; border-radius:999px; font-size:14px; cursor:pointer; }
   .chip.on { background:var(--txt); color:var(--bg); border-color:var(--txt); }
 
-  .barra select { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:999px; padding:7px 30px 7px 12px; font:inherit; font-size:14px; appearance:none; -webkit-appearance:none; background-image:linear-gradient(45deg,transparent 50%,#a1a1aa 50%),linear-gradient(135deg,#a1a1aa 50%,transparent 50%); background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%; background-size:5px 5px; background-repeat:no-repeat; cursor:pointer; }
+  .btn-filtros, .ordem-wrap { height:38px; display:inline-flex; align-items:center; gap:7px; background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:999px; padding:0 14px; font-size:14px; font-weight:600; cursor:pointer; }
+  .ordem-wrap { position:relative; }
+  .ordem-wrap svg, .btn-filtros svg { width:16px; height:16px; flex:none; }
+  .ordem-wrap select { appearance:none; -webkit-appearance:none; background:transparent; border:0; color:inherit; font:inherit; font-weight:600; cursor:pointer; padding:0; outline:none; }
+  .ordem-wrap select option { background:var(--card); color:var(--txt); }
   main { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:10px; padding:4px 12px 36px; max-width:1100px; margin:0 auto; }
   @media (max-width:560px){ main { grid-template-columns:1fr 1fr; gap:8px; padding:4px 8px 36px; } }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; cursor:pointer; text-align:left; color:inherit; font:inherit; display:flex; flex-direction:column; }
@@ -111,11 +114,15 @@
     Filtros <span class="qtd" id="qtdFiltros"></span>
     <svg class="seta-f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
   </button>
+  <label class="ordem-wrap">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/></svg>
   <select id="ordem" aria-label="Ordenar por">
     <option value="relevancia">Mais relevantes</option>
     <option value="menor">Menor preço</option>
     <option value="maior">Maior preço</option>
   </select>
+  <svg class="seta-f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+  </label>
 </div>
 <div class="painel" id="painel"></div>
 <main id="lista"></main>
