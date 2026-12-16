@@ -32,22 +32,22 @@
   {
    "id": 3,
    "nome": "Puma MB.03 LaFrancé FOREVER.RARE",
-   "tamanho": "",
-   "preco": null,
+   "tamanho": "42",
+   "preco": 900,
    "fotos": [
     "fotos/03-1.jpg"
    ],
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false,
+   "caixa": true,
    "sobre": "Edição especial LaFrancé x Puma, collab com a marca de roupas do próprio LaMelo Ball. Colorway \"FOREVER.RARE\": verde fluorescente com estampa de flor-de-lis em preto, marcas de garra alienígena e sola \"slime\". Lançado em outubro de 2023 e esgotado no site da Puma."
   },
   {
    "id": 4,
-   "nome": "adidas AE 1 Low \"3SSB\"",
-   "tamanho": "",
-   "preco": null,
+   "nome": "adidas AE 1",
+   "tamanho": "43",
+   "preco": 1000,
    "fotos": [
     "fotos/04-1.jpg"
    ],
@@ -55,17 +55,17 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Tênis assinatura do Anthony Edwards (Timberwolves). A colorway \"3SSB\" nasceu como PE (exclusiva de jogador) para os atletas do 3SSB, o circuito de base de basquete da adidas, e só depois foi lançada ao público, em abril de 2025. Cabedal tie-dye em tons pastel com a \"asa\" em colmeia rosa e laranja."
+   "sobre": "Primeiro tênis assinatura do Anthony Edwards (Timberwolves) pela adidas, com o cabedal em colmeia que virou marca registrada do modelo."
   },
   {
    "id": 5,
    "nome": "Nike LeBron 19 (preto/vermelho)",
-   "tamanho": "",
-   "preco": null,
+   "tamanho": "41",
+   "preco": 600,
    "fotos": [
     "fotos/05-1.jpg"
    ],
-   "vendido": false,
+   "vendido": true,
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
