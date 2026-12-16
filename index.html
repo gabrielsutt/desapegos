@@ -16,13 +16,27 @@
   .insta { display:inline-flex; align-items:center; gap:7px; margin-top:12px; padding:7px 13px 7px 10px; border:1px solid var(--line); border-radius:999px; color:var(--txt); text-decoration:none; font-size:14px; font-weight:600; }
   .insta svg { width:18px; height:18px; }
   header p { color:var(--mute); margin-top:10px; font-size:14px; line-height:1.45; max-width:460px; }
-  .filtros { display:flex; gap:8px; overflow-x:auto; padding:12px 16px; max-width:1100px; margin:0 auto; scrollbar-width:none; }
-  .filtros::-webkit-scrollbar { display:none; }
+  .barra { max-width:1100px; margin:0 auto; padding:14px 12px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .btn-filtros { display:inline-flex; align-items:center; gap:7px; background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:999px; padding:8px 14px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+  .btn-filtros svg { width:16px; height:16px; }
+  .btn-filtros .seta-f { transition:transform .2s; }
+  .btn-filtros[aria-expanded=true] .seta-f { transform:rotate(180deg); }
+  .qtd:empty { display:none; }
+  .qtd { background:var(--acc); color:#06210f; font-size:11px; font-weight:800; min-width:18px; height:18px; border-radius:9px; display:inline-flex; align-items:center; justify-content:center; padding:0 5px; }
+  .painel { max-width:1100px; margin:0 auto 10px; padding:0 12px; display:none; }
+  .painel.on { display:block; }
+  .grupo { background:var(--card); border:1px solid var(--line); border-radius:14px; margin-bottom:8px; overflow:hidden; }
+  .grupo-cab { width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; background:none; border:0; color:var(--txt); font:inherit; font-size:15px; font-weight:600; padding:13px 14px; cursor:pointer; text-align:left; }
+  .grupo-cab small { color:var(--mute); font-weight:400; font-size:13px; margin-left:auto; }
+  .grupo-cab svg { width:16px; height:16px; flex:none; transition:transform .2s; color:var(--mute); }
+  .grupo.aberto .grupo-cab svg { transform:rotate(180deg); }
+  .grupo-corpo { display:none; flex-wrap:wrap; gap:8px; padding:0 14px 14px; }
+  .grupo.aberto .grupo-corpo { display:flex; }
+  .limpar { background:none; border:0; color:var(--acc); font:inherit; font-size:14px; cursor:pointer; padding:4px 2px 8px; }
   .chip { flex:none; border:1px solid var(--line); background:transparent; color:var(--txt); padding:7px 13px; border-radius:999px; font-size:14px; cursor:pointer; }
   .chip.on { background:var(--txt); color:var(--bg); border-color:var(--txt); }
 
-  .ordem { max-width:1100px; margin:0 auto; padding:0 16px 10px; display:flex; align-items:center; justify-content:flex-end; gap:8px; font-size:13px; color:var(--mute); }
-  .ordem select { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:999px; padding:7px 30px 7px 12px; font:inherit; font-size:14px; appearance:none; -webkit-appearance:none; background-image:linear-gradient(45deg,transparent 50%,#a1a1aa 50%),linear-gradient(135deg,#a1a1aa 50%,transparent 50%); background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%; background-size:5px 5px; background-repeat:no-repeat; cursor:pointer; }
+  .barra select { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:999px; padding:7px 30px 7px 12px; font:inherit; font-size:14px; appearance:none; -webkit-appearance:none; background-image:linear-gradient(45deg,transparent 50%,#a1a1aa 50%),linear-gradient(135deg,#a1a1aa 50%,transparent 50%); background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%; background-size:5px 5px; background-repeat:no-repeat; cursor:pointer; }
   main { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:10px; padding:4px 12px 36px; max-width:1100px; margin:0 auto; }
   @media (max-width:560px){ main { grid-template-columns:1fr 1fr; gap:8px; padding:4px 8px 36px; } }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; cursor:pointer; text-align:left; color:inherit; font:inherit; display:flex; flex-direction:column; }
@@ -36,7 +50,6 @@
   .secao h2 { font-size:20px; color:#f59e0b; }
   .secao p { color:var(--mute); font-size:13px; margin-top:4px; line-height:1.45; }
   .chip.def.on { background:#f59e0b; border-color:#f59e0b; color:#1a1300; }
-  .filtros .div { flex:none; width:1px; background:var(--line); margin:4px 2px; }
   .secao.topo { margin-top:4px; padding-top:0; border-top:0; }
   .quente { position:absolute; top:8px; right:8px; background:#000c; color:#fff; font-size:11px; font-weight:700; padding:4px 8px; border-radius:999px; border:1px solid #f97316; }
   .aviso { background:#f9731622; border:1px solid #f9731666; color:#fdba74; border-radius:10px; padding:9px 12px; font-size:14px; margin-bottom:14px; }
@@ -92,15 +105,19 @@
     @gabrieloliveirashz
   </a>
 </header>
-<nav class="filtros" id="filtros"></nav>
-<div class="ordem">
-  <label for="ordem">Ordenar por</label>
-  <select id="ordem">
-    <option value="padrao">Destaques</option>
+<div class="barra">
+  <button class="btn-filtros" id="btnFiltros" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+    Filtros <span class="qtd" id="qtdFiltros"></span>
+    <svg class="seta-f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <select id="ordem" aria-label="Ordenar por">
+    <option value="relevancia">Mais relevantes</option>
     <option value="menor">Menor preço</option>
     <option value="maior">Maior preço</option>
   </select>
 </div>
+<div class="painel" id="painel"></div>
 <main id="lista"></main>
 <footer>Combinamos entrega ou envio pelo WhatsApp · <a href="https://instagram.com/gabrieloliveirashz" target="_blank" rel="noopener" style="color:var(--mute)">@gabrieloliveirashz</a></footer>
 
@@ -109,7 +126,7 @@
 </div>
 
 <script>
-let WHATSAPP = "", TENIS = [], PADRAO = "", filtro = "Todos", cond = "todos", ordem = "padrao";
+let WHATSAPP = "", TENIS = [], PADRAO = "", filtro = "Todos", cond = "todos", ordem = "relevancia";
 const porPreco = (a, b) => { if (!a.preco && !b.preco) return 0; if (!a.preco) return 1; if (!b.preco) return -1; return ordem === "menor" ? a.preco - b.preco : b.preco - a.preco; };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const brl = v => Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
@@ -124,17 +141,35 @@ function linkZap(t){
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m + ". Ainda está disponível?")}`;
 }
 
+const abertos = { tam:false, cond:false };
+const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>';
 function filtros(){
   const tams = [...new Set(TENIS.filter(t=>t.tamanho).map(t=>String(t.tamanho)))].sort((a,b)=>parseFloat(a)-parseFloat(b));
   const temDef = TENIS.some(t => t.defeito);
-  const nav = document.getElementById("filtros");
-  nav.innerHTML = ["Todos",...tams].map(x=>`<button class="chip ${x==filtro?'on':''}" data-t="${esc(x)}">${x=="Todos"?"Todos os tamanhos":"Nº "+esc(x)}</button>`).join("")
-    + (temDef ? `<span class="div"></span>
-      <button class="chip ${cond=='ok'?'on':''}" data-c="ok">Em bom estado</button>
-      <button class="chip def ${cond=='defeito'?'on':''}" data-c="defeito">Com defeito</button>` : "");
-  nav.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ filtro=b.dataset.t; filtros(); render(); });
-  nav.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ cond = cond==b.dataset.c ? "todos" : b.dataset.c; filtros(); render(); });
+  const nomeCond = { todos:"Todas", ok:"Em bom estado", defeito:"Com defeito" };
+  const ativos = (filtro!="Todos") + (cond!="todos");
+  document.getElementById("qtdFiltros").textContent = ativos || "";
+  document.getElementById("painel").innerHTML = `
+    <div class="grupo ${abertos.tam?'aberto':''}" data-g="tam">
+      <button class="grupo-cab">Tamanho <small>${filtro=="Todos"?"Todos":"Nº "+esc(filtro)}</small>${chev}</button>
+      <div class="grupo-corpo">${["Todos",...tams].map(x=>`<button class="chip ${x==filtro?'on':''}" data-t="${esc(x)}">${x=="Todos"?"Todos":"Nº "+esc(x)}</button>`).join("")}</div>
+    </div>
+    ${temDef?`<div class="grupo ${abertos.cond?'aberto':''}" data-g="cond">
+      <button class="grupo-cab">Condição <small>${nomeCond[cond]}</small>${chev}</button>
+      <div class="grupo-corpo">
+        <button class="chip ${cond=='todos'?'on':''}" data-c="todos">Todas</button>
+        <button class="chip ${cond=='ok'?'on':''}" data-c="ok">Em bom estado</button>
+        <button class="chip def ${cond=='defeito'?'on':''}" data-c="defeito">Com defeito</button>
+      </div>
+    </div>`:""}
+    ${ativos?'<button class="limpar" id="limpar">Limpar filtros</button>':""}`;
+  const p = document.getElementById("painel");
+  p.querySelectorAll(".grupo-cab").forEach(b=>b.onclick=()=>{ const g=b.parentElement.dataset.g; abertos[g]=!abertos[g]; filtros(); });
+  p.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ filtro=b.dataset.t; filtros(); render(); });
+  p.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ cond=b.dataset.c; filtros(); render(); });
+  const l = document.getElementById("limpar"); if (l) l.onclick=()=>{ filtro="Todos"; cond="todos"; filtros(); render(); };
 }
+document.getElementById("btnFiltros").onclick = e => { const p=document.getElementById("painel"); const on=p.classList.toggle("on"); e.currentTarget.setAttribute("aria-expanded", on); };
 
 function cardHTML(t){ return `
     <div class="card ${t.vendido?'vendido':''}" data-id="${t.id}" role="button" tabindex="0">
@@ -156,7 +191,7 @@ function cardHTML(t){ return `
       </div>
     </div>`; }
 function render(){
-  const base = TENIS.filter(t => filtro=="Todos" || String(t.tamanho)==filtro).filter(t => cond=="todos" || (cond=="defeito" ? t.defeito : !t.defeito)).sort((a,b)=> (a.vendido-b.vendido) || (ordem=="padrao" ? 0 : porPreco(a,b)));
+  const base = TENIS.filter(t => filtro=="Todos" || String(t.tamanho)==filtro).filter(t => cond=="todos" || (cond=="defeito" ? t.defeito : !t.defeito)).sort((a,b)=> (a.vendido-b.vendido) || (ordem=="relevancia" ? (b.relevancia||0)-(a.relevancia||0) : porPreco(a,b)));
   const bons = base.filter(t => !t.defeito), ruins = base.filter(t => t.defeito);
   const el = document.getElementById("lista");
   if (!base.length) { el.innerHTML = '<p class="vazio">Nada nesse tamanho por enquanto.</p>'; return; }

@@ -131,6 +131,7 @@ function render(){
       <div style="margin-top:10px"><label>Nome</label><input type="text" data-k="nome" value="${esc(t.nome)}"></div>
       <div class="grid">
         <div><label>Tamanho</label><input type="text" data-k="tamanho" inputmode="decimal" value="${esc(t.tamanho)}" placeholder="ex: 42"></div>
+        <div><label>Relevância no mercado (1 a 10)</label><input type="number" data-k="relevancia" min="1" max="10" inputmode="numeric" value="${t.relevancia ?? 5}"></div>
         <div><label>Preço (R$)</label><input type="number" data-k="preco" inputmode="numeric" value="${t.preco ?? ""}" placeholder="vazio = Consulte"></div>
       </div>
       <div style="margin-top:8px"><label>Sobre o tênis (modelo, edição, história)</label><textarea data-k="sobre" rows="3" placeholder="ex: edição especial, collab, história do modelo">${esc(t.sobre)}</textarea></div>
@@ -150,6 +151,7 @@ $("lista").addEventListener("input", e => {
   else if (k === "otimoEstado" || k === "caixa" || k === "interesse") t[k] = el.checked;
   else if (k === "vendido") { t.vendido = el.checked; el.closest(".item").classList.toggle("vendido", el.checked); }
   else if (k === "preco") t.preco = el.value === "" ? null : Number(el.value);
+  else if (k === "relevancia") t.relevancia = Math.max(1, Math.min(10, Number(el.value) || 5));
   else t[k] = (k === "descricao" || k === "sobre") ? el.value : el.value.trim();
   marcar();
 });
@@ -194,7 +196,7 @@ $("arquivo").addEventListener("change", async e => {
 
 $("novo").onclick = () => {
   const id = Math.max(0, ...dados.tenis.map(t => t.id)) + 1;
-  dados.tenis.unshift({ id, nome: "Novo tênis", tamanho: "", sobre: "", descricao: "", otimoEstado: true, caixa: false, preco: null, fotos: [], vendido: false });
+  dados.tenis.unshift({ id, nome: "Novo tênis", tamanho: "", sobre: "", descricao: "", otimoEstado: true, caixa: false, relevancia: 5, preco: null, fotos: [], vendido: false });
   $("busca").value = ""; marcar(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
 };
 $("busca").oninput = render;
