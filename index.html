@@ -18,6 +18,8 @@
   .chip { flex:none; border:1px solid var(--line); background:transparent; color:var(--txt); padding:7px 13px; border-radius:999px; font-size:14px; cursor:pointer; }
   .chip.on { background:var(--txt); color:var(--bg); border-color:var(--txt); }
 
+  .ordem { max-width:1100px; margin:0 auto; padding:0 16px 10px; display:flex; align-items:center; justify-content:flex-end; gap:8px; font-size:13px; color:var(--mute); }
+  .ordem select { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:999px; padding:7px 30px 7px 12px; font:inherit; font-size:14px; appearance:none; -webkit-appearance:none; background-image:linear-gradient(45deg,transparent 50%,#a1a1aa 50%),linear-gradient(135deg,#a1a1aa 50%,transparent 50%); background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%; background-size:5px 5px; background-repeat:no-repeat; cursor:pointer; }
   main { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:10px; padding:4px 12px 36px; max-width:1100px; margin:0 auto; }
   @media (max-width:560px){ main { grid-template-columns:1fr 1fr; gap:8px; padding:4px 8px 36px; } }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; cursor:pointer; text-align:left; color:inherit; font:inherit; display:flex; flex-direction:column; }
@@ -82,6 +84,14 @@
   <p>Toque no tênis pra ver fotos e detalhes.</p>
 </header>
 <nav class="filtros" id="filtros"></nav>
+<div class="ordem">
+  <label for="ordem">Ordenar por</label>
+  <select id="ordem">
+    <option value="padrao">Destaques</option>
+    <option value="menor">Menor preço</option>
+    <option value="maior">Maior preço</option>
+  </select>
+</div>
 <main id="lista"></main>
 <footer>Combinamos entrega ou envio pelo WhatsApp.</footer>
 
@@ -90,7 +100,8 @@
 </div>
 
 <script>
-let WHATSAPP = "", TENIS = [], PADRAO = "", filtro = "Todos", cond = "todos";
+let WHATSAPP = "", TENIS = [], PADRAO = "", filtro = "Todos", cond = "todos", ordem = "padrao";
+const porPreco = (a, b) => { if (!a.preco && !b.preco) return 0; if (!a.preco) return 1; if (!b.preco) return -1; return ordem === "menor" ? a.preco - b.preco : b.preco - a.preco; };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const brl = v => Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
 const estadoTxt = t => [t.otimoEstado && PADRAO, t.caixa && "Acompanha caixa original.", t.descricao].filter(Boolean).join("\n");
@@ -135,7 +146,7 @@ function cardHTML(t){ return `
       </div>
     </div>`; }
 function render(){
-  const base = TENIS.filter(t => filtro=="Todos" || String(t.tamanho)==filtro).filter(t => cond=="todos" || (cond=="defeito" ? t.defeito : !t.defeito)).sort((a,b)=>a.vendido-b.vendido);
+  const base = TENIS.filter(t => filtro=="Todos" || String(t.tamanho)==filtro).filter(t => cond=="todos" || (cond=="defeito" ? t.defeito : !t.defeito)).sort((a,b)=> (a.vendido-b.vendido) || (ordem=="padrao" ? 0 : porPreco(a,b)));
   const bons = base.filter(t => !t.defeito), ruins = base.filter(t => t.defeito);
   const el = document.getElementById("lista");
   if (!base.length) { el.innerHTML = '<p class="vazio">Nada nesse tamanho por enquanto.</p>'; return; }
@@ -182,6 +193,7 @@ function fechar(voltar = true){
 
 document.getElementById("lista").addEventListener("click", e => { if (e.target.closest(".zapmini")) return; const c = e.target.closest(".card"); if (c) abrir(c.dataset.id); });
 document.getElementById("lista").addEventListener("keydown", e => { const c = e.target.closest(".card"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrir(c.dataset.id); } });
+document.getElementById("ordem").onchange = e => { ordem = e.target.value; render(); };
 document.getElementById("modal").addEventListener("click", e => { if (e.target.id === "modal") fechar(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
 window.addEventListener("popstate", () => { if (location.hash) abrir(location.hash.slice(1), false); else fechar(false); });
