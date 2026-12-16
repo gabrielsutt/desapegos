@@ -415,7 +415,7 @@
    "caixa": false,
    "sobre": "Da coleção \"Animal Pack\" de 2021, inspirada nos bichos da savana. O couro creme recebe camurça felpuda com pintinhas sutis de guepardo (cheetah) e o swoosh marrom escuro. Discreto de longe e cheio de detalhe de perto.",
    "defeito": false,
-   "interesse": false
+   "interesse": true
   },
   {
    "id": 27,
@@ -484,8 +484,8 @@
   {
    "id": 31,
    "nome": "Nike Air Force 1 Low Premium \"Gym Red / Canyon Gold\"",
-   "tamanho": "",
-   "preco": null,
+   "tamanho": "40",
+   "preco": 800,
    "fotos": [
     "fotos/31-1.jpg"
    ],
@@ -501,7 +501,7 @@
    "id": 32,
    "nome": "Nike Air Force 1 Low \"Rucker Park\"",
    "tamanho": "41",
-   "preco": null,
+   "preco": 800,
    "fotos": [
     "fotos/32-1.jpg"
    ],
@@ -511,7 +511,7 @@
    "caixa": false,
    "sobre": "Homenagem à Rucker Park, a quadra de rua mais famosa do mundo, no Harlem, em Nova York, onde lendas do streetball e da NBA já jogaram. Couro branco com costuras e solado laranja, e no calcanhar vem bordado o \"10039\", o CEP da quadra. Lançado em 2020.",
    "defeito": false,
-   "interesse": false
+   "interesse": true
   },
   {
    "id": 33,
@@ -543,7 +543,7 @@
    "caixa": false,
    "sobre": "Jordan 1 Low em couro branco com o vermelho \"Gym Red\", a cor do Chicago Bulls. Simples, clássico e fácil de combinar.",
    "defeito": false,
-   "interesse": false
+   "interesse": true
   },
   {
    "id": 35,
