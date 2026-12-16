@@ -12,7 +12,8 @@
    "vendido": false,
    "descricao": "Tênis muito bom, porém está soltando a sola, por isso esse preço",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": ""
   },
   {
    "id": 2,
@@ -25,11 +26,12 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Da linha G.T. de performance da Nike, pensado pra arrancadas e mudanças rápidas de direção na quadra."
   },
   {
    "id": 3,
-   "nome": "Puma MB.03 (verde)",
+   "nome": "Puma MB.03 LaFrancé FOREVER.RARE",
    "tamanho": "",
    "preco": null,
    "fotos": [
@@ -38,7 +40,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Edição especial LaFrancé x Puma, collab com a marca de roupas do próprio LaMelo Ball. Colorway \"FOREVER.RARE\": verde fluorescente com estampa de flor-de-lis em preto, marcas de garra alienígena e sola \"slime\". Lançado em outubro de 2023 e esgotado no site da Puma."
   },
   {
    "id": 4,
@@ -51,7 +54,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Primeiro tênis assinatura do Anthony Edwards (Timberwolves) pela adidas, com o cabedal em colmeia que virou marca registrada do modelo."
   },
   {
    "id": 5,
@@ -64,7 +68,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "19º modelo assinatura do LeBron James, cano alto com amortecimento Air aparente."
   },
   {
    "id": 6,
@@ -77,7 +82,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Modelo inspirado nos tênis de skate dos anos 2000, com cabedal robusto e sola grossa."
   },
   {
    "id": 7,
@@ -90,7 +96,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": ""
   },
   {
    "id": 8,
@@ -103,7 +110,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": ""
   },
   {
    "id": 9,
@@ -116,7 +124,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": ""
   },
   {
    "id": 10,
@@ -129,7 +138,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "21º modelo assinatura do LeBron James."
   },
   {
    "id": 11,
@@ -142,7 +152,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Primeiro tênis assinatura do Anthony Edwards (Timberwolves) pela adidas, com o cabedal em colmeia que virou marca registrada do modelo."
   },
   {
    "id": 12,
@@ -155,7 +166,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": ""
   },
   {
    "id": 13,
@@ -168,7 +180,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": ""
   },
   {
    "id": 14,
@@ -181,7 +194,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Clássico da Nike lançado em 1990, com a bolha de ar visível no calcanhar."
   },
   {
    "id": 15,
@@ -194,7 +208,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Collab do Paul George com a PlayStation: cores do PS5 e os símbolos do controle espalhados pelo cabedal."
   },
   {
    "id": 16,
@@ -207,7 +222,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": ""
   },
   {
    "id": 17,
@@ -220,7 +236,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Da linha G.T. Future da Nike, com cabedal de espuma moldada de visual futurista. Colorway \"Unseen Hours\", em dourado com detalhes rosa."
   },
   {
    "id": 18,
@@ -233,7 +250,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Colorway clássico de 1985 nas cores da Universidade de Syracuse."
   },
   {
    "id": 19,
@@ -246,7 +264,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "A combinação preto e vermelho mais famosa do Jordan 1, as cores do Chicago Bulls."
   },
   {
    "id": 20,
@@ -259,7 +278,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Jordan 1 High OG no azul \"Dark Marina Blue\" com preto."
   },
   {
    "id": 21,
@@ -272,7 +292,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Homenagem às edições exclusivas do Japão (CO.JP), em couro metálico prata com camurça cinza."
   },
   {
    "id": 22,
@@ -285,7 +306,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Modelo assinatura do LeBron James, cano baixo, com swoosh de pelo em estampa de tigre."
   },
   {
    "id": 23,
@@ -298,7 +320,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Releitura do Dunk de 1985 com couro estampado em efeito lavado (acid wash)."
   },
   {
    "id": 24,
@@ -311,7 +334,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Jordan 1 Mid na combinação verde, preto e branco."
   },
   {
    "id": 25,
@@ -324,7 +348,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Jordan 1 High OG \"Stage Haze\", com couro craquelado e calcanhar em camurça cinza."
   },
   {
    "id": 26,
@@ -337,7 +362,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": ""
   },
   {
    "id": 27,
@@ -350,7 +376,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Colorway da Universidade de Michigan, um dos clássicos da linha universitária do Dunk de 1985."
   },
   {
    "id": 28,
@@ -363,7 +390,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Da coleção SB \"Acclimate\", com camurça felpuda em tons de areia, roxo e azul."
   },
   {
    "id": 29,
@@ -376,7 +404,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Collab da Nike SB com a Polaroid: o swoosh traz as listras coloridas do logo da marca de câmeras."
   },
   {
    "id": 30,
@@ -389,7 +418,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Parte da famosa série Lobster da Concepts, loja de Boston. A versão laranja tem forro xadrez e acabamento inspirado em lagosta. Um dos SB Dunks mais procurados."
   },
   {
    "id": 31,
@@ -402,7 +432,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Da coleção Siempre Familia, homenagem da Nike ao Dia dos Mortos mexicano, com bordados e tecidos inspirados nas flores de cempasúchil."
   },
   {
    "id": 32,
@@ -415,7 +446,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": ""
   },
   {
    "id": 33,
@@ -428,7 +460,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Da coleção Siempre Familia, homenagem da Nike ao Dia dos Mortos mexicano, com bordados artesanais e o lagarto no calcanhar."
   },
   {
    "id": 34,
@@ -441,7 +474,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": ""
   },
   {
    "id": 35,
@@ -454,7 +488,8 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false
+   "caixa": false,
+   "sobre": "Edição Paris do Jordan 1 Low, com etiqueta \"Paris\" e detalhes em vermelho."
   }
  ],
  "textoPadrao": "Tênis em ótimo estado, usado poucas vezes."

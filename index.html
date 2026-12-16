@@ -32,7 +32,9 @@
   .nome { font-weight:650; font-size:15px; line-height:1.25; }
   .meta { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:14px; }
   .tam { color:var(--mute); }
-  .desc { color:var(--mute); font-size:13px; line-height:1.4; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; white-space:pre-line; }
+  .sobre { font-size:13px; line-height:1.4; color:#d4d4d8; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; cursor:pointer; }
+  .sobre.aberto, .desc.aberto { -webkit-line-clamp:unset; display:block; }
+  .desc { cursor:pointer; color:var(--mute); font-size:13px; line-height:1.4; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; white-space:pre-line; }
   .preco { font-weight:700; }
   .btn { margin-top:auto; display:flex; align-items:center; justify-content:center; gap:6px; background:var(--acc); color:#06210f; font-weight:700; text-decoration:none; border-radius:12px; padding:11px 8px; font-size:14px; }
   .card.vendido .btn { background:var(--line); color:var(--mute); pointer-events:none; }
@@ -92,7 +94,8 @@ function render(){
       </div>
       <div class="info">
         <div class="nome">${esc(t.nome)}</div>
-        ${(d=>d?`<div class="desc">${esc(d)}</div>`:"")(descricao(t))}
+        ${t.sobre?`<div class="sobre">${esc(t.sobre)}</div>`:""}
+        ${(d=>d?`<div class="desc"><b>Estado:</b> ${esc(d)}</div>`:"")(descricao(t))}
         <div class="meta">
           <span class="tam">${t.tamanho?"Nº "+t.tamanho:"Tam. a consultar"}</span>
           <span class="preco">${t.preco?brl(t.preco):"Consulte"}</span>
@@ -106,6 +109,7 @@ function render(){
   });
   el.querySelectorAll(".fotos img").forEach(img=>img.onclick=()=>{ const z=document.getElementById("zoom"); z.querySelector("img").src=img.src; z.classList.add("on"); });
 }
+document.addEventListener("click", e => { const x = e.target.closest(".sobre,.desc"); if (x) x.classList.toggle("aberto"); });
 document.getElementById("zoom").onclick = e => e.currentTarget.classList.remove("on");
 fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{ WHATSAPP=d.whatsapp; TENIS=d.tenis; PADRAO=d.textoPadrao||"Tênis em ótimo estado, usado poucas vezes."; filtros(); render(); });
 </script>

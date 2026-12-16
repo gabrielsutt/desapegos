@@ -130,7 +130,8 @@ function render(){
         <div><label>Tamanho</label><input type="text" data-k="tamanho" inputmode="decimal" value="${esc(t.tamanho)}" placeholder="ex: 42"></div>
         <div><label>Preço (R$)</label><input type="number" data-k="preco" inputmode="numeric" value="${t.preco ?? ""}" placeholder="vazio = Consulte"></div>
       </div>
-      <div style="margin-top:8px"><label>Descrição</label><textarea data-k="descricao" rows="2" placeholder="detalhes extras (opcional)">${(t.descricao || "").replace(/</g, "&lt;")}</textarea>
+      <div style="margin-top:8px"><label>Sobre o tênis (modelo, edição, história)</label><textarea data-k="sobre" rows="3" placeholder="ex: edição especial, collab, história do modelo">${esc(t.sobre)}</textarea></div>
+      <div style="margin-top:8px"><label>Estado do tênis</label><textarea data-k="descricao" rows="2" placeholder="detalhes extras (opcional)">${(t.descricao || "").replace(/</g, "&lt;")}</textarea>
         <label class="tog" style="margin-top:8px"><input type="checkbox" data-k="otimoEstado" ${t.otimoEstado ? "checked" : ""}> ${esc(dados.textoPadrao)}</label>
         <label class="tog" style="margin-top:6px"><input type="checkbox" data-k="caixa" ${t.caixa ? "checked" : ""}> Acompanha caixa original</label></div>
       <div style="margin-top:10px; text-align:right"><button class="btn red" data-remover>Excluir tênis</button></div>
@@ -144,7 +145,7 @@ $("lista").addEventListener("input", e => {
   if (k === "otimoEstado" || k === "caixa") t[k] = el.checked;
   else if (k === "vendido") { t.vendido = el.checked; el.closest(".item").classList.toggle("vendido", el.checked); }
   else if (k === "preco") t.preco = el.value === "" ? null : Number(el.value);
-  else t[k] = k === "descricao" ? el.value : el.value.trim();
+  else t[k] = (k === "descricao" || k === "sobre") ? el.value : el.value.trim();
   marcar();
 });
 $("lista").addEventListener("click", e => {
@@ -188,7 +189,7 @@ $("arquivo").addEventListener("change", async e => {
 
 $("novo").onclick = () => {
   const id = Math.max(0, ...dados.tenis.map(t => t.id)) + 1;
-  dados.tenis.unshift({ id, nome: "Novo tênis", tamanho: "", descricao: "", otimoEstado: true, caixa: false, preco: null, fotos: [], vendido: false });
+  dados.tenis.unshift({ id, nome: "Novo tênis", tamanho: "", sobre: "", descricao: "", otimoEstado: true, caixa: false, preco: null, fotos: [], vendido: false });
   $("busca").value = ""; marcar(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
 };
 $("busca").oninput = render;
