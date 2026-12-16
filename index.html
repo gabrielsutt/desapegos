@@ -35,6 +35,8 @@
   .chip.def.on { background:#f59e0b; border-color:#f59e0b; color:#1a1300; }
   .filtros .div { flex:none; width:1px; background:var(--line); margin:4px 2px; }
   .secao.topo { margin-top:4px; padding-top:0; border-top:0; }
+  .quente { position:absolute; top:8px; right:8px; background:#000c; color:#fff; font-size:11px; font-weight:700; padding:4px 8px; border-radius:999px; border:1px solid #f97316; }
+  .aviso { background:#f9731622; border:1px solid #f9731666; color:#fdba74; border-radius:10px; padding:9px 12px; font-size:14px; margin-bottom:14px; }
   .selo.def { background:#f59e0b; color:#1a1300; }
   .selo { position:absolute; top:8px; left:8px; background:#ef4444; color:#fff; font-weight:700; font-size:11px; padding:3px 8px; border-radius:999px; }
   .info { padding:9px 10px 10px; display:flex; flex-direction:column; gap:3px; flex:1; }
@@ -133,6 +135,7 @@ function cardHTML(t){ return `
         ${t.fotos[0]?`<img src="${esc(t.fotos[0])}" alt="${esc(t.nome)}" loading="lazy">`:""}
         ${t.tamanho?`<span class="ntam">${esc(t.tamanho)}</span>`:""}
         ${t.fotos.length>1?`<span class="nfotos">${t.fotos.length} fotos</span>`:""}
+        ${t.interesse&&!t.vendido?`<span class="quente">🔥 Interessados</span>`:""}
         ${t.vendido?'<span class="selo">VENDIDO</span>':(t.defeito?'<span class="selo def">COM DEFEITO</span>':"")}
       </div>
       <div class="info">
@@ -171,6 +174,7 @@ function abrir(id, empurrar = true){
         ${t.tamanho?`<span class="tam">Nº ${esc(t.tamanho)}</span>`:"<span></span>"}
         <span class="valor">${t.vendido?"Vendido":(t.preco?brl(t.preco):"Consulte")}</span>
       </div>
+      ${t.interesse&&!t.vendido?`<div class="aviso">🔥 Tem gente interessada e negociando esse tênis. Se gostou, chama logo!</div>`:""}
       ${est?`<div class="bloco"><b>Estado</b><p>${esc(est)}</p></div>`:""}
       ${t.sobre?`<div class="bloco"><b>Sobre o tênis</b><p>${esc(t.sobre)}</p></div>`:""}
     </div>

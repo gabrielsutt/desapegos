@@ -119,7 +119,10 @@ function render(){
     <div class="item ${t.vendido ? 'vendido' : ''}" data-i="${i}">
       <div class="top">
         <span class="num">#${t.id}</span>
-        <label class="tog"><input type="checkbox" data-k="vendido" ${t.vendido ? "checked" : ""}> Vendido (indisponível)</label>
+        <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end">
+          <label class="tog"><input type="checkbox" data-k="vendido" ${t.vendido ? "checked" : ""}> Vendido (indisponível)</label>
+          <label class="tog" style="color:#fdba74"><input type="checkbox" data-k="interesse" ${t.interesse ? "checked" : ""} style="accent-color:#f97316"> 🔥 Tem interessados</label>
+        </div>
       </div>
       <div class="fotos">
         ${t.fotos.map((f, k) => `<div class="foto"><img src="${src(f)}" alt=""><button data-del="${k}" title="Remover foto">×</button>${k ? `<button class="l" data-left="${k}" title="Mover para a esquerda">‹</button>` : ""}</div>`).join("")}
@@ -144,7 +147,7 @@ $("lista").addEventListener("input", e => {
   const el = e.target, k = el.dataset.k; if (!k) return;
   const t = dados.tenis[el.closest(".item").dataset.i];
   if (k === "defeito") { t.defeito = el.checked; if (el.checked && t.otimoEstado) { t.otimoEstado = false; marcar(); render(); return; } }
-  else if (k === "otimoEstado" || k === "caixa") t[k] = el.checked;
+  else if (k === "otimoEstado" || k === "caixa" || k === "interesse") t[k] = el.checked;
   else if (k === "vendido") { t.vendido = el.checked; el.closest(".item").classList.toggle("vendido", el.checked); }
   else if (k === "preco") t.preco = el.value === "" ? null : Number(el.value);
   else t[k] = (k === "descricao" || k === "sobre") ? el.value : el.value.trim();
