@@ -1,0 +1,390 @@
+{
+ "whatsapp": "5511REMOVIDO",
+ "tenis": [
+  {
+   "id": 1,
+   "nome": "Nike LeBron Witness 4",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/01-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 2,
+   "nome": "Nike Air Zoom G.T. Cut 2",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/02-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 3,
+   "nome": "Puma MB.03 (verde)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/03-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 4,
+   "nome": "adidas AE 1 (pastel)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/04-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 5,
+   "nome": "Nike LeBron 19 (preto/vermelho)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/05-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 6,
+   "nome": "adidas ADI2000 (verde/preto)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/06-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 7,
+   "nome": "Puma MB.01 (rosa)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/07-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 8,
+   "nome": "Nike Ja 3 (rosa/roxo)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/08-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 9,
+   "nome": "Converse SHAI 001 (laranja/azul)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/09-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 10,
+   "nome": "Nike LeBron 21 (multicolor)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/10-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 11,
+   "nome": "adidas AE 1 (preto/azul)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/11-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 12,
+   "nome": "adidas Harden Vol. 9 (vermelho/preto)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/12-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 13,
+   "nome": "Jordan Zion 3 (azul gelo)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/13-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 14,
+   "nome": "Nike Air Max 90",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/14-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 15,
+   "nome": "Nike PG 5 PlayStation 5",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/15-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 16,
+   "nome": "Nike Dunk Low (roxo/preto)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/16-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 17,
+   "nome": "Nike G.T. Future Unseen Hours",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/17-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 18,
+   "nome": "Nike Dunk High Syracuse",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/18-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 19,
+   "nome": "Air Jordan 1 Mid Bred",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/19-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 20,
+   "nome": "Air Jordan 1 High Dark Marina Blue",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/20-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 21,
+   "nome": "Air Jordan 1 High CO.JP Neutral Grey",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/21-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 22,
+   "nome": "Nike LeBron 20 (rosa)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/22-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 23,
+   "nome": "Nike Dunk High 1985 Red Acid Wash",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/23-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 24,
+   "nome": "Air Jordan 1 Mid Pine Green",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/24-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 25,
+   "nome": "Air Jordan 1 High Stage Haze",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/25-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 26,
+   "nome": "Nike Dunk Low (bege/marrom)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/26-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 27,
+   "nome": "Nike Dunk Low Michigan",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/27-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 28,
+   "nome": "Nike SB Dunk Low Acclimate",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/28-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 29,
+   "nome": "Nike SB Dunk Low Polaroid",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/29-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 30,
+   "nome": "Nike SB Dunk Low Concepts Orange Lobster",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/30-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 31,
+   "nome": "Nike Air Force 1 Siempre Familia",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/31-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 32,
+   "nome": "Nike Air Force 1 (branco/laranja)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/32-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 33,
+   "nome": "Nike Dunk Low Siempre Familia",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/33-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 34,
+   "nome": "Air Jordan 1 Low (vermelho/branco)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/34-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  },
+  {
+   "id": 35,
+   "nome": "Air Jordan 1 Low Paris (preto)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/35-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": ""
+  }
+ ]
+}

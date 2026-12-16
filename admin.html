@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · Desapegos</title>
+<style>
+  :root { --bg:#0e0e10; --card:#18181b; --line:#2a2a2e; --txt:#f4f4f5; --mute:#a1a1aa; --acc:#25d366; --red:#ef4444; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,sans-serif; padding:16px 12px 110px; max-width:760px; margin:0 auto; }
+  h1 { font-size:22px; } .mute { color:var(--mute); font-size:13px; line-height:1.45; }
+  textarea { resize:vertical; }
+  input, button, textarea { font:inherit; color:inherit; }
+  input[type=text], input[type=number], input[type=password], textarea { width:100%; background:#0e0e10; border:1px solid var(--line); border-radius:10px; padding:10px; font-size:16px; }
+  label { font-size:12px; color:var(--mute); display:block; margin-bottom:3px; }
+  .btn { border:0; border-radius:10px; padding:10px 14px; font-weight:700; cursor:pointer; background:var(--line); }
+  .btn.acc { background:var(--acc); color:#06210f; } .btn.red { background:#ef444422; color:var(--red); }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin:14px 0; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; margin:10px 0; }
+  .item.vendido { border-color:#ef444466; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
+  .num { color:var(--mute); font-size:13px; font-weight:700; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+  .fotos { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; }
+  .foto { position:relative; flex:none; }
+  .foto img { width:84px; height:112px; object-fit:cover; border-radius:10px; display:block; }
+  .foto button { position:absolute; top:4px; right:4px; width:26px; height:26px; border-radius:50%; border:0; background:#000c; color:#fff; font-size:15px; cursor:pointer; }
+  .foto .l { position:absolute; bottom:4px; left:4px; width:26px; height:26px; border-radius:50%; border:0; background:#000c; color:#fff; cursor:pointer; }
+  .add { flex:none; width:84px; height:112px; border:1px dashed var(--line); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--mute); font-size:28px; cursor:pointer; }
+  .tog { display:flex; align-items:center; gap:8px; font-size:14px; cursor:pointer; user-select:none; }
+  .tog input { width:20px; height:20px; accent-color:var(--red); }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:#0e0e10ee; backdrop-filter:blur(8px); border-top:1px solid var(--line); padding:12px; display:flex; gap:10px; justify-content:center; align-items:center; }
+  .bar .st { font-size:13px; color:var(--mute); flex:1; max-width:420px; }
+  .busca { margin:10px 0; }
+  .hide { display:none !important; }
+  a { color:var(--acc); }
+</style>
+</head>
+<body>
+<h1>Admin · Desapegos</h1>
+<p class="mute">As mudanças só vão pro site quando você toca em <b>Publicar</b>. Depois disso, o site atualiza em 1 a 2 minutos. Se não aparecer, recarregue a página.</p>
+
+<div class="box hide" id="setup">
+  <b>Conectar ao GitHub (só na primeira vez)</b>
+  <p class="mute" style="margin:8px 0">Cole aqui a chave de acesso do GitHub (fine-grained token) com permissão <b>Contents: Read and write</b> só no repositório <b>desapegos</b>. Ela fica salva só neste aparelho.</p>
+  <input type="password" id="token" placeholder="github_pat_...">
+  <div style="margin-top:10px"><button class="btn acc" id="salvarToken">Conectar</button></div>
+</div>
+
+<div id="app" class="hide">
+  <div class="box">
+    <label>WhatsApp (com 55 + DDD)</label>
+    <input type="text" id="whats" inputmode="numeric">
+  </div>
+  <div style="display:flex; gap:8px;">
+    <button class="btn acc" id="novo">+ Novo tênis</button>
+    <a class="btn" href="./" target="_blank" style="text-decoration:none; color:var(--txt)">Ver site</a>
+  </div>
+  <input type="text" class="busca" id="busca" placeholder="Buscar por nome ou número...">
+  <div id="lista"></div>
+  <p class="mute" style="margin-top:20px">Chave do GitHub salva neste aparelho. <a href="#" id="sair">Desconectar</a></p>
+</div>
+
+<div class="bar hide" id="bar">
+  <span class="st" id="status">Sem alterações</span>
+  <button class="btn acc" id="publicar">Publicar</button>
+</div>
+
+<input type="file" id="arquivo" accept="image/*" multiple class="hide">
+
+<script>
+const REPO = "gabrielsutt/desapegos", BRANCH = "main", API = "https://api.github.com/repos/" + REPO + "/contents/";
+let token = localStorage.getItem("gh_token_desapegos") || "";
+let dados = null, shaDados = null, sujo = false, alvoFoto = null;
+const novasFotos = {};   // caminho -> base64 (sem prefixo)
+const previews = {};     // caminho -> dataURL para mostrar antes de publicar
+const $ = id => document.getElementById(id);
+
+function marcar(){ sujo = true; $("status").textContent = "Alterações não publicadas"; $("status").style.color = "#f59e0b"; }
+
+async function gh(path, opts = {}){
+  const r = await fetch(API + path + (opts.method ? "" : "?ref=" + BRANCH + "&t=" + Date.now()), {
+    ...opts, headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", ...(opts.headers || {}) }
+  });
+  if (!r.ok) throw new Error(r.status + " " + (await r.text()).slice(0, 160));
+  return r.json();
+}
+const b64 = str => btoa(unescape(encodeURIComponent(str)));
+const unb64 = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ""))));
+
+async function carregar(){
+  try {
+    const f = await gh("data.json");
+    shaDados = f.sha; dados = JSON.parse(unb64(f.content));
+    $("setup").classList.add("hide"); $("app").classList.remove("hide"); $("bar").classList.remove("hide");
+    $("whats").value = dados.whatsapp || "";
+    render();
+  } catch(e){
+    $("setup").classList.remove("hide");
+    if (token) alert("Não consegui acessar o GitHub com essa chave.\n" + e.message);
+  }
+}
+
+function src(p){ return previews[p] || ("./" + p + "?v=" + (shaDados || "")); }
+
+function render(){
+  const q = $("busca").value.trim().toLowerCase();
+  $("lista").innerHTML = dados.tenis.map((t, i) => {
+    if (q && !(t.nome.toLowerCase().includes(q) || String(t.id) === q)) return "";
+    return `
+    <div class="item ${t.vendido ? 'vendido' : ''}" data-i="${i}">
+      <div class="top">
+        <span class="num">#${t.id}</span>
+        <label class="tog"><input type="checkbox" data-k="vendido" ${t.vendido ? "checked" : ""}> Vendido (indisponível)</label>
+      </div>
+      <div class="fotos">
+        ${t.fotos.map((f, k) => `<div class="foto"><img src="${src(f)}" alt=""><button data-del="${k}" title="Remover foto">×</button>${k ? `<button class="l" data-left="${k}" title="Mover para a esquerda">‹</button>` : ""}</div>`).join("")}
+        <div class="add" data-add>+</div>
+      </div>
+      <div style="margin-top:10px"><label>Nome</label><input type="text" data-k="nome" value="${t.nome.replace(/"/g, "&quot;")}"></div>
+      <div class="grid">
+        <div><label>Tamanho</label><input type="text" data-k="tamanho" inputmode="decimal" value="${t.tamanho ?? ""}" placeholder="ex: 42"></div>
+        <div><label>Preço (R$)</label><input type="number" data-k="preco" inputmode="numeric" value="${t.preco ?? ""}" placeholder="vazio = Consulte"></div>
+      </div>
+      <div style="margin-top:8px"><label>Descrição (estado, detalhes, acompanha caixa...)</label><textarea data-k="descricao" rows="2" placeholder="ex: usado poucas vezes, com caixa">${(t.descricao || "").replace(/</g, "&lt;")}</textarea></div>
+      <div style="margin-top:10px; text-align:right"><button class="btn red" data-remover>Excluir tênis</button></div>
+    </div>`;
+  }).join("");
+}
+
+$("lista").addEventListener("input", e => {
+  const el = e.target, k = el.dataset.k; if (!k) return;
+  const t = dados.tenis[el.closest(".item").dataset.i];
+  if (k === "vendido") { t.vendido = el.checked; el.closest(".item").classList.toggle("vendido", el.checked); }
+  else if (k === "preco") t.preco = el.value === "" ? null : Number(el.value);
+  else t[k] = k === "descricao" ? el.value : el.value.trim();
+  marcar();
+});
+$("lista").addEventListener("click", e => {
+  const item = e.target.closest(".item"); if (!item) return;
+  const t = dados.tenis[item.dataset.i];
+  if (e.target.dataset.del !== undefined) {
+    if (!confirm("Remover esta foto?")) return;
+    t.fotos.splice(+e.target.dataset.del, 1); marcar(); render();
+  } else if (e.target.dataset.left !== undefined) {
+    const k = +e.target.dataset.left; [t.fotos[k-1], t.fotos[k]] = [t.fotos[k], t.fotos[k-1]]; marcar(); render();
+  } else if (e.target.closest("[data-add]")) {
+    alvoFoto = t; $("arquivo").click();
+  } else if (e.target.dataset.remover !== undefined) {
+    if (!confirm(`Excluir "${t.nome}" do site?`)) return;
+    dados.tenis.splice(+item.dataset.i, 1); marcar(); render();
+  }
+});
+
+function reduzir(file){
+  return new Promise((ok, erro) => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 1200, r = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.8));
+    };
+    img.onerror = erro; img.src = url;
+  });
+}
+$("arquivo").addEventListener("change", async e => {
+  const t = alvoFoto; if (!t) return;
+  for (const file of e.target.files) {
+    const dataUrl = await reduzir(file);
+    const caminho = `fotos/${String(t.id).padStart(2, "0")}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}.jpg`;
+    previews[caminho] = dataUrl; novasFotos[caminho] = dataUrl.split(",")[1];
+    t.fotos.push(caminho);
+  }
+  e.target.value = ""; marcar(); render();
+});
+
+$("novo").onclick = () => {
+  const id = Math.max(0, ...dados.tenis.map(t => t.id)) + 1;
+  dados.tenis.unshift({ id, nome: "Novo tênis", tamanho: "", descricao: "", preco: null, fotos: [], vendido: false });
+  $("busca").value = ""; marcar(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+};
+$("busca").oninput = render;
+$("whats").oninput = e => { dados.whatsapp = e.target.value.replace(/\D/g, ""); marcar(); };
+
+$("publicar").onclick = async () => {
+  if (!sujo) return;
+  const btn = $("publicar"); btn.disabled = true;
+  try {
+    const usadas = new Set(dados.tenis.flatMap(t => t.fotos));
+    const pendentes = Object.keys(novasFotos).filter(p => usadas.has(p));
+    let n = 0;
+    for (const p of pendentes) {
+      $("status").textContent = `Enviando fotos ${++n}/${pendentes.length}...`;
+      await gh(p, { method: "PUT", body: JSON.stringify({ message: "Foto " + p, content: novasFotos[p], branch: BRANCH }) });
+      delete novasFotos[p];
+    }
+    $("status").textContent = "Salvando dados...";
+    const atual = await gh("data.json"); shaDados = atual.sha;
+    const r = await gh("data.json", { method: "PUT", body: JSON.stringify({ message: "Atualiza catálogo", content: b64(JSON.stringify(dados, null, 1)), sha: shaDados, branch: BRANCH }) });
+    shaDados = r.content.sha; sujo = false;
+    $("status").textContent = "Publicado! O site atualiza em 1 a 2 min."; $("status").style.color = "#25d366";
+  } catch(e){
+    $("status").textContent = "Erro ao publicar: " + e.message; $("status").style.color = "#ef4444";
+  }
+  btn.disabled = false;
+};
+
+window.addEventListener("beforeunload", e => { if (sujo) { e.preventDefault(); e.returnValue = ""; } });
+$("salvarToken").onclick = () => { token = $("token").value.trim(); localStorage.setItem("gh_token_desapegos", token); carregar(); };
+$("sair").onclick = e => { e.preventDefault(); localStorage.removeItem("gh_token_desapegos"); location.reload(); };
+
+if (token) carregar(); else $("setup").classList.remove("hide");
+</script>
+</body>
+</html>
