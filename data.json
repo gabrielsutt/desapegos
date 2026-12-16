@@ -27,7 +27,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Da linha G.T. de performance da Nike, pensado pra arrancadas e mudanças rápidas de direção na quadra."
+   "sobre": "Da linha G.T. de performance da Nike, criada para os armadores mais rápidos da NBA. O Cut 2 foi feito pra arrancadas, freadas e mudanças de direção bruscas, com o pé bem baixo e colado na quadra. Visual escuro com o reflexo furta-cor no calcanhar."
   },
   {
    "id": 3,
@@ -41,7 +41,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": true,
-   "sobre": "Edição especial LaFrancé x Puma, collab com a marca de roupas do próprio LaMelo Ball. Colorway \"FOREVER.RARE\": verde fluorescente com estampa de flor-de-lis em preto, marcas de garra alienígena e sola \"slime\". Lançado em outubro de 2023 e esgotado no site da Puma."
+   "sobre": "Não é um MB.03 qualquer. Essa é a collab da Puma com a LaFrancé, a marca de roupas do próprio LaMelo Ball, que leva o nome da cidadezinha da Carolina do Norte onde ele começou. A colorway \"FOREVER.RARE\" vem em verde fluorescente coberto de flor-de-lis preta, com marcas de garra \"alienígenas\" e sola que parece slime escorrendo, bem no espírito do \"Not From Here\" do Melo. Lançada em outubro de 2023, esgotou no site da Puma."
   },
   {
    "id": 4,
@@ -55,7 +55,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Tênis assinatura do Anthony Edwards (Timberwolves). A colorway \"3SSB\" nasceu como PE (exclusiva de jogador) para os atletas do 3SSB, o circuito de base de basquete da adidas, e só depois foi lançada ao público, em abril de 2025. Cabedal tie-dye em tons pastel com a \"asa\" em colmeia rosa e laranja."
+   "sobre": "Essa colorway nasceu proibida pro público. A adidas criou a versão \"3SSB\" do tênis do Anthony Edwards só para os moleques que jogavam o 3SSB, o circuito de base de basquete da marca nos EUA. O hype foi tanto que, um ano depois, em abril de 2025, ela finalmente saiu nas lojas. Tie-dye em tons pastel e a famosa \"asa\" em colmeia nas cores rosa e laranja."
   },
   {
    "id": 5,
@@ -69,7 +69,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "19º modelo assinatura do LeBron James, cano alto com amortecimento Air aparente."
+   "sobre": "19º tênis assinatura do LeBron James. Cano alto, cabedal leve com fios que travam o pé e bolhas de ar Air Max aparentes na sola, feito pra aguentar a força do King. Nas cores preto e vermelho."
   },
   {
    "id": 6,
@@ -83,7 +83,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Modelo inspirado nos tênis de skate dos anos 2000, com cabedal robusto e sola grossa."
+   "sobre": "Releitura moderna dos tênis de skate dos anos 2000, quando a moda era tênis gordinho, sola grossa e muita camurça. O ADI2000 resgata esse visual com as três listras gigantes na lateral."
   },
   {
    "id": 7,
@@ -111,7 +111,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "3º tênis assinatura do Ja Morant, com espuma ZoomX em todo o solado. Colorway \"Max Volume\": rosa vibrante com as \"garras\" roxas no cabedal e swoosh verde-menta. Lançado em agosto de 2025."
+   "sobre": "3º tênis assinatura do Ja Morant, o armador voador do Memphis Grizzlies. As \"garras\" que cobrem o cabedal são uma referência direta ao urso do time, e o swoosh vertical forma um \"J\" que, junto com o padrão em \"A\", escreve o nome dele. Por dentro, espuma ZoomX no solado inteiro, que o próprio Ja chama de \"combustível de jato\". Colorway \"Max Volume\", lançada em agosto de 2025."
   },
   {
    "id": 9,
@@ -125,7 +125,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Tênis de basquete da Puma feito em homenagem ao Neymar Jr., lançado em janeiro de 2023. Laranja vivo com detalhes azuis, logo do Neymar na língua e espuma Nitro no solado."
+   "sobre": "Um craque do futebol num tênis de basquete. A Puma fez essa versão do Rise Nitro em homenagem ao Neymar Jr., com o laranja \"Ultra Orange\" e o azul que lembram o estilo ousado dele em campo. Logo do Neymar na língua e espuma Nitro no solado. Lançado em janeiro de 2023."
   },
   {
    "id": 10,
@@ -139,7 +139,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "21º modelo assinatura do LeBron James."
+   "sobre": "21º tênis assinatura do LeBron James, o jogador com mais pontos da história da NBA. Essa versão vem num degradê multicolorido do azul ao rosa, com linhas que parecem um mapa topográfico."
   },
   {
    "id": 11,
@@ -153,7 +153,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Edição especial do tênis do Anthony Edwards feita para o melhor amigo dele, Nick Maddox, celebrando 8 anos de amizade. Asa em colmeia azul brilhante sobre cabedal preto, com as assinaturas dos dois na língua e na palmilha. Lançado em dezembro de 2024."
+   "sobre": "Esse tem uma história de amizade. O Anthony Edwards dedicou essa edição ao melhor amigo de infância, o Nick Maddox, que acompanhou toda a subida dele até virar estrela da NBA. O tênis celebra 8 anos de amizade: as assinaturas dos dois aparecem na língua e na palmilha, e o Edwards estreou o par numa vitória do Timberwolves contra o Lakers. Lançado em dezembro de 2024."
   },
   {
    "id": 12,
@@ -167,7 +167,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Collab da adidas com a BAPE (A Bathing Ape) no 9º tênis do Damian Lillard. Vermelho e preto com a camuflagem da BAPE, detalhes dourados e a cabeça de macaco da marca no calcanhar. Lançado em agosto de 2024."
+   "sobre": "Encontro do basquete com o streetwear japonês. A BAPE (A Bathing Ape) já tinha feito um Dame 4 lendário em 2018 e voltou em 2024 para o Dame 9 do Damian Lillard. Essa é a versão \"Black Scarlet\": camuflagem vermelha da BAPE sobre preto, detalhes dourados e a cabeça de macaco dourada no calcanhar. Veio em caixa especial com as duas marcas."
   },
   {
    "id": 13,
@@ -195,7 +195,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Da coleção \"City Pack\" de 2020, lançada em fevereiro, na época do Ano Novo Chinês. Homenageia os entregadores de Xangai: cada pé tem uma cor (azul e amarelo), lembrando os dois maiores apps de entrega da cidade. Tem cinco estrelas no lugar do \"Air\" no bico, \"SHANGHAI\" bordado atrás da língua e scooters estampadas na palmilha."
+   "sobre": "Esse Air Max 90 homenageia quem faz Xangai funcionar: os entregadores. Faz parte do \"City Pack\" de 2020, e cada pé tem uma cor, azul de um lado e amarelo do outro, lembrando os dois maiores apps de entrega da cidade. No bico, no lugar do \"Air\", vem uma avaliação de 5 estrelas. Atrás da língua tem \"SHANGHAI\" bordado, e a palmilha traz desenhos de scooter."
   },
   {
    "id": 15,
@@ -209,7 +209,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Collab do Paul George com a PlayStation: cores do PS5 e os símbolos do controle espalhados pelo cabedal."
+   "sobre": "O tênis dos gamers. O Paul George é viciado em videogame, e a Nike juntou o PG 5 com a PlayStation no lançamento do PS5: branco e preto como o console, detalhes em azul e os símbolos △ ○ ✕ □ escondidos pelo cabedal. Item de colecionador pra quem curte basquete e game."
   },
   {
    "id": 16,
@@ -223,7 +223,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Lançamento recente (outubro de 2025). Couro preto com sobreposições roxas e swoosh turquesa marmorizado, lembrando a fumaça do caldeirão de um feiticeiro. Sola translúcida."
+   "sobre": "Feitiçaria em forma de Dunk. Lançado em outubro de 2025, o \"Wizard\" tem couro preto e roxo profundo, como o manto de um feiticeiro, e o swoosh turquesa marmorizado parece a fumaça saindo de um caldeirão. A sola translúcida completa o clima mágico."
   },
   {
    "id": 17,
@@ -237,7 +237,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "10º tênis assinatura do James Harden pela adidas, com cabedal moldado em ondas e acabamento dourado metálico. Versão dourada lançada em junho de 2026."
+   "sobre": "10º tênis assinatura do James Harden, o \"Barba\". O cabedal é moldado em ondas, sem costuras, quase uma escultura. A versão dourada \"Gold Medal\" chegou em junho de 2026 brilhando como medalha de ouro, com bico preto e ponteiras do cadarço em rosa."
   },
   {
    "id": 18,
@@ -251,7 +251,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Colorway clássico de 1985 nas cores da Universidade de Syracuse."
+   "sobre": "Clássico de 1985. Quando a Nike lançou o Dunk, a campanha \"Be True to Your School\" vestiu os maiores times universitários dos EUA com as próprias cores. O laranja e branco é da Universidade de Syracuse e virou um dos Dunks mais icônicos de todos os tempos."
   },
   {
    "id": 19,
@@ -265,7 +265,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "A combinação preto e vermelho mais famosa do Jordan 1, as cores do Chicago Bulls."
+   "sobre": "As cores que fizeram história. Preto e vermelho, as cores do Chicago Bulls, foram as do primeiro Jordan 1 em 1985. Conta a lenda que a NBA proibiu o tênis por fugir do padrão de uniforme, e a Nike transformou a \"proibição\" em uma das campanhas mais famosas do esporte. Essa é a versão Mid do clássico \"Bred\" (black + red)."
   },
   {
    "id": 20,
@@ -279,7 +279,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Jordan 1 High OG no azul \"Dark Marina Blue\" com preto."
+   "sobre": "Jordan 1 High OG no shape original de 1985. A colorway \"Dark Marina Blue\" pega a ideia do clássico azul e preto, mas num azul mais fechado e elegante. Couro de qualidade e muita procura entre colecionadores."
   },
   {
    "id": 21,
@@ -293,7 +293,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Homenagem às edições exclusivas do Japão (CO.JP), em couro metálico prata com camurça cinza."
+   "sobre": "No começo dos anos 2000, a Nike lançou no Japão a linha CO.JP (\"Concept Japan\"), com cores exclusivas pro mercado japonês que viraram objeto de desejo no mundo todo. Essa é a homenagem a esse período: couro metálico prata com camurça cinza, um Jordan 1 diferente de tudo."
   },
   {
    "id": 22,
@@ -307,7 +307,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Modelo assinatura do LeBron James, cano baixo, com swoosh de pelo em estampa de tigre."
+   "sobre": "Tênis assinatura do LeBron James, cano baixo, numa versão especial cheia de personalidade: couro rosa e o swoosh de pelo com estampa de tigre. Bem diferente do LeBron tradicional e chama atenção onde passa."
   },
   {
    "id": 23,
@@ -321,7 +321,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Releitura do Dunk de 1985 com couro estampado em efeito lavado (acid wash)."
+   "sobre": "Volta aos anos 80. A linha Dunk High 1985 recria o formato original do Dunk, e essa versão ganhou o efeito acid wash, o mesmo das calças jeans lavadas da época. Vermelho manchado com marrom e sola amarela, bem vintage."
   },
   {
    "id": 24,
@@ -335,7 +335,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Jordan 1 Mid na combinação verde, preto e branco."
+   "sobre": "Jordan 1 Mid na combinação verde Pine Green, preto e branco. Uma das colorways mais queridas fora do vermelho e preto, com o logo Wings em vermelho fazendo contraste."
   },
   {
    "id": 25,
@@ -349,7 +349,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Jordan 1 High OG \"Stage Haze\", com couro craquelado e calcanhar em camurça cinza."
+   "sobre": "Jordan 1 High OG \"Stage Haze\". O couro preto craquelado contrasta com o branco, e o calcanhar em camurça cinza lembra a névoa dos palcos que dá nome ao tênis. Combina com tudo."
   },
   {
    "id": 26,
@@ -363,7 +363,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Da coleção \"Animal Pack\" de 2021: couro creme com camurça felpuda pintada de manchas de girafa e swoosh marrom."
+   "sobre": "Da coleção \"Animal Pack\" de 2021, inspirada nos bichos da savana. O couro creme recebe camurça felpuda com manchas sutis de girafa e o swoosh marrom escuro. Discreto de longe e cheio de detalhe de perto."
   },
   {
    "id": 27,
@@ -377,7 +377,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Colorway da Universidade de Michigan, um dos clássicos da linha universitária do Dunk de 1985."
+   "sobre": "Mais um clássico do \"Be True to Your School\" de 1985: o azul marinho e o amarelo da Universidade de Michigan. Um dos Dunks mais reconhecidos do mundo, sempre com procura."
   },
   {
    "id": 28,
@@ -391,7 +391,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Da série de SB Dunks inspirada na linha ACG (All Conditions Gear) da Nike. As cores roxo, bege e azul copiam o ACG Terra \"Celadon\" dos anos 90. Camurça felpuda e entressola branca com pintinhas pretas."
+   "sobre": "Nos anos 90, a linha ACG (All Conditions Gear) da Nike fazia tênis pra trilha e montanha com cores marcantes. Esse SB Dunk copia exatamente o ACG Terra \"Celadon\" daquela época: camurça felpuda roxa e bege, swoosh azul e entressola branca com pintinhas pretas."
   },
   {
    "id": 29,
@@ -405,7 +405,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Collab da Nike SB com a Polaroid: o swoosh traz as listras coloridas do logo da marca de câmeras."
+   "sobre": "Collab da Nike SB com a Polaroid, a marca das câmeras de foto instantânea. O swoosh traz as listras coloridas do logo da Polaroid sobre o cabedal preto, e a parte branca no calcanhar lembra a moldura das fotos. Um dos SB Dunks mais legais dos últimos anos."
   },
   {
    "id": 30,
@@ -419,7 +419,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Parte da famosa série Lobster da Concepts, loja de Boston. A versão laranja tem forro xadrez e acabamento inspirado em lagosta. Um dos SB Dunks mais procurados."
+   "sobre": "A série Lobster é uma lenda dos SB Dunks. A Concepts, loja de Boston, cidade famosa pela lagosta, criou o primeiro em 2008, e cada nova cor vira caça ao tesouro entre colecionadores. Essa é a versão laranja: camurça com pintinhas imitando a casca da lagosta, swoosh com contorno branco e forro xadrez de toalha de restaurante."
   },
   {
    "id": 31,
@@ -433,7 +433,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Da coleção Siempre Familia, homenagem da Nike ao Dia dos Mortos mexicano, com bordados e tecidos inspirados nas flores de cempasúchil."
+   "sobre": "Da coleção Siempre Familia, a homenagem da Nike ao Día de los Muertos, a festa mexicana que celebra quem já partiu. Os tecidos bordados e o laranja vivo representam as flores de cempasúchil, que enfeitam os altares. Um AF1 bem diferente, feito pra ser notado."
   },
   {
    "id": 32,
@@ -447,7 +447,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Homenagem à Rucker Park, a quadra de rua mais famosa do Harlem, em Nova York. Couro branco com costuras e solado laranja, e o CEP da quadra (10039) bordado no calcanhar."
+   "sobre": "Homenagem à Rucker Park, a quadra de rua mais famosa do mundo, no Harlem, em Nova York, onde lendas do streetball e da NBA já jogaram. Couro branco com costuras e solado laranja, e no calcanhar vem bordado o \"10039\", o CEP da quadra. Lançado em 2020."
   },
   {
    "id": 33,
@@ -461,7 +461,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Da coleção Siempre Familia, homenagem da Nike ao Dia dos Mortos mexicano, com bordados artesanais e o lagarto no calcanhar."
+   "sobre": "Da coleção Siempre Familia, a homenagem da Nike ao Día de los Muertos mexicano. Cada detalhe é simbólico: o couro texturizado, os bordados que imitam artesanato e o lagarto (alebrije) no calcanhar. Um dos Dunks mais bonitos e originais já feitos."
   },
   {
    "id": 34,
@@ -475,7 +475,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Jordan 1 Low em couro branco com os detalhes em vermelho Gym Red, a cor clássica do Chicago Bulls."
+   "sobre": "Jordan 1 Low em couro branco com o vermelho \"Gym Red\", a cor do Chicago Bulls. Simples, clássico e fácil de combinar."
   },
   {
    "id": 35,
@@ -489,7 +489,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Collab da Jordan Brand com o Paris Saint-Germain: couro preto, detalhes em vermelho Infrared e etiqueta \"Paris\" na língua."
+   "sobre": "Em 2018 o Paris Saint-Germain virou o primeiro time de futebol a ter parceria com a Jordan Brand, e esse é um dos frutos. Couro preto, detalhes em vermelho e a etiqueta \"Paris\" que entrega a origem. Pra quem curte basquete e futebol."
   }
  ],
  "textoPadrao": "Tênis em ótimo estado, usado poucas vezes."
