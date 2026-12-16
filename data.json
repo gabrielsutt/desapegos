@@ -74,7 +74,7 @@
   {
    "id": 6,
    "nome": "adidas ADI2000",
-   "tamanho": "",
+   "tamanho": "41",
    "preco": 400,
    "fotos": [
     "fotos/06-1.jpg"
@@ -101,8 +101,8 @@
   },
   {
    "id": 8,
-   "nome": "Nike Ja 3 (rosa/roxo)",
-   "tamanho": "",
+   "nome": "Nike Ja 3 \"Max Volume\"",
+   "tamanho": "43",
    "preco": null,
    "fotos": [
     "fotos/08-1.jpg"
@@ -111,12 +111,12 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": ""
+   "sobre": "3º tênis assinatura do Ja Morant, com espuma ZoomX em todo o solado. Colorway \"Max Volume\": rosa vibrante com as \"garras\" roxas no cabedal e swoosh verde-menta. Lançado em agosto de 2025."
   },
   {
    "id": 9,
-   "nome": "Converse SHAI 001 (laranja/azul)",
-   "tamanho": "",
+   "nome": "Puma Rise Nitro \"Neymar Jr.\"",
+   "tamanho": "42",
    "preco": null,
    "fotos": [
     "fotos/09-1.jpg"
@@ -125,12 +125,12 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": ""
+   "sobre": "Tênis de basquete da Puma feito em homenagem ao Neymar Jr., lançado em janeiro de 2023. Laranja vivo com detalhes azuis, logo do Neymar na língua e espuma Nitro no solado."
   },
   {
    "id": 10,
    "nome": "Nike LeBron 21 (multicolor)",
-   "tamanho": "",
+   "tamanho": "43",
    "preco": null,
    "fotos": [
     "fotos/10-1.jpg"
@@ -143,8 +143,8 @@
   },
   {
    "id": 11,
-   "nome": "adidas AE 1 (preto/azul)",
-   "tamanho": "",
+   "nome": "adidas AE 1 Low \"Nick's Gift\"",
+   "tamanho": "43",
    "preco": null,
    "fotos": [
     "fotos/11-1.jpg"
@@ -153,12 +153,12 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Primeiro tênis assinatura do Anthony Edwards (Timberwolves) pela adidas, com o cabedal em colmeia que virou marca registrada do modelo."
+   "sobre": "Edição especial do tênis do Anthony Edwards feita para o melhor amigo dele, Nick Maddox, celebrando 8 anos de amizade. Asa em colmeia azul brilhante sobre cabedal preto, com as assinaturas dos dois na língua e na palmilha. Lançado em dezembro de 2024."
   },
   {
    "id": 12,
-   "nome": "adidas Harden Vol. 9 (vermelho/preto)",
-   "tamanho": "",
+   "nome": "BAPE x adidas Dame 9 \"Black Scarlet\"",
+   "tamanho": "44",
    "preco": null,
    "fotos": [
     "fotos/12-1.jpg"
@@ -167,12 +167,12 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": ""
+   "sobre": "Collab da adidas com a BAPE (A Bathing Ape) no 9º tênis do Damian Lillard. Vermelho e preto com a camuflagem da BAPE, detalhes dourados e a cabeça de macaco da marca no calcanhar. Lançado em agosto de 2024."
   },
   {
    "id": 13,
    "nome": "Jordan Zion 3 (azul gelo)",
-   "tamanho": "",
+   "tamanho": "43",
    "preco": null,
    "fotos": [
     "fotos/13-1.jpg"
@@ -213,8 +213,8 @@
   },
   {
    "id": 16,
-   "nome": "Nike Dunk Low (roxo/preto)",
-   "tamanho": "",
+   "nome": "Nike Dunk Low \"Wizard\"",
+   "tamanho": "43",
    "preco": null,
    "fotos": [
     "fotos/16-1.jpg"
@@ -223,12 +223,12 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": ""
+   "sobre": "Lançamento recente (outubro de 2025). Couro preto com sobreposições roxas e swoosh turquesa marmorizado, lembrando a fumaça do caldeirão de um feiticeiro. Sola translúcida."
   },
   {
    "id": 17,
-   "nome": "Nike G.T. Future Unseen Hours",
-   "tamanho": "",
+   "nome": "adidas Harden Vol. 10 \"Gold Medal\"",
+   "tamanho": "45",
    "preco": null,
    "fotos": [
     "fotos/17-1.jpg"
@@ -237,7 +237,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Da linha G.T. Future da Nike, com cabedal de espuma moldada de visual futurista. Colorway \"Unseen Hours\", em dourado com detalhes rosa."
+   "sobre": "10º tênis assinatura do James Harden pela adidas, com cabedal moldado em ondas e acabamento dourado metálico. Versão dourada lançada em junho de 2026."
   },
   {
    "id": 18,
@@ -270,7 +270,7 @@
   {
    "id": 20,
    "nome": "Air Jordan 1 High Dark Marina Blue",
-   "tamanho": "",
+   "tamanho": "41",
    "preco": null,
    "fotos": [
     "fotos/20-1.jpg"
@@ -284,7 +284,7 @@
   {
    "id": 21,
    "nome": "Air Jordan 1 High CO.JP Neutral Grey",
-   "tamanho": "",
+   "tamanho": "41",
    "preco": null,
    "fotos": [
     "fotos/21-1.jpg"
@@ -298,7 +298,7 @@
   {
    "id": 22,
    "nome": "Nike LeBron 20 (rosa)",
-   "tamanho": "",
+   "tamanho": "45",
    "preco": null,
    "fotos": [
     "fotos/22-1.jpg"
@@ -312,7 +312,7 @@
   {
    "id": 23,
    "nome": "Nike Dunk High 1985 Red Acid Wash",
-   "tamanho": "",
+   "tamanho": "42",
    "preco": null,
    "fotos": [
     "fotos/23-1.jpg"
@@ -340,7 +340,7 @@
   {
    "id": 25,
    "nome": "Air Jordan 1 High Stage Haze",
-   "tamanho": "",
+   "tamanho": "42",
    "preco": null,
    "fotos": [
     "fotos/25-1.jpg"
@@ -396,7 +396,7 @@
   {
    "id": 29,
    "nome": "Nike SB Dunk Low Polaroid",
-   "tamanho": "",
+   "tamanho": "41",
    "preco": null,
    "fotos": [
     "fotos/29-1.jpg"
@@ -410,7 +410,7 @@
   {
    "id": 30,
    "nome": "Nike SB Dunk Low Concepts Orange Lobster",
-   "tamanho": "",
+   "tamanho": "42",
    "preco": null,
    "fotos": [
     "fotos/30-1.jpg"
