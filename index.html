@@ -24,15 +24,17 @@
   .qtd { background:var(--acc); color:#06210f; font-size:11px; font-weight:800; min-width:18px; height:18px; border-radius:9px; display:inline-flex; align-items:center; justify-content:center; padding:0 5px; }
   .painel { max-width:1100px; margin:0 auto 10px; padding:0 12px; display:none; }
   .painel.on { display:block; }
-  .grupo { background:var(--card); border:1px solid var(--line); border-radius:14px; margin-bottom:8px; overflow:hidden; }
-  .grupo-cab { width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; background:none; border:0; color:var(--txt); font:inherit; font-size:15px; font-weight:600; padding:13px 14px; cursor:pointer; text-align:left; }
-  .grupo-cab small { color:var(--mute); font-weight:400; font-size:13px; margin-left:auto; }
+  .grupo { background:var(--card); border:1px solid var(--line); border-radius:19px; margin-bottom:8px; overflow:hidden; }
+  .grupo-cab { width:100%; height:38px; display:flex; align-items:center; gap:7px; background:none; border:0; color:var(--txt); font:inherit; font-size:14px; font-weight:600; padding:0 14px; cursor:pointer; text-align:left; }
+  .grupo-cab .ic { width:16px; height:16px; flex:none; }
+  .grupo-cab small { color:var(--mute); font-weight:600; font-size:13px; margin-left:auto; }
   .grupo-cab svg { width:16px; height:16px; flex:none; transition:transform .2s; color:var(--mute); }
   .grupo.aberto .grupo-cab svg { transform:rotate(180deg); }
-  .grupo-corpo { display:none; flex-wrap:wrap; gap:8px; padding:0 14px 14px; }
+  .grupo-corpo { display:none; flex-wrap:wrap; gap:8px; padding:4px 10px 10px; }
   .grupo.aberto .grupo-corpo { display:flex; }
-  .limpar { background:none; border:0; color:var(--acc); font:inherit; font-size:14px; cursor:pointer; padding:4px 2px 8px; }
-  .chip { flex:none; border:1px solid var(--line); background:transparent; color:var(--txt); padding:7px 13px; border-radius:999px; font-size:14px; cursor:pointer; }
+  .limpar { height:38px; display:inline-flex; align-items:center; gap:7px; background:var(--card); border:1px solid var(--line); border-radius:999px; color:var(--txt); font:inherit; font-size:14px; font-weight:600; cursor:pointer; padding:0 14px; margin-bottom:8px; }
+  .limpar svg { width:16px; height:16px; flex:none; }
+  .chip { flex:none; height:38px; display:inline-flex; align-items:center; border:1px solid var(--line); background:var(--card); color:var(--txt); padding:0 14px; border-radius:999px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
   .chip.on { background:var(--txt); color:var(--bg); border-color:var(--txt); }
 
   .btn-filtros, .ordem-wrap { height:38px; display:inline-flex; align-items:center; gap:7px; background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:999px; padding:0 14px; font-size:14px; font-weight:600; cursor:pointer; }
@@ -52,7 +54,6 @@
   .secao { grid-column:1/-1; margin:26px 4px 4px; padding-top:18px; border-top:1px solid var(--line); }
   .secao h2 { font-size:20px; color:#f59e0b; }
   .secao p { color:var(--mute); font-size:13px; margin-top:4px; line-height:1.45; }
-  .chip.def.on { background:#f59e0b; border-color:#f59e0b; color:#1a1300; }
   .secao.topo { margin-top:4px; padding-top:0; border-top:0; }
   .quente { position:absolute; top:8px; right:8px; background:#000c; color:#fff; font-size:11px; font-weight:700; padding:4px 8px; border-radius:999px; border:1px solid #f97316; }
   .aviso { background:#f9731622; border:1px solid #f9731666; color:#fdba74; border-radius:10px; padding:9px 12px; font-size:14px; margin-bottom:14px; }
@@ -158,18 +159,18 @@ function filtros(){
   document.getElementById("qtdFiltros").textContent = ativos || "";
   document.getElementById("painel").innerHTML = `
     <div class="grupo ${abertos.tam?'aberto':''}" data-g="tam">
-      <button class="grupo-cab">Tamanho <small>${filtro=="Todos"?"Todos":"Nº "+esc(filtro)}</small>${chev}</button>
+      <button class="grupo-cab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>Tamanho <small>${filtro=="Todos"?"Todos":"Nº "+esc(filtro)}</small>${chev}</button>
       <div class="grupo-corpo">${["Todos",...tams].map(x=>`<button class="chip ${x==filtro?'on':''}" data-t="${esc(x)}">${x=="Todos"?"Todos":"Nº "+esc(x)}</button>`).join("")}</div>
     </div>
     ${temDef?`<div class="grupo ${abertos.cond?'aberto':''}" data-g="cond">
-      <button class="grupo-cab">Condição <small>${nomeCond[cond]}</small>${chev}</button>
+      <button class="grupo-cab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Condição <small>${nomeCond[cond]}</small>${chev}</button>
       <div class="grupo-corpo">
         <button class="chip ${cond=='todos'?'on':''}" data-c="todos">Todas</button>
         <button class="chip ${cond=='ok'?'on':''}" data-c="ok">Em bom estado</button>
         <button class="chip def ${cond=='defeito'?'on':''}" data-c="defeito">Com defeito</button>
       </div>
     </div>`:""}
-    ${ativos?'<button class="limpar" id="limpar">Limpar filtros</button>':""}`;
+    ${ativos?'<button class="limpar" id="limpar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Limpar filtros</button>':""}`;
   const p = document.getElementById("painel");
   p.querySelectorAll(".grupo-cab").forEach(b=>b.onclick=()=>{ const g=b.parentElement.dataset.g; abertos[g]=!abertos[g]; filtros(); });
   p.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ filtro=b.dataset.t; filtros(); render(); });
