@@ -66,7 +66,7 @@
   .estado { color:var(--mute); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .base { margin-top:auto; padding-top:4px; display:flex; align-items:center; justify-content:space-between; gap:6px; }
   .preco { font-weight:800; font-size:15px; }
-  .zapmini { flex:none; width:32px; height:32px; border-radius:50%; background:var(--acc); color:#06210f; display:flex; align-items:center; justify-content:center; }
+  .zapmini { flex:none; width:32px; height:32px; border-radius:50%; background:linear-gradient(45deg,#f9ce34,#ee2a7b 50%,#6228d7); color:#fff; display:flex; align-items:center; justify-content:center; }
   .zapmini svg { width:18px; height:18px; }
   footer { text-align:center; color:var(--mute); font-size:13px; padding:0 18px 30px; }
   .vazio { grid-column:1/-1; text-align:center; color:var(--mute); padding:40px 0; }
@@ -96,9 +96,11 @@
   .bloco { margin-bottom:14px; }
   .bloco b { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--mute); margin-bottom:4px; }
   .bloco p { font-size:15px; line-height:1.5; white-space:pre-line; }
-  .zap { display:flex; align-items:center; justify-content:center; gap:8px; background:var(--acc); color:#06210f; font-weight:800; text-decoration:none; border-radius:14px; padding:14px; font-size:16px; }
+  .zap { display:flex; align-items:center; justify-content:center; gap:8px; background:linear-gradient(45deg,#f9ce34,#ee2a7b 50%,#6228d7); color:#fff; font-weight:800; text-decoration:none; border-radius:14px; padding:14px; font-size:16px; }
   .zap svg { width:20px; height:20px; }
   .zap.off { background:var(--line); color:var(--mute); pointer-events:none; }
+  #toast { position:fixed; left:50%; bottom:90px; transform:translate(-50%,20px); background:#fff; color:#111; font-size:14px; font-weight:600; padding:11px 16px; border-radius:999px; box-shadow:0 6px 24px rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:.25s; z-index:9999; max-width:90vw; text-align:center; }
+  #toast.on { opacity:1; transform:translate(-50%,0); }
 </style>
 </head>
 <body>
@@ -128,7 +130,7 @@
 </div>
 <div class="painel" id="painel"></div>
 <main id="lista"></main>
-<footer>Combinamos entrega ou envio pelo WhatsApp · <a href="https://instagram.com/gabrieloliveirashz" target="_blank" rel="noopener" style="color:var(--mute)">@gabrieloliveirashz</a></footer>
+<footer>Combinamos entrega ou envio pela DM do Instagram · <a href="https://instagram.com/gabrieloliveirashz" target="_blank" rel="noopener" style="color:var(--mute)">@gabrieloliveirashz</a></footer>
 
 <div class="modal" id="modal">
   <div class="sheet" id="sheet"></div>
@@ -141,14 +143,32 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const brl = v => Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
 const estadoTxt = t => [t.otimoEstado && PADRAO, t.caixa && "Acompanha caixa original.", t.descricao].filter(Boolean).join("\n");
 const estadoCurto = t => t.otimoEstado ? "Ótimo estado" + (t.caixa ? " · com caixa" : "") : (t.descricao || "").split("\n")[0] || (t.caixa ? "Com caixa" : "");
-const zap = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>';
+const zap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>';
+const INSTA = "gabrieloliveirashz";
 
-function linkZap(t){
-  let m = `Oi! Vi seu desapego e tenho interesse no *${t.nome}*`;
+function msgTenis(t){
+  let m = `Oi! Vi seu desapego e tenho interesse no ${t.nome}`;
   if (t.tamanho) m += `, tamanho ${t.tamanho}`;
   if (t.preco) m += ` (${brl(t.preco)})`;
-  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m + ". Ainda está disponível?")}`;
+  return m + ". Ainda está disponível?";
 }
+function linkZap(t){ return `https://ig.me/m/${INSTA}`; }
+function copiar(txt){
+  try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt); return; } } catch(e){}
+  const a=document.createElement("textarea"); a.value=txt; a.setAttribute("readonly",""); a.style.cssText="position:fixed;top:-1000px;opacity:0";
+  document.body.appendChild(a); a.select(); try{document.execCommand("copy");}catch(e){} a.remove();
+}
+function avisar(txt){
+  let el=document.getElementById("toast");
+  if(!el){ el=document.createElement("div"); el.id="toast"; document.body.appendChild(el); }
+  el.textContent=txt; el.classList.add("on"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"),3500);
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-dm]"); if (!a) return;
+  const t = TENIS.find(x => String(x.id) == a.dataset.dm); if (!t) return;
+  copiar(msgTenis(t));
+  avisar("Mensagem copiada! É só colar na conversa do Instagram.");
+}, true);
 
 const abertos = { tam:false, cond:false };
 const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>';
@@ -195,7 +215,7 @@ function cardHTML(t){ return `
         ${estadoCurto(t)?`<div class="estado">${esc(estadoCurto(t))}</div>`:""}
         <div class="base">
           <span class="preco">${t.vendido?"Vendido":(t.preco?brl(t.preco):"Consulte")}</span>
-          ${t.vendido?"":`<a class="zapmini" href="${linkZap(t)}" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">${zap}</a>`}
+          ${t.vendido?"":`<a class="zapmini" data-dm="${t.id}" href="${linkZap(t)}" target="_blank" rel="noopener" aria-label="Chamar na DM do Instagram">${zap}</a>`}
         </div>
       </div>
     </div>`; }
@@ -229,7 +249,7 @@ function abrir(id, empurrar = true){
       ${est?`<div class="bloco"><b>Estado</b><p>${esc(est)}</p></div>`:""}
       ${t.sobre?`<div class="bloco"><b>Sobre o tênis</b><p>${esc(t.sobre)}</p></div>`:""}
     </div>
-    <div class="rodape"><a class="zap ${t.vendido?'off':''}" href="${linkZap(t)}" target="_blank" rel="noopener">${zap}${t.vendido?"Já foi vendido":"Tenho interesse"}</a></div>`;
+    <div class="rodape"><a class="zap ${t.vendido?'off':''}" data-dm="${t.id}" href="${linkZap(t)}" target="_blank" rel="noopener">${zap}${t.vendido?"Já foi vendido":"Tenho interesse · chamar na DM"}</a></div>`;
   const slides = document.querySelector(".slides"), dots = document.querySelectorAll(".dots i");
   slides.addEventListener("scroll", () => { const i = Math.round(slides.scrollLeft / slides.clientWidth); dots.forEach((d,k)=>d.classList.toggle("on", k==i)); });
   document.querySelectorAll(".seta").forEach(b => b.onclick = () => slides.scrollBy({ left: (b.classList.contains("d") ? 1 : -1) * slides.clientWidth, behavior:"smooth" }));
