@@ -125,7 +125,7 @@
    "id": 9,
    "nome": "Puma Rise Nitro \"Neymar Jr.\"",
    "tamanho": "42",
-   "preco": null,
+   "preco": 800,
    "fotos": [
     "fotos/09-1.jpg"
    ],
@@ -140,7 +140,7 @@
    "id": 10,
    "nome": "Nike LeBron 21 (multicolor)",
    "tamanho": "43",
-   "preco": null,
+   "preco": 900,
    "fotos": [
     "fotos/10-1.jpg"
    ],
@@ -200,7 +200,7 @@
    "id": 14,
    "nome": "Nike Air Max 90 \"Shanghai\"",
    "tamanho": "41",
-   "preco": null,
+   "preco": 500,
    "fotos": [
     "fotos/14-1.jpg"
    ],
@@ -260,7 +260,7 @@
    "id": 18,
    "nome": "Nike Dunk High \"Syracuse\"",
    "tamanho": "41",
-   "preco": null,
+   "preco": 500,
    "fotos": [
     "fotos/18-1.jpg"
    ],
