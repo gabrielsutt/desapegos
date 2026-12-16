@@ -45,7 +45,7 @@
   },
   {
    "id": 4,
-   "nome": "adidas AE 1",
+   "nome": "Adidas AE 1",
    "tamanho": "43",
    "preco": 1000,
    "fotos": [
@@ -55,7 +55,7 @@
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
-   "sobre": "Primeiro tênis assinatura do Anthony Edwards (Timberwolves) pela adidas, com o cabedal em colmeia que virou marca registrada do modelo."
+   "sobre": "Primeiro tênis assinatura do Anthony Edwards pela adidas, com o cabedal em colmeia que virou marca registrada do modelo."
   },
   {
    "id": 5,
