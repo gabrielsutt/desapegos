@@ -73,9 +73,9 @@
   },
   {
    "id": 6,
-   "nome": "adidas ADI2000 (verde/preto)",
+   "nome": "adidas ADI2000",
    "tamanho": "",
-   "preco": null,
+   "preco": 400,
    "fotos": [
     "fotos/06-1.jpg"
    ],
@@ -87,16 +87,16 @@
   },
   {
    "id": 7,
-   "nome": "Puma MB.01 (rosa)",
-   "tamanho": "",
-   "preco": null,
+   "nome": "MB 01 Iridescent - Rosa",
+   "tamanho": "44",
+   "preco": 800,
    "fotos": [
     "fotos/07-1.jpg"
    ],
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false,
+   "caixa": true,
    "sobre": ""
   },
   {
