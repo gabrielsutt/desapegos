@@ -30,6 +30,9 @@
   .secao { grid-column:1/-1; margin:26px 4px 4px; padding-top:18px; border-top:1px solid var(--line); }
   .secao h2 { font-size:20px; color:#f59e0b; }
   .secao p { color:var(--mute); font-size:13px; margin-top:4px; line-height:1.45; }
+  .chip.def.on { background:#f59e0b; border-color:#f59e0b; color:#1a1300; }
+  .filtros .div { flex:none; width:1px; background:var(--line); margin:4px 2px; }
+  .secao.topo { margin-top:4px; padding-top:0; border-top:0; }
   .selo.def { background:#f59e0b; color:#1a1300; }
   .selo { position:absolute; top:8px; left:8px; background:#ef4444; color:#fff; font-weight:700; font-size:11px; padding:3px 8px; border-radius:999px; }
   .info { padding:9px 10px 10px; display:flex; flex-direction:column; gap:3px; flex:1; }
@@ -87,7 +90,7 @@
 </div>
 
 <script>
-let WHATSAPP = "", TENIS = [], PADRAO = "", filtro = "Todos";
+let WHATSAPP = "", TENIS = [], PADRAO = "", filtro = "Todos", cond = "todos";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const brl = v => Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
 const estadoTxt = t => [t.otimoEstado && PADRAO, t.caixa && "Acompanha caixa original.", t.descricao].filter(Boolean).join("\n");
@@ -103,10 +106,14 @@ function linkZap(t){
 
 function filtros(){
   const tams = [...new Set(TENIS.filter(t=>t.tamanho).map(t=>String(t.tamanho)))].sort((a,b)=>parseFloat(a)-parseFloat(b));
+  const temDef = TENIS.some(t => t.defeito);
   const nav = document.getElementById("filtros");
-  if (!tams.length) { nav.style.display="none"; return; }
-  nav.innerHTML = ["Todos",...tams].map(x=>`<button class="chip ${x==filtro?'on':''}" data-t="${esc(x)}">${x=="Todos"?x:"Nº "+esc(x)}</button>`).join("");
-  nav.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ filtro=b.dataset.t; filtros(); render(); });
+  nav.innerHTML = ["Todos",...tams].map(x=>`<button class="chip ${x==filtro?'on':''}" data-t="${esc(x)}">${x=="Todos"?"Todos os tamanhos":"Nº "+esc(x)}</button>`).join("")
+    + (temDef ? `<span class="div"></span>
+      <button class="chip ${cond=='ok'?'on':''}" data-c="ok">Em bom estado</button>
+      <button class="chip def ${cond=='defeito'?'on':''}" data-c="defeito">Com defeito</button>` : "");
+  nav.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ filtro=b.dataset.t; filtros(); render(); });
+  nav.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ cond = cond==b.dataset.c ? "todos" : b.dataset.c; filtros(); render(); });
 }
 
 function cardHTML(t){ return `
@@ -128,12 +135,12 @@ function cardHTML(t){ return `
       </div>
     </div>`; }
 function render(){
-  const base = TENIS.filter(t => filtro=="Todos" || String(t.tamanho)==filtro).sort((a,b)=>a.vendido-b.vendido);
+  const base = TENIS.filter(t => filtro=="Todos" || String(t.tamanho)==filtro).filter(t => cond=="todos" || (cond=="defeito" ? t.defeito : !t.defeito)).sort((a,b)=>a.vendido-b.vendido);
   const bons = base.filter(t => !t.defeito), ruins = base.filter(t => t.defeito);
   const el = document.getElementById("lista");
   if (!base.length) { el.innerHTML = '<p class="vazio">Nada nesse tamanho por enquanto.</p>'; return; }
   el.innerHTML = bons.map(cardHTML).join("") + (ruins.length ? `
-    <div class="secao"><h2>Com defeito</h2><p>Tênis com algum problema (ex.: sola descolando), por isso o preço mais baixo. O defeito está descrito em cada um. Ótimos pra quem conserta ou quer um par pra usar sem dó.</p></div>
+    <div class="secao ${bons.length?'':'topo'}"><h2>Com defeito</h2><p>Tênis com algum problema (ex.: sola descolando), por isso o preço mais baixo. O defeito está descrito em cada um. Ótimos pra quem conserta ou quer um par pra usar sem dó.</p></div>
     ${ruins.map(cardHTML).join("")}` : "");
 }
 
