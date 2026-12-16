@@ -11,7 +11,7 @@
    ],
    "vendido": false,
    "descricao": "Tênis muito bom, porém está soltando a sola, por isso esse preço",
-   "otimoEstado": true,
+   "otimoEstado": false,
    "caixa": false,
    "sobre": ""
   },
