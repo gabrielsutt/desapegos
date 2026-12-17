@@ -275,7 +275,7 @@
   },
   {
    "id": 17,
-   "nome": "adidas Harden Vol. 10 \"Gold Medal\"",
+   "nome": "Adidas Harden Vol. 10 \"Gold Medal\"",
    "tamanho": "45",
    "preco": 900,
    "fotos": [
@@ -570,7 +570,7 @@
    "fotos": [
     "fotos/34-1.jpg"
    ],
-   "vendido": false,
+   "vendido": true,
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
