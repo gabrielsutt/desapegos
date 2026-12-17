@@ -31,7 +31,7 @@
    "caixa": false,
    "sobre": "Da linha G.T. de performance da Nike, criada para os armadores mais rápidos da NBA. O Cut 2 foi feito pra arrancadas, freadas e mudanças de direção bruscas, com o pé bem baixo e colado na quadra. Visual escuro com o reflexo furta-cor no calcanhar.",
    "defeito": false,
-   "interesse": false,
+   "interesse": true,
    "relevancia": 6
   },
   {
