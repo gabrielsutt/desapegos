@@ -137,7 +137,7 @@
 </div>
 
 <script>
-let WHATSAPP = "", TENIS = [], PADRAO = "", filtro = "Todos", cond = "todos", ordem = "relevancia";
+let TENIS = [], PADRAO = "", filtro = "Todos", cond = "todos", ordem = "relevancia";
 const porPreco = (a, b) => { if (!a.preco && !b.preco) return 0; if (!a.preco) return 1; if (!b.preco) return -1; return ordem === "menor" ? a.preco - b.preco : b.preco - a.preco; };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const brl = v => Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
@@ -274,7 +274,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); })
 window.addEventListener("popstate", () => { if (location.hash) abrir(location.hash.slice(1), false); else fechar(false); });
 
 fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
-  WHATSAPP = d.whatsapp; TENIS = d.tenis; PADRAO = d.textoPadrao || "Tênis em ótimo estado, usado poucas vezes.";
+  TENIS = d.tenis; PADRAO = d.textoPadrao || "Tênis em ótimo estado, usado poucas vezes.";
   filtros(); render();
   if (location.hash) abrir(location.hash.slice(1), false);
 });
