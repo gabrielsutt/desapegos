@@ -75,6 +75,7 @@
 <input type="file" id="arquivo" accept="image/*" multiple class="hide">
 
 <script>
+const AUTOR = { name: "gabrielsutt", email: "gabrielsutt@users.noreply.github.com" };
 const REPO = "gabrielsutt/desapegos", BRANCH = "main", API = "https://api.github.com/repos/" + REPO + "/contents/";
 let token = localStorage.getItem("gh_token_desapegos") || "";
 let dados = null, shaDados = null, shaCarregado = null, sujo = false, alvoFoto = null;
@@ -215,7 +216,7 @@ $("publicar").onclick = async () => {
     let n = 0;
     for (const p of pendentes) {
       $("status").textContent = `Enviando fotos ${++n}/${pendentes.length}...`;
-      await gh(p, { method: "PUT", body: JSON.stringify({ message: "Foto " + p, content: novasFotos[p], branch: BRANCH }) });
+      await gh(p, { method: "PUT", body: JSON.stringify({ message: "Foto " + p, content: novasFotos[p], branch: BRANCH, author: AUTOR, committer: AUTOR }) });
       delete novasFotos[p];
     }
     $("status").textContent = "Salvando dados...";
@@ -227,7 +228,7 @@ $("publicar").onclick = async () => {
       return;
     }
     shaDados = atual.sha;
-    const r = await gh("data.json", { method: "PUT", body: JSON.stringify({ message: "Atualiza catálogo", content: b64(JSON.stringify(dados, null, 1)), sha: shaDados, branch: BRANCH }) });
+    const r = await gh("data.json", { method: "PUT", body: JSON.stringify({ message: "Atualiza catálogo", content: b64(JSON.stringify(dados, null, 1)), sha: shaDados, branch: BRANCH, author: AUTOR, committer: AUTOR }) });
     shaDados = shaCarregado = r.content.sha; sujo = false;
     $("status").textContent = "Publicado! O site atualiza em 1 a 2 min."; $("status").style.color = "#25d366";
   } catch(e){
