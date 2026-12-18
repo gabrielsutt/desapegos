@@ -69,10 +69,14 @@
   .ntam { position:absolute; left:7px; bottom:7px; background:#000; color:#fff; font-size:14px; font-weight:700; line-height:1; padding:5px 8px; border-radius:6px; }
   .tagscapa { position:absolute; top:8px; left:8px; display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
   .tagscapa .selo { position:static; }
+  .raro { background:linear-gradient(135deg,#fde68a,#f59e0b); color:#3b2300; font-weight:800; font-size:11px; letter-spacing:.5px; padding:3px 8px; border-radius:999px; }
+  .dchip.raro { color:#fcd34d; border-color:#f59e0b66; background:#f59e0b14; }
+  .dchip.raro.on { background:#f59e0b; color:#3b2300; border-color:#f59e0b; }
   .novo { background:#3b82f6; color:#fff; font-weight:800; font-size:11px; letter-spacing:.5px; padding:3px 8px; border-radius:999px; }
   .desc { background:#22c55e; color:#052e14; font-weight:800; font-size:11px; padding:3px 8px; border-radius:999px; }
   s.de { color:var(--mute); font-weight:500; font-size:.8em; margin-right:2px; }
   .por { color:#22c55e; }
+  .aviso.raro { border-color:#f59e0b; color:#fde68a; background:#f59e0b1a; }
   .aviso.promo { border-color:#22c55e; color:#bbf7d0; background:#22c55e1a; }
   .nfotos { position:absolute; right:6px; bottom:6px; background:#000a; color:#fff; font-size:11px; line-height:1; padding:4px 6px; border-radius:5px; }
   .secao { grid-column:1/-1; margin:26px 4px 4px; padding-top:18px; border-top:1px solid var(--line); }
@@ -165,7 +169,7 @@
 
 <script>
 let TENIS = [], PADRAO = "", ordem = "relevancia";
-const F = { tam:new Set(), marca:new Set(), preco:"", cond:"todos", promo:false, novo:false };
+const F = { tam:new Set(), marca:new Set(), preco:"", cond:"todos", promo:false, novo:false, raro:false };
 const promo = t => (t.precoPromo && t.preco && t.precoPromo < t.preco) ? t.precoPromo : null;
 const pf = t => promo(t) || t.preco;
 const pct = t => Math.round((1 - promo(t) / t.preco) * 100);
@@ -221,6 +225,7 @@ function passa(t, ignora){
   if (ignora!="cond" && F.cond!="todos" && (F.cond=="defeito" ? !t.defeito : t.defeito)) return false;
   if (ignora!="promo" && F.promo && !(promo(t) && !t.vendido)) return false;
   if (ignora!="novo" && F.novo && !(t.novo && !t.vendido)) return false;
+  if (ignora!="raro" && F.raro && !(t.raro && !t.vendido)) return false;
   return true;
 }
 const conta = (cat, fn) => TENIS.filter(t => passa(t, cat) && fn(t)).length;
@@ -251,8 +256,10 @@ function filtros(){
   const nP = conta("promo", t=>promo(t)&&!t.vendido), nN = conta("novo", t=>t.novo&&!t.vendido);
   document.getElementById("destaques").innerHTML =
     (TENIS.some(t=>promo(t)&&!t.vendido)?`<button class="dchip promo ${F.promo?'on':''}" id="dPromo">🏷️ Em promoção <b>${nP}</b></button>`:"") +
+    (TENIS.some(t=>t.raro&&!t.vendido)?`<button class="dchip raro ${F.raro?'on':''}" id="dRaro">💎 Raros <b>${conta("raro", t=>t.raro&&!t.vendido)}</b></button>`:"") +
     (TENIS.some(t=>t.novo&&!t.vendido)?`<button class="dchip novo ${F.novo?'on':''}" id="dNovo">🆕 Novidades <b>${nN}</b></button>`:"");
   const dp=document.getElementById("dPromo"); if(dp) dp.onclick=()=>{ F.promo=!F.promo; atualiza(); };
+  const dr=document.getElementById("dRaro"); if(dr) dr.onclick=()=>{ F.raro=!F.raro; atualiza(); };
   const dn=document.getElementById("dNovo"); if(dn) dn.onclick=()=>{ F.novo=!F.novo; atualiza(); };
   // filtros ativos (pílulas removíveis)
   const at = [...[...F.tam].map(x=>["t",x,"Nº "+x]), ...[...F.marca].map(x=>["m",x,x]), ...(F.preco?[["p",F.preco,FAIXAS.find(x=>x[0]==F.preco)[1]]]:[]), ...(F.cond!="todos"?[["c",F.cond,F.cond=="ok"?"Em bom estado":"Com defeito"]]:[])];
@@ -272,6 +279,7 @@ function cardHTML(t){ return `
         ${t.fotos.length>1?`<span class="nfotos">${t.fotos.length} fotos</span>`:""}
         ${t.interesse&&!t.vendido?`<span class="quente">🔥 Interessados</span>`:""}
         <div class="tagscapa">
+          ${t.raro&&!t.vendido?'<span class="raro">💎 RARO</span>':""}
           ${t.novo&&!t.vendido?'<span class="novo">NEW</span>':""}
           ${t.vendido?'<span class="selo">VENDIDO</span>':(t.defeito?'<span class="selo def">COM DEFEITO</span>':"")}
           ${promo(t)&&!t.vendido?`<span class="desc">🏷️ DESCONTO -${pct(t)}%</span>`:""}
@@ -313,6 +321,7 @@ function abrir(id, empurrar = true){
         ${t.tamanho?`<span class="tam">Nº ${esc(t.tamanho)}</span>`:"<span></span>"}
         <span class="valor">${precoHTML(t)}</span>
       </div>
+      ${t.raro&&!t.vendido?`<div class="aviso raro">💎 Par raro: collab ou edição de tiragem limitada, difícil de achar por aí.</div>`:""}
       ${promo(t)&&!t.vendido?`<div class="aviso promo">🏷️ Em promoção: de ${brl(t.preco)} por ${brl(promo(t))} (${pct(t)}% off).</div>`:""}
       ${t.interesse&&!t.vendido?`<div class="aviso">🔥 Tem gente interessada e negociando esse tênis. Se gostou, chama logo!</div>`:""}
       ${est?`<div class="bloco"><b>Estado</b><p>${esc(est)}</p></div>`:""}

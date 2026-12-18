@@ -50,7 +50,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 7,
-   "precoPromo": 850
+   "precoPromo": 850,
+   "raro": true
   },
   {
    "id": 4,
@@ -68,7 +69,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 7,
-   "precoPromo": 900
+   "precoPromo": 900,
+   "raro": true
   },
   {
    "id": 5,
@@ -189,7 +191,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 7,
-   "precoPromo": 900
+   "precoPromo": 900,
+   "raro": true
   },
   {
    "id": 12,
@@ -207,7 +210,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 7,
-   "precoPromo": 1100
+   "precoPromo": 1100,
+   "raro": true
   },
   {
    "id": 13,
@@ -362,7 +366,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 8,
-   "precoPromo": 800
+   "precoPromo": 800,
+   "raro": true
   },
   {
    "id": 22,
@@ -501,7 +506,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 9,
-   "precoPromo": 600
+   "precoPromo": 600,
+   "raro": true
   },
   {
    "id": 30,
@@ -519,7 +525,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 10,
-   "precoPromo": 1200
+   "precoPromo": 1200,
+   "raro": true
   },
   {
    "id": 31,
@@ -682,7 +689,8 @@
    "interesse": false,
    "relevancia": 7,
    "oculto": false,
-   "novo": true
+   "novo": true,
+   "raro": true
   },
   {
    "id": 40,
@@ -1048,7 +1056,8 @@
    "relevancia": 6,
    "oculto": false,
    "precoPromo": 900,
-   "novo": true
+   "novo": true,
+   "raro": true
   },
   {
    "id": 60,
