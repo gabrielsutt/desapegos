@@ -100,7 +100,8 @@
    "sobre": "Releitura moderna dos tênis de skate dos anos 2000, quando a moda era tênis gordinho, sola grossa e muita camurça. O ADI2000 resgata esse visual com as três listras gigantes na lateral.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 3
+   "relevancia": 3,
+   "precoPromo": 350
   },
   {
    "id": 7,
@@ -338,7 +339,8 @@
    "sobre": "Jordan 1 High OG no shape original de 1985. A colorway \"Dark Marina Blue\" pega a ideia do clássico azul e preto, mas num azul mais fechado e elegante. Couro de qualidade e muita procura entre colecionadores.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 8
+   "relevancia": 8,
+   "precoPromo": 650
   },
   {
    "id": 21,
@@ -355,7 +357,8 @@
    "sobre": "No começo dos anos 2000, a Nike lançou no Japão a linha CO.JP (\"Concept Japan\"), com cores exclusivas pro mercado japonês que viraram objeto de desejo no mundo todo. Essa é a homenagem a esse período: couro metálico prata com camurça cinza, um Jordan 1 diferente de tudo.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 8
+   "relevancia": 8,
+   "precoPromo": 800
   },
   {
    "id": 22,
@@ -474,7 +477,8 @@
    "sobre": "Nos anos 90, a linha ACG (All Conditions Gear) da Nike fazia tênis pra trilha e montanha com cores marcantes. Esse SB Dunk copia exatamente o ACG Terra \"Celadon\" daquela época: camurça felpuda roxa e bege, swoosh azul e entressola branca com pintinhas pretas.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 8
+   "relevancia": 8,
+   "precoPromo": 550
   },
   {
    "id": 29,
@@ -491,7 +495,8 @@
    "sobre": "Collab da Nike SB com a Polaroid, a marca das câmeras de foto instantânea. O swoosh traz as listras coloridas do logo da Polaroid sobre o cabedal preto, e a parte branca no calcanhar lembra a moldura das fotos. Um dos SB Dunks mais legais dos últimos anos.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 9
+   "relevancia": 9,
+   "precoPromo": 600
   },
   {
    "id": 30,
@@ -508,7 +513,8 @@
    "sobre": "A série Lobster é uma lenda dos SB Dunks. A Concepts, loja de Boston, cidade famosa pela lagosta, criou o primeiro em 2008, e cada nova cor vira caça ao tesouro entre colecionadores. Essa é a versão laranja: camurça com pintinhas imitando a casca da lagosta, swoosh com contorno branco e forro xadrez de toalha de restaurante.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 10
+   "relevancia": 10,
+   "precoPromo": 1200
   },
   {
    "id": 31,
@@ -559,7 +565,8 @@
    "sobre": "Da coleção Siempre Familia, a homenagem da Nike ao Día de los Muertos mexicano. Cada detalhe é simbólico: o couro texturizado, os bordados que imitam artesanato e o lagarto (alebrije) no calcanhar. Um dos Dunks mais bonitos e originais já feitos.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 8
+   "relevancia": 8,
+   "precoPromo": 600
   },
   {
    "id": 34,
