@@ -293,7 +293,7 @@ function cardHTML(t){ return `
           ${t.raro&&!t.vendido?'<span class="raro">💎 EXCLUSIVO</span>':""}
           ${t.novo&&!t.vendido?'<span class="novo">NEW</span>':""}
           ${t.vendido?'<span class="selo">VENDIDO</span>':(t.defeito?'<span class="selo def">COM DEFEITO</span>':"")}
-          ${promo(t)&&!t.vendido?`<span class="desc">🏷️ DESCONTO -${pct(t)}%</span>`:""}
+          ${promo(t)&&!t.vendido?`<span class="desc">🏷️ -${pct(t)}%</span>`:""}
         </div>
       </div>
       <div class="info">
