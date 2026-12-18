@@ -940,7 +940,7 @@
   {
    "id": 56,
    "nome": "Air Jordan Legacy 312 Low \"Chicago\"",
-   "tamanho": "",
+   "tamanho": "42",
    "preco": 450,
    "fotos": [
     "fotos/56-1.jpg",
@@ -959,7 +959,7 @@
   {
    "id": 57,
    "nome": "Nike Book 1 \"Forrest Gump\"",
-   "tamanho": "",
+   "tamanho": "43",
    "preco": 1200,
    "fotos": [
     "fotos/57-1.jpg"
@@ -977,7 +977,7 @@
   {
    "id": 58,
    "nome": "Nike Ja 2 \"Tree Top\" (Christmas)",
-   "tamanho": "",
+   "tamanho": "44",
    "preco": 650,
    "fotos": [
     "fotos/58-1.jpg"
@@ -995,7 +995,7 @@
   {
    "id": 59,
    "nome": "Nike Ja 1 \"Year of the Dragon\" (Chinese New Year)",
-   "tamanho": "",
+   "tamanho": "43",
    "preco": 1300,
    "fotos": [
     "fotos/59-1.jpg"
@@ -1031,7 +1031,7 @@
   {
    "id": 61,
    "nome": "Nike Zoom Freak 5 \"Thanks for Sharing\" (All-Star)",
-   "tamanho": "",
+   "tamanho": "43",
    "preco": 450,
    "fotos": [
     "fotos/61-1.jpg"
@@ -1049,7 +1049,7 @@
   {
    "id": 62,
    "nome": "Nike KD 18 \"Slim Reaper\"",
-   "tamanho": "",
+   "tamanho": "43",
    "preco": 900,
    "fotos": [
     "fotos/62-1.jpg"
