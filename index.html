@@ -180,7 +180,7 @@
 
 <script>
 let TENIS = [], PADRAO = "", ordem = "relevancia";
-const F = { tam:new Set(), marca:new Set(), preco:"", cond:"todos", promo:false, novo:false, raro:false };
+const F = { tam:new Set(), marca:new Set(), preco:"", cond:"todos", promo:false, novo:false, raro:false, jogo:false };
 const promo = t => (t.precoPromo && t.preco && t.precoPromo < t.preco) ? t.precoPromo : null;
 const pf = t => promo(t) || t.preco;
 const pct = t => Math.round((1 - promo(t) / t.preco) * 100);
@@ -228,19 +228,21 @@ const FAIXAS = [["a","Até R$ 500",0,500],["b","R$ 500 a 800",501,800],["c","R$ 
 const ic = { tam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>',
   marca:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
   preco:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+  jogo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2v20M5 5c3 3 3 11 0 14M19 5c-3 3-3 11 0 14"/></svg>',
   cond:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>' };
 function passa(t, ignora){
   if (ignora!="tam" && F.tam.size && !F.tam.has(String(t.tamanho))) return false;
   if (ignora!="marca" && F.marca.size && !F.marca.has(marcaDe(t))) return false;
   if (ignora!="preco" && F.preco){ const f = FAIXAS.find(x=>x[0]==F.preco), v = pf(t); if (!v || v<f[2] || v>f[3]) return false; }
   if (ignora!="cond" && F.cond!="todos" && (F.cond=="defeito" ? !t.defeito : t.defeito)) return false;
+  if (ignora!="jogo" && F.jogo && !t.jogo) return false;
   if (ignora!="promo" && F.promo && !(promo(t) && !t.vendido)) return false;
   if (ignora!="novo" && F.novo && !(t.novo && !t.vendido)) return false;
   if (ignora!="raro" && F.raro && !(t.raro && !t.vendido)) return false;
   return true;
 }
 const conta = (cat, fn) => TENIS.filter(t => passa(t, cat) && fn(t)).length;
-const nAtivos = () => F.tam.size + F.marca.size + (F.preco?1:0) + (F.cond!="todos"?1:0);
+const nAtivos = () => F.tam.size + F.marca.size + (F.preco?1:0) + (F.cond!="todos"?1:0) + (F.jogo?1:0);
 function filtros(){
   document.getElementById("qtdFiltros").textContent = nAtivos() || "";
   const tams = [...new Set(TENIS.filter(t=>t.tamanho).map(t=>String(t.tamanho)))].sort((a,b)=>parseFloat(a)-parseFloat(b));
@@ -252,6 +254,7 @@ function filtros(){
     ${sec("tam","Tamanho", F.tam.size?[...F.tam].map(x=>"Nº "+x).join(", "):"", tams.map(x=>chip("data-t",x,"Nº "+esc(x),F.tam.has(x),conta("tam",t=>String(t.tamanho)==x))).join(""))}
     ${sec("marca","Marca", [...F.marca].join(", "), marcas.map(m=>chip("data-m",m,esc(m),F.marca.has(m),conta("marca",t=>marcaDe(t)==m))).join(""))}
     ${sec("preco","Faixa de preço", F.preco?FAIXAS.find(x=>x[0]==F.preco)[1]:"", FAIXAS.map(f=>chip("data-p",f[0],f[1],F.preco==f[0],conta("preco",t=>{const v=pf(t);return v&&v>=f[2]&&v<=f[3];}))).join(""))}
+    ${TENIS.some(t=>t.jogo)?sec("jogo","Uso", F.jogo?"Pra jogar":"", chip("data-j","1","🏀 Pra jogar",F.jogo,conta("jogo",t=>t.jogo))):""}
     ${TENIS.some(t=>t.defeito)?sec("cond","Condição", F.cond=="ok"?"Em bom estado":F.cond=="defeito"?"Com defeito":"", chip("data-c","ok","Em bom estado",F.cond=="ok",conta("cond",t=>!t.defeito))+chip("data-c","defeito","Com defeito",F.cond=="defeito",conta("cond",t=>t.defeito))):""}
     <div class="pfoot"><button class="lp" id="limpar">Limpar</button><button class="ver" id="verRes">Ver ${total} tênis</button></div>
   </div>`;
@@ -261,7 +264,8 @@ function filtros(){
   p.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ tog(F.marca,b.dataset.m); atualiza(); });
   p.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ F.preco = F.preco==b.dataset.p ? "" : b.dataset.p; atualiza(); });
   p.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ F.cond = F.cond==b.dataset.c ? "todos" : b.dataset.c; atualiza(); });
-  document.getElementById("limpar").onclick=()=>{ F.tam.clear(); F.marca.clear(); F.preco=""; F.cond="todos"; atualiza(); };
+  p.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{ F.jogo=!F.jogo; atualiza(); });
+  document.getElementById("limpar").onclick=()=>{ F.tam.clear(); F.marca.clear(); F.preco=""; F.cond="todos"; F.jogo=false; atualiza(); };
   document.getElementById("verRes").onclick=()=>{ fechaPainel(); document.getElementById("lista").scrollIntoView({behavior:"smooth", block:"start"}); };
   // destaques (fora do painel)
   const nP = conta("promo", t=>promo(t)&&!t.vendido), nN = conta("novo", t=>t.novo&&!t.vendido);
@@ -273,10 +277,10 @@ function filtros(){
   const dr=document.getElementById("dRaro"); if(dr) dr.onclick=()=>{ F.raro=!F.raro; atualiza(); };
   const dn=document.getElementById("dNovo"); if(dn) dn.onclick=()=>{ F.novo=!F.novo; atualiza(); };
   // filtros ativos (pílulas removíveis)
-  const at = [...[...F.tam].map(x=>["t",x,"Nº "+x]), ...[...F.marca].map(x=>["m",x,x]), ...(F.preco?[["p",F.preco,FAIXAS.find(x=>x[0]==F.preco)[1]]]:[]), ...(F.cond!="todos"?[["c",F.cond,F.cond=="ok"?"Em bom estado":"Com defeito"]]:[])];
+  const at = [...[...F.tam].map(x=>["t",x,"Nº "+x]), ...[...F.marca].map(x=>["m",x,x]), ...(F.preco?[["p",F.preco,FAIXAS.find(x=>x[0]==F.preco)[1]]]:[]), ...(F.cond!="todos"?[["c",F.cond,F.cond=="ok"?"Em bom estado":"Com defeito"]]:[]), ...(F.jogo?[["j","1","🏀 Pra jogar"]]:[])];
   const pa = document.getElementById("ativos");
   pa.innerHTML = document.getElementById("painel").classList.contains("on") ? "" : at.map(a=>`<button data-k="${a[0]}" data-v="${esc(a[1])}">${esc(a[2])}<span>✕</span></button>`).join("");
-  pa.querySelectorAll("button").forEach(b=>b.onclick=()=>{ const k=b.dataset.k,v=b.dataset.v; if(k=="t")F.tam.delete(v); if(k=="m")F.marca.delete(v); if(k=="p")F.preco=""; if(k=="c")F.cond="todos"; atualiza(); });
+  pa.querySelectorAll("button").forEach(b=>b.onclick=()=>{ const k=b.dataset.k,v=b.dataset.v; if(k=="t")F.tam.delete(v); if(k=="m")F.marca.delete(v); if(k=="p")F.preco=""; if(k=="c")F.cond="todos"; if(k=="j")F.jogo=false; atualiza(); });
 }
 function atualiza(){ filtros(); render(); }
 function fechaPainel(){ document.getElementById("painel").classList.remove("on"); document.getElementById("btnFiltros").setAttribute("aria-expanded", false); filtros(); }
