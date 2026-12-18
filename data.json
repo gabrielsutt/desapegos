@@ -359,7 +359,7 @@
    "vendido": false,
    "descricao": "",
    "otimoEstado": true,
-   "caixa": false,
+   "caixa": true,
    "sobre": "Jordan 1 High OG no shape original de 1985. A colorway \"Dark Marina Blue\" pega a ideia do clássico azul e preto, mas num azul mais fechado e elegante. Couro de qualidade e muita procura entre colecionadores.",
    "defeito": false,
    "interesse": false,
