@@ -31,7 +31,7 @@
    "caixa": false,
    "sobre": "Da linha G.T. de performance da Nike, criada para os armadores mais rápidos da NBA. O Cut 2 foi feito pra arrancadas, freadas e mudanças de direção bruscas, com o pé bem baixo e colado na quadra. Visual escuro com o reflexo furta-cor no calcanhar.",
    "defeito": false,
-   "interesse": true,
+   "interesse": false,
    "relevancia": 6
   },
   {
@@ -138,7 +138,7 @@
    "caixa": false,
    "sobre": "3º tênis assinatura do Ja Morant, o armador voador do Memphis Grizzlies. As \"garras\" que cobrem o cabedal são uma referência direta ao urso do time, e o swoosh vertical forma um \"J\" que, junto com o padrão em \"A\", escreve o nome dele. Por dentro, espuma ZoomX no solado inteiro, que o próprio Ja chama de \"combustível de jato\". Colorway \"Max Volume\", lançada em agosto de 2025.",
    "defeito": false,
-   "interesse": true,
+   "interesse": false,
    "relevancia": 6
   },
   {
@@ -228,7 +228,7 @@
    "caixa": false,
    "sobre": "",
    "defeito": false,
-   "interesse": true,
+   "interesse": false,
    "relevancia": 4
   },
   {
@@ -385,7 +385,7 @@
    "caixa": false,
    "sobre": "20º tênis assinatura do LeBron James, lançado em dezembro de 2022 para comemorar a 20ª temporada dele na NBA. Essa versão foge do padrão do modelo: no lugar da malha, vem couro premium rosa, e o swoosh duplo na lateral tem pelo sintético com estampa animal. Os passadores de cadarço e a palmilha trazem o \"XX\", o 20 em algarismo romano. Também é conhecido como \"Pink Diamond\" ou \"Pink Animal\" (código DQ3828-900).",
    "defeito": false,
-   "interesse": true,
+   "interesse": false,
    "relevancia": 6,
    "precoPromo": 750
   },
@@ -403,7 +403,7 @@
    "caixa": false,
    "sobre": "Volta aos anos 80. A linha Dunk High 1985 recria o formato original do Dunk, e essa versão ganhou o efeito acid wash, o mesmo das calças jeans lavadas da época. Vermelho manchado com marrom e sola amarela, bem vintage.",
    "defeito": false,
-   "interesse": true,
+   "interesse": false,
    "relevancia": 7
   },
   {
@@ -454,7 +454,7 @@
    "caixa": false,
    "sobre": "Da coleção \"Animal Pack\" de 2021, inspirada nos bichos da savana. O couro creme recebe camurça felpuda com pintinhas sutis de guepardo (cheetah) e o swoosh marrom escuro. Discreto de longe e cheio de detalhe de perto.",
    "defeito": false,
-   "interesse": true,
+   "interesse": false,
    "relevancia": 5
   },
   {
@@ -562,7 +562,7 @@
    "caixa": false,
    "sobre": "Homenagem à Rucker Park, a quadra de rua mais famosa do mundo, no Harlem, em Nova York, onde lendas do streetball e da NBA já jogaram. Couro branco com costuras e solado laranja, e no calcanhar vem bordado o \"10039\", o CEP da quadra. Lançado em 2020.",
    "defeito": false,
-   "interesse": true,
+   "interesse": false,
    "relevancia": 6
   },
   {
@@ -597,7 +597,7 @@
    "caixa": false,
    "sobre": "Jordan 1 Low em couro branco com o vermelho \"Gym Red\", a cor do Chicago Bulls. Simples, clássico e fácil de combinar.",
    "defeito": false,
-   "interesse": true,
+   "interesse": false,
    "relevancia": 5
   },
   {
