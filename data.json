@@ -598,8 +598,8 @@
   {
    "id": 36,
    "nome": "Nike Air Barrage Low \"Rucker Park\"",
-   "tamanho": "",
-   "preco": null,
+   "tamanho": "41",
+   "preco": 450,
    "fotos": [
     "fotos/36-1.jpg"
    ],
@@ -616,8 +616,8 @@
   {
    "id": 37,
    "nome": "adidas Crazy IIInfinity \"Stormtrooper\"",
-   "tamanho": "",
-   "preco": null,
+   "tamanho": "41",
+   "preco": 700,
    "fotos": [
     "fotos/37-1.jpg"
    ],
@@ -635,7 +635,7 @@
    "id": 38,
    "nome": "Air Jordan 3 Retro SE \"Red Cement\" (Unite)",
    "tamanho": "",
-   "preco": null,
+   "preco": 900,
    "fotos": [
     "fotos/38-1.jpg"
    ],
@@ -653,7 +653,7 @@
    "id": 39,
    "nome": "Hot Wheels x Nike PG 6 \"Hot Wheels\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 800,
    "fotos": [
     "fotos/39-1.jpg"
    ],
@@ -671,7 +671,7 @@
    "id": 40,
    "nome": "Nike Air Huarache \"Deep Magenta\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 400,
    "fotos": [
     "fotos/40-1.jpg"
    ],
@@ -689,7 +689,7 @@
    "id": 41,
    "nome": "adidas Yeezy 700 V3 \"Copper Fade\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 450,
    "fotos": [
     "fotos/41-1.jpg"
    ],
@@ -707,7 +707,7 @@
    "id": 42,
    "nome": "Pharrell x adidas Solar Hu Glide \"Cream White\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 350,
    "fotos": [
     "fotos/42-1.jpg"
    ],
@@ -725,7 +725,7 @@
    "id": 43,
    "nome": "adidas Yeezy Foam Runner \"Onyx\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 450,
    "fotos": [
     "fotos/43-1.jpg"
    ],
@@ -743,7 +743,7 @@
    "id": 44,
    "nome": "adidas adiFOM Superstar \"Black Carbon\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 250,
    "fotos": [
     "fotos/44-1.jpg"
    ],
@@ -761,7 +761,7 @@
    "id": 45,
    "nome": "Nike Air Max 720 \"Obsidian\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 500,
    "fotos": [
     "fotos/45-1.jpg"
    ],
@@ -779,7 +779,7 @@
    "id": 46,
    "nome": "adidas Harden Vol. 8 \"After Hours\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 450,
    "fotos": [
     "fotos/46-1.jpg"
    ],
@@ -797,7 +797,7 @@
    "id": 47,
    "nome": "Nike KD 17 \"Aunt Pearl\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 650,
    "fotos": [
     "fotos/47-1.jpg"
    ],
@@ -815,7 +815,7 @@
    "id": 48,
    "nome": "Bad Bunny x adidas Forum Buckle Low \"Last Forum\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 800,
    "fotos": [
     "fotos/48-1.jpg"
    ],
@@ -833,7 +833,7 @@
    "id": 49,
    "nome": "adidas Ozelia \"Off White\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 250,
    "fotos": [
     "fotos/49-1.jpg"
    ],
@@ -851,7 +851,7 @@
    "id": 50,
    "nome": "Air Jordan 2 Retro Low \"Python\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 400,
    "fotos": [
     "fotos/50-1.jpg"
    ],
@@ -869,7 +869,7 @@
    "id": 51,
    "nome": "Nike Air Max LeBron 7 \"Christmas\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 700,
    "fotos": [
     "fotos/51-1.jpg"
    ],
@@ -887,7 +887,7 @@
    "id": 52,
    "nome": "Air Jordan 13 Retro \"Flint\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 1000,
    "fotos": [
     "fotos/52-1.jpg"
    ],
@@ -905,7 +905,7 @@
    "id": 53,
    "nome": "Air Jordan 6 Retro \"UNC\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 650,
    "fotos": [
     "fotos/53-1.jpg"
    ],
@@ -923,7 +923,7 @@
    "id": 54,
    "nome": "Air Jordan 11 Retro \"Gratitude\" (DMP)",
    "tamanho": "",
-   "preco": null,
+   "preco": 950,
    "fotos": [
     "fotos/54-1.jpg"
    ],
@@ -941,7 +941,7 @@
    "id": 55,
    "nome": "Air Jordan 11 Retro Low \"72-10\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 750,
    "fotos": [
     "fotos/55-1.jpg"
    ],
@@ -959,7 +959,7 @@
    "id": 56,
    "nome": "Air Jordan Legacy 312 Low \"Chicago\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 350,
    "fotos": [
     "fotos/56-1.jpg",
     "fotos/56-2.jpg"
@@ -978,7 +978,7 @@
    "id": 57,
    "nome": "Nike Book 1 \"Forrest Gump\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 500,
    "fotos": [
     "fotos/57-1.jpg"
    ],
@@ -996,7 +996,7 @@
    "id": 58,
    "nome": "Nike Ja 2 \"Tree Top\" (Christmas)",
    "tamanho": "",
-   "preco": null,
+   "preco": 450,
    "fotos": [
     "fotos/58-1.jpg"
    ],
@@ -1014,7 +1014,7 @@
    "id": 59,
    "nome": "Nike Ja 1 \"Year of the Dragon\" (Chinese New Year)",
    "tamanho": "",
-   "preco": null,
+   "preco": 650,
    "fotos": [
     "fotos/59-1.jpg"
    ],
@@ -1032,7 +1032,7 @@
    "id": 60,
    "nome": "Nike Kyrie 6 \"Neon Graffiti\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 550,
    "fotos": [
     "fotos/60-1.jpg"
    ],
@@ -1050,7 +1050,7 @@
    "id": 61,
    "nome": "Nike Zoom Freak 5 \"Thanks for Sharing\" (All-Star)",
    "tamanho": "",
-   "preco": null,
+   "preco": 350,
    "fotos": [
     "fotos/61-1.jpg"
    ],
@@ -1068,7 +1068,7 @@
    "id": 62,
    "nome": "Nike KD 18 \"Slim Reaper\"",
    "tamanho": "",
-   "preco": null,
+   "preco": 600,
    "fotos": [
     "fotos/62-1.jpg"
    ],
