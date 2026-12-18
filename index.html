@@ -51,6 +51,11 @@
   .capa { position:relative; aspect-ratio:1/1; background:#000; }
   .capa img { width:100%; height:100%; object-fit:cover; display:block; }
   .ntam { position:absolute; left:7px; bottom:7px; background:#000; color:#fff; font-size:14px; font-weight:700; line-height:1; padding:5px 8px; border-radius:6px; }
+  .desc { position:absolute; top:8px; left:8px; background:#22c55e; color:#052e14; font-weight:800; font-size:11px; padding:3px 8px; border-radius:999px; }
+  .desc.baixo { top:34px; }
+  s.de { color:var(--mute); font-weight:500; font-size:.8em; margin-right:2px; }
+  .por { color:#22c55e; }
+  .aviso.promo { border-color:#22c55e; color:#bbf7d0; background:#22c55e1a; }
   .nfotos { position:absolute; right:6px; bottom:6px; background:#000a; color:#fff; font-size:11px; line-height:1; padding:4px 6px; border-radius:5px; }
   .secao { grid-column:1/-1; margin:26px 4px 4px; padding-top:18px; border-top:1px solid var(--line); }
   .secao h2 { font-size:20px; color:#f59e0b; }
@@ -138,7 +143,11 @@
 
 <script>
 let TENIS = [], PADRAO = "", filtro = "Todos", cond = "todos", ordem = "relevancia";
-const porPreco = (a, b) => { if (!a.preco && !b.preco) return 0; if (!a.preco) return 1; if (!b.preco) return -1; return ordem === "menor" ? a.preco - b.preco : b.preco - a.preco; };
+const promo = t => (t.precoPromo && t.preco && t.precoPromo < t.preco) ? t.precoPromo : null;
+const pf = t => promo(t) || t.preco;
+const pct = t => Math.round((1 - promo(t) / t.preco) * 100);
+const precoHTML = t => t.vendido ? "Vendido" : !t.preco ? "Consulte" : promo(t) ? `<s class="de">${brl(t.preco)}</s> <span class="por">${brl(promo(t))}</span>` : brl(t.preco);
+const porPreco = (a, b) => { if (!pf(a) && !pf(b)) return 0; if (!pf(a)) return 1; if (!pf(b)) return -1; return ordem === "menor" ? pf(a) - pf(b) : pf(b) - pf(a); };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const brl = v => Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
 const estadoTxt = t => [t.otimoEstado && PADRAO, t.caixa && "Acompanha caixa original.", t.descricao].filter(Boolean).join("\n");
@@ -149,7 +158,7 @@ const INSTA = "gabrieloliveirashz";
 function msgTenis(t){
   let m = `Oi! Vi seu desapego e tenho interesse no ${t.nome}`;
   if (t.tamanho) m += `, tamanho ${t.tamanho}`;
-  if (t.preco) m += ` (${brl(t.preco)})`;
+  if (t.preco) m += promo(t) ? ` (na promoção por ${brl(promo(t))})` : ` (${brl(t.preco)})`;
   return m + ". Ainda está disponível?";
 }
 function linkZap(t){ return `https://ig.me/m/${INSTA}`; }
@@ -208,13 +217,14 @@ function cardHTML(t){ return `
         ${t.fotos.length>1?`<span class="nfotos">${t.fotos.length} fotos</span>`:""}
         ${t.interesse&&!t.vendido?`<span class="quente">🔥 Interessados</span>`:""}
         ${t.vendido?'<span class="selo">VENDIDO</span>':(t.defeito?'<span class="selo def">COM DEFEITO</span>':"")}
+        ${promo(t)&&!t.vendido?`<span class="desc ${t.defeito?'baixo':''}">🏷️ DESCONTO -${pct(t)}%</span>`:""}
       </div>
       <div class="info">
         <div class="nome">${esc(t.nome)}</div>
         ${t.sobre?`<div class="trecho">${esc(t.sobre)}</div>`:""}
         ${estadoCurto(t)?`<div class="estado">${esc(estadoCurto(t))}</div>`:""}
         <div class="base">
-          <span class="preco">${t.vendido?"Vendido":(t.preco?brl(t.preco):"Consulte")}</span>
+          <span class="preco">${precoHTML(t)}</span>
           ${t.vendido?"":`<a class="zapmini" data-dm="${t.id}" href="${linkZap(t)}" target="_blank" rel="noopener" aria-label="Chamar na DM do Instagram">${zap}</a>`}
         </div>
       </div>
@@ -243,8 +253,9 @@ function abrir(id, empurrar = true){
       <h2>${esc(t.nome)}</h2>
       <div class="linha">
         ${t.tamanho?`<span class="tam">Nº ${esc(t.tamanho)}</span>`:"<span></span>"}
-        <span class="valor">${t.vendido?"Vendido":(t.preco?brl(t.preco):"Consulte")}</span>
+        <span class="valor">${precoHTML(t)}</span>
       </div>
+      ${promo(t)&&!t.vendido?`<div class="aviso promo">🏷️ Em promoção: de ${brl(t.preco)} por ${brl(promo(t))} (${pct(t)}% off).</div>`:""}
       ${t.interesse&&!t.vendido?`<div class="aviso">🔥 Tem gente interessada e negociando esse tênis. Se gostou, chama logo!</div>`:""}
       ${est?`<div class="bloco"><b>Estado</b><p>${esc(est)}</p></div>`:""}
       ${t.sobre?`<div class="bloco"><b>Sobre o tênis</b><p>${esc(t.sobre)}</p></div>`:""}

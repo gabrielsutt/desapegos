@@ -144,11 +144,11 @@ function render(){
     if (filtroAdm === "vendidos" && !t.vendido) return "";
     if (!abertos.has(t.id)) {
       const falta = [!t.tamanho && "sem tamanho", (t.preco == null) && "sem preço"].filter(Boolean).join(" · ");
-      const det = [t.tamanho ? "Nº " + esc(t.tamanho) : "", t.preco != null ? "R$ " + Number(t.preco).toLocaleString("pt-BR") : ""].filter(Boolean).join(" · ");
+      const det = [t.tamanho ? "Nº " + esc(t.tamanho) : "", t.preco != null ? (t.precoPromo ? "<s>R$ " + Number(t.preco).toLocaleString("pt-BR") + "</s> R$ " + Number(t.precoPromo).toLocaleString("pt-BR") : "R$ " + Number(t.preco).toLocaleString("pt-BR")) : ""].filter(Boolean).join(" · ");
       return `<div class="linha ${t.vendido ? 'vendido' : ''} ${t.oculto ? 'oculto' : ''}" data-abrir="${t.id}">
         ${t.fotos[0] ? `<img src="${src(t.fotos[0])}" alt="" loading="lazy">` : `<div class="semfoto"></div>`}
         <div class="info"><b>${esc(t.nome)}</b><small>#${t.id}${det ? " · " + det : ""}${falta ? ` · <span class="falta">${falta}</span>` : ""}</small></div>
-        <div class="tags">${t.oculto ? "🙈" : ""}${t.vendido ? "✅" : ""}${t.interesse ? "🔥" : ""}${t.defeito ? "⚠️" : ""}</div>
+        <div class="tags">${t.oculto ? "🙈" : ""}${t.vendido ? "✅" : ""}${t.interesse ? "🔥" : ""}${t.precoPromo ? "🏷️" : ""}${t.defeito ? "⚠️" : ""}</div>
         <span class="chev">›</span>
       </div>`;
     }
@@ -172,6 +172,7 @@ function render(){
         <div><label>Tamanho</label><input type="text" data-k="tamanho" inputmode="decimal" value="${esc(t.tamanho)}" placeholder="ex: 42"></div>
         <div><label>Relevância no mercado (1 a 10)</label><input type="number" data-k="relevancia" min="1" max="10" inputmode="numeric" value="${t.relevancia ?? 5}"></div>
         <div><label>Preço (R$)</label><input type="number" data-k="preco" inputmode="numeric" value="${t.preco ?? ""}" placeholder="vazio = Consulte"></div>
+        <div><label>🏷️ Preço com desconto (R$)</label><input type="number" data-k="precoPromo" inputmode="numeric" value="${t.precoPromo ?? ""}" placeholder="vazio = sem desconto"></div>
       </div>
       <div style="margin-top:8px"><label>Sobre o tênis (modelo, edição, história)</label><textarea data-k="sobre" rows="3" placeholder="ex: edição especial, collab, história do modelo">${esc(t.sobre)}</textarea></div>
       <div style="margin-top:8px"><label>Estado do tênis</label><textarea data-k="descricao" rows="2" placeholder="detalhes extras (opcional)">${(t.descricao || "").replace(/</g, "&lt;")}</textarea>
@@ -191,6 +192,7 @@ $("lista").addEventListener("input", e => {
   else if (k === "oculto") { t.oculto = el.checked; marcar(); render(); return; }
   else if (k === "vendido") { t.vendido = el.checked; el.closest(".item").classList.toggle("vendido", el.checked); }
   else if (k === "preco") t.preco = el.value === "" ? null : Number(el.value);
+  else if (k === "precoPromo") t.precoPromo = el.value === "" ? null : Number(el.value);
   else if (k === "relevancia") t.relevancia = Math.max(1, Math.min(10, Number(el.value) || 5));
   else t[k] = (k === "descricao" || k === "sobre") ? el.value : el.value.trim();
   marcar();

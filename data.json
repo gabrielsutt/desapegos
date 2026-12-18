@@ -725,7 +725,7 @@
    "id": 43,
    "nome": "adidas Yeezy Foam Runner \"Onyx\"",
    "tamanho": "43",
-   "preco": 500,
+   "preco": 400,
    "fotos": [
     "fotos/43-1.jpg"
    ],
@@ -743,7 +743,7 @@
    "id": 44,
    "nome": "adidas adiFOM Superstar \"Black Carbon\"",
    "tamanho": "42",
-   "preco": 300,
+   "preco": 280,
    "fotos": [
     "fotos/44-1.jpg"
    ],
@@ -815,7 +815,7 @@
    "id": 49,
    "nome": "adidas Ozelia \"Off White\"",
    "tamanho": "42",
-   "preco": 400,
+   "preco": 380,
    "fotos": [
     "fotos/49-1.jpg"
    ],
@@ -833,7 +833,7 @@
    "id": 50,
    "nome": "Air Jordan 2 Retro Low \"Python\"",
    "tamanho": "43",
-   "preco": 800,
+   "preco": 550,
    "fotos": [
     "fotos/50-1.jpg"
    ],
@@ -851,7 +851,7 @@
    "id": 51,
    "nome": "Nike Air Max LeBron 7 Retro \"Christmas\" (2019)",
    "tamanho": "42",
-   "preco": 900,
+   "preco": 750,
    "fotos": [
     "fotos/51-1.jpg"
    ],
@@ -869,7 +869,7 @@
    "id": 52,
    "nome": "Air Jordan 13 Retro \"Flint\"",
    "tamanho": "41",
-   "preco": 1200,
+   "preco": 900,
    "fotos": [
     "fotos/52-1.jpg"
    ],
@@ -905,7 +905,7 @@
    "id": 54,
    "nome": "Air Jordan 11 Retro \"Gratitude\" (DMP)",
    "tamanho": "42",
-   "preco": 1200,
+   "preco": 1000,
    "fotos": [
     "fotos/54-1.jpg"
    ],
@@ -923,7 +923,7 @@
    "id": 55,
    "nome": "Air Jordan 11 Retro Low \"72-10\"",
    "tamanho": "44",
-   "preco": 800,
+   "preco": 600,
    "fotos": [
     "fotos/55-1.jpg"
    ],
@@ -960,7 +960,7 @@
    "id": 57,
    "nome": "Nike Book 1 \"Forrest Gump\"",
    "tamanho": "43",
-   "preco": 1200,
+   "preco": 1000,
    "fotos": [
     "fotos/57-1.jpg"
    ],
@@ -972,7 +972,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 6,
-   "oculto": true
+   "oculto": true,
+   "precoPromo": 800
   },
   {
    "id": 58,
@@ -996,7 +997,7 @@
    "id": 59,
    "nome": "Nike Ja 1 \"Year of the Dragon\" (Chinese New Year)",
    "tamanho": "43",
-   "preco": 1300,
+   "preco": 1000,
    "fotos": [
     "fotos/59-1.jpg"
    ],
@@ -1008,7 +1009,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 6,
-   "oculto": true
+   "oculto": true,
+   "precoPromo": 900
   },
   {
    "id": 60,
@@ -1050,7 +1052,7 @@
    "id": 62,
    "nome": "Nike KD 18 \"Slim Reaper\"",
    "tamanho": "43",
-   "preco": 900,
+   "preco": 1000,
    "fotos": [
     "fotos/62-1.jpg"
    ],
@@ -1062,7 +1064,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 6,
-   "oculto": true
+   "oculto": true,
+   "precoPromo": 900
   }
  ],
  "textoPadrao": "Tênis em ótimo estado, usado poucas vezes."
