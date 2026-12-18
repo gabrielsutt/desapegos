@@ -18,6 +18,8 @@
   .btn { border:0; border-radius:10px; padding:10px 14px; font-weight:700; cursor:pointer; background:var(--line); }
   .btn.acc { background:var(--acc); color:#06210f; } .btn.red { background:#ef444422; color:var(--red); }
   .box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin:14px 0; }
+  .item.oculto { border:1px dashed #3b82f6; opacity:.85; }
+  .tag-oc { background:#1e3a8a; color:#bfdbfe; font-size:11px; font-weight:700; padding:2px 6px; border-radius:6px; margin-left:4px; }
   .item { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; margin:10px 0; }
   .item.vendido { border-color:#ef444466; }
   .top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
@@ -116,10 +118,11 @@ function render(){
   $("lista").innerHTML = dados.tenis.map((t, i) => {
     if (q && !(t.nome.toLowerCase().includes(q) || String(t.id) === q)) return "";
     return `
-    <div class="item ${t.vendido ? 'vendido' : ''}" data-i="${i}">
+    <div class="item ${t.vendido ? 'vendido' : ''} ${t.oculto ? 'oculto' : ''}" data-i="${i}">
       <div class="top">
-        <span class="num">#${t.id}</span>
+        <span class="num">#${t.id}${t.oculto ? ' <span class="tag-oc">OCULTO</span>' : ''}</span>
         <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end">
+          <label class="tog" style="color:#93c5fd"><input type="checkbox" data-k="oculto" ${t.oculto ? "checked" : ""} style="accent-color:#3b82f6"> 🙈 Oculto (não aparece no site)</label>
           <label class="tog"><input type="checkbox" data-k="vendido" ${t.vendido ? "checked" : ""}> Vendido (indisponível)</label>
           <label class="tog" style="color:#fdba74"><input type="checkbox" data-k="interesse" ${t.interesse ? "checked" : ""} style="accent-color:#f97316"> 🔥 Tem interessados</label>
         </div>
@@ -149,6 +152,7 @@ $("lista").addEventListener("input", e => {
   const t = dados.tenis[el.closest(".item").dataset.i];
   if (k === "defeito") { t.defeito = el.checked; if (el.checked && t.otimoEstado) { t.otimoEstado = false; marcar(); render(); return; } }
   else if (k === "otimoEstado" || k === "caixa" || k === "interesse") t[k] = el.checked;
+  else if (k === "oculto") { t.oculto = el.checked; marcar(); render(); return; }
   else if (k === "vendido") { t.vendido = el.checked; el.closest(".item").classList.toggle("vendido", el.checked); }
   else if (k === "preco") t.preco = el.value === "" ? null : Number(el.value);
   else if (k === "relevancia") t.relevancia = Math.max(1, Math.min(10, Number(el.value) || 5));

@@ -594,6 +594,493 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 6
+  },
+  {
+   "id": 36,
+   "nome": "Nike Air Barrage Low",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/36-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 5,
+   "oculto": true
+  },
+  {
+   "id": 37,
+   "nome": "adidas Crazy IIInfinity",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/37-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 4,
+   "oculto": true
+  },
+  {
+   "id": 38,
+   "nome": "Air Jordan 3 \"Red Cement\"",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/38-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 8,
+   "oculto": true
+  },
+  {
+   "id": 39,
+   "nome": "Nike PG 6",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/39-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 5,
+   "oculto": true
+  },
+  {
+   "id": 40,
+   "nome": "Nike Air Huarache",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/40-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 5,
+   "oculto": true
+  },
+  {
+   "id": 41,
+   "nome": "adidas Yeezy 700 V3 \"Copper Fade\"",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/41-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 7,
+   "oculto": true
+  },
+  {
+   "id": 42,
+   "nome": "Pharrell x adidas Solar Hu \"Cream\"",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/42-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 6,
+   "oculto": true
+  },
+  {
+   "id": 43,
+   "nome": "adidas Yeezy Foam Runner \"Onyx\"",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/43-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 7,
+   "oculto": true
+  },
+  {
+   "id": 44,
+   "nome": "adidas adiFOM Superstar",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/44-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 4,
+   "oculto": true
+  },
+  {
+   "id": 45,
+   "nome": "Nike Air Max 720",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/45-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 5,
+   "oculto": true
+  },
+  {
+   "id": 46,
+   "nome": "adidas Harden",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/46-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 4,
+   "oculto": true
+  },
+  {
+   "id": 47,
+   "nome": "Nike KD 17 \"Aunt Pearl\"",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/47-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 7,
+   "oculto": true
+  },
+  {
+   "id": 48,
+   "nome": "Bad Bunny x adidas Forum Buckle Low",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/48-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 7,
+   "oculto": true
+  },
+  {
+   "id": 49,
+   "nome": "adidas Ozelia",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/49-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 3,
+   "oculto": true
+  },
+  {
+   "id": 50,
+   "nome": "Air Jordan 2 Low \"Python\"",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/50-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 6,
+   "oculto": true
+  },
+  {
+   "id": 51,
+   "nome": "Nike LeBron 7",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/51-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 6,
+   "oculto": true
+  },
+  {
+   "id": 52,
+   "nome": "Air Jordan 13 \"Flint\"",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/52-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 8,
+   "oculto": true
+  },
+  {
+   "id": 53,
+   "nome": "Air Jordan 6 \"UNC\"",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/53-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 8,
+   "oculto": true
+  },
+  {
+   "id": 54,
+   "nome": "Air Jordan 11 \"Gratitude\"",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/54-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 9,
+   "oculto": true
+  },
+  {
+   "id": 55,
+   "nome": "Air Jordan 11 Low \"72-10\"",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/55-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 8,
+   "oculto": true
+  },
+  {
+   "id": 56,
+   "nome": "Air Jordan Legacy 312 Low \"Chicago\"",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/56-1.jpg",
+    "fotos/56-2.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 6,
+   "oculto": true
+  },
+  {
+   "id": 57,
+   "nome": "Nike Book 1",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/57-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 5,
+   "oculto": true
+  },
+  {
+   "id": 58,
+   "nome": "Nike Ja 2",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/58-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 5,
+   "oculto": true
+  },
+  {
+   "id": 59,
+   "nome": "Nike Ja 1",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/59-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 6,
+   "oculto": true
+  },
+  {
+   "id": 60,
+   "nome": "Nike Kyrie 6",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/60-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 5,
+   "oculto": true
+  },
+  {
+   "id": 61,
+   "nome": "Nike Giannis Freak 5",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/61-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 4,
+   "oculto": true
+  },
+  {
+   "id": 62,
+   "nome": "Nike KD (mão de esqueleto)",
+   "tamanho": "",
+   "preco": null,
+   "fotos": [
+    "fotos/62-1.jpg"
+   ],
+   "vendido": false,
+   "descricao": "",
+   "otimoEstado": true,
+   "caixa": false,
+   "sobre": "",
+   "defeito": false,
+   "interesse": false,
+   "relevancia": 5,
+   "oculto": true
   }
  ],
  "textoPadrao": "Tênis em ótimo estado, usado poucas vezes."
