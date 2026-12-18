@@ -444,7 +444,7 @@
    "tamanho": "42",
    "preco": 900,
    "fotos": [
-    "fotos/25-1.jpg"
+    "fotos/25-mxt828l73gj.jpg"
    ],
    "vendido": false,
    "descricao": "",
@@ -577,7 +577,7 @@
    "caixa": false,
    "sobre": "Homenagem à Rucker Park, a quadra de rua mais famosa do mundo, no Harlem, em Nova York, onde lendas do streetball e da NBA já jogaram. Couro branco com costuras e solado laranja, e no calcanhar vem bordado o \"10039\", o CEP da quadra. Lançado em 2020.",
    "defeito": false,
-   "interesse": false,
+   "interesse": true,
    "relevancia": 6
   },
   {
@@ -1021,7 +1021,7 @@
    "caixa": false,
    "sobre": "Criação do designer Don C, e o 312 é o DDD de Chicago. Mistura três Jordans: as cores e o desenho do Jordan 1, o elephant print do Jordan 3 e a tira do Air Alpha Force, que o MJ usou na segunda temporada. Cores oficiais: Summit White/University Red/Black.",
    "defeito": false,
-   "interesse": false,
+   "interesse": true,
    "relevancia": 6,
    "oculto": false,
    "novo": true
