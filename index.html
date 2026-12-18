@@ -51,8 +51,10 @@
   .capa { position:relative; aspect-ratio:1/1; background:#000; }
   .capa img { width:100%; height:100%; object-fit:cover; display:block; }
   .ntam { position:absolute; left:7px; bottom:7px; background:#000; color:#fff; font-size:14px; font-weight:700; line-height:1; padding:5px 8px; border-radius:6px; }
-  .desc { position:absolute; top:8px; left:8px; background:#22c55e; color:#052e14; font-weight:800; font-size:11px; padding:3px 8px; border-radius:999px; }
-  .desc.baixo { top:34px; }
+  .tagscapa { position:absolute; top:8px; left:8px; display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+  .tagscapa .selo { position:static; }
+  .novo { background:#3b82f6; color:#fff; font-weight:800; font-size:11px; letter-spacing:.5px; padding:3px 8px; border-radius:999px; }
+  .desc { background:#22c55e; color:#052e14; font-weight:800; font-size:11px; padding:3px 8px; border-radius:999px; }
   s.de { color:var(--mute); font-weight:500; font-size:.8em; margin-right:2px; }
   .por { color:#22c55e; }
   .aviso.promo { border-color:#22c55e; color:#bbf7d0; background:#22c55e1a; }
@@ -216,8 +218,11 @@ function cardHTML(t){ return `
         ${t.tamanho?`<span class="ntam">${esc(t.tamanho)}</span>`:""}
         ${t.fotos.length>1?`<span class="nfotos">${t.fotos.length} fotos</span>`:""}
         ${t.interesse&&!t.vendido?`<span class="quente">🔥 Interessados</span>`:""}
-        ${t.vendido?'<span class="selo">VENDIDO</span>':(t.defeito?'<span class="selo def">COM DEFEITO</span>':"")}
-        ${promo(t)&&!t.vendido?`<span class="desc ${t.defeito?'baixo':''}">🏷️ DESCONTO -${pct(t)}%</span>`:""}
+        <div class="tagscapa">
+          ${t.novo&&!t.vendido?'<span class="novo">NEW</span>':""}
+          ${t.vendido?'<span class="selo">VENDIDO</span>':(t.defeito?'<span class="selo def">COM DEFEITO</span>':"")}
+          ${promo(t)&&!t.vendido?`<span class="desc">🏷️ DESCONTO -${pct(t)}%</span>`:""}
+        </div>
       </div>
       <div class="info">
         <div class="nome">${esc(t.nome)}</div>
