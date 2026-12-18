@@ -49,7 +49,8 @@
    "sobre": "Não é um MB.03 qualquer. Essa é a collab da Puma com a LaFrancé, a marca de roupas do próprio LaMelo Ball, que leva o nome da cidadezinha da Carolina do Norte onde ele começou. A colorway \"FOREVER.RARE\" vem em verde fluorescente coberto de flor-de-lis preta, com marcas de garra \"alienígenas\" e sola que parece slime escorrendo, bem no espírito do \"Not From Here\" do Melo. Lançada em outubro de 2023, esgotou no site da Puma.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 7
+   "relevancia": 7,
+   "precoPromo": 850
   },
   {
    "id": 4,
@@ -66,7 +67,8 @@
    "sobre": "Essa colorway nasceu proibida pro público. A adidas criou a versão \"3SSB\" do tênis do Anthony Edwards só para os moleques que jogavam o 3SSB, o circuito de base de basquete da marca nos EUA. O hype foi tanto que, um ano depois, em abril de 2025, ela finalmente saiu nas lojas. Tie-dye em tons pastel e a famosa \"asa\" em colmeia nas cores rosa e laranja.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 7
+   "relevancia": 7,
+   "precoPromo": 900
   },
   {
    "id": 5,
@@ -186,7 +188,8 @@
    "sobre": "Esse tem uma história de amizade. O Anthony Edwards dedicou essa edição ao melhor amigo de infância, o Nick Maddox, que acompanhou toda a subida dele até virar estrela da NBA. O tênis celebra 8 anos de amizade: as assinaturas dos dois aparecem na língua e na palmilha, e o Edwards estreou o par numa vitória do Timberwolves contra o Lakers. Lançado em dezembro de 2024.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 7
+   "relevancia": 7,
+   "precoPromo": 900
   },
   {
    "id": 12,
@@ -203,7 +206,8 @@
    "sobre": "Encontro do basquete com o streetwear japonês. A BAPE (A Bathing Ape) já tinha feito um Dame 4 lendário em 2018 e voltou em 2024 para o Dame 9 do Damian Lillard. Essa é a versão \"Black Scarlet\": camuflagem vermelha da BAPE sobre preto, detalhes dourados e a cabeça de macaco dourada no calcanhar. Veio em caixa especial com as duas marcas.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 7
+   "relevancia": 7,
+   "precoPromo": 1100
   },
   {
    "id": 13,
@@ -375,7 +379,8 @@
    "sobre": "20º tênis assinatura do LeBron James, lançado em dezembro de 2022 para comemorar a 20ª temporada dele na NBA. Essa versão foge do padrão do modelo: no lugar da malha, vem couro premium rosa, e o swoosh duplo na lateral tem pelo sintético com estampa animal. Os passadores de cadarço e a palmilha trazem o \"XX\", o 20 em algarismo romano. Também é conhecido como \"Pink Diamond\" ou \"Pink Animal\" (código DQ3828-900).",
    "defeito": false,
    "interesse": true,
-   "relevancia": 6
+   "relevancia": 6,
+   "precoPromo": 750
   },
   {
    "id": 23,
@@ -638,7 +643,8 @@
    "interesse": false,
    "relevancia": 5,
    "oculto": false,
-   "novo": true
+   "novo": true,
+   "precoPromo": 550
   },
   {
    "id": 38,
@@ -834,7 +840,7 @@
    "id": 49,
    "nome": "adidas Ozelia \"Off White\"",
    "tamanho": "42",
-   "preco": 380,
+   "preco": 400,
    "fotos": [
     "fotos/49-1.jpg"
    ],
@@ -847,7 +853,8 @@
    "interesse": false,
    "relevancia": 3,
    "oculto": false,
-   "novo": true
+   "novo": true,
+   "precoPromo": 380
   },
   {
    "id": 50,
@@ -942,13 +949,14 @@
    "interesse": false,
    "relevancia": 9,
    "oculto": false,
-   "novo": true
+   "novo": true,
+   "precoPromo": 850
   },
   {
    "id": 55,
    "nome": "Air Jordan 11 Retro Low \"72-10\"",
    "tamanho": "44",
-   "preco": 600,
+   "preco": 800,
    "fotos": [
     "fotos/55-1.jpg"
    ],
@@ -961,7 +969,8 @@
    "interesse": false,
    "relevancia": 8,
    "oculto": false,
-   "novo": true
+   "novo": true,
+   "precoPromo": 600
   },
   {
    "id": 56,
