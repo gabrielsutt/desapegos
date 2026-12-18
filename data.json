@@ -167,13 +167,14 @@
     "fotos/10-1.jpg"
    ],
    "vendido": false,
-   "descricao": "",
-   "otimoEstado": true,
+   "descricao": "Tem um pequeno defeito na lateral. Por isso está com R$ 150 de desconto.",
+   "otimoEstado": false,
    "caixa": false,
    "sobre": "21º tênis assinatura do LeBron James, o jogador com mais pontos da história da NBA. Essa versão vem num degradê multicolorido do azul ao rosa, com linhas que parecem um mapa topográfico.",
-   "defeito": false,
+   "defeito": true,
    "interesse": false,
-   "relevancia": 5
+   "relevancia": 5,
+   "precoPromo": 750
   },
   {
    "id": 11,
