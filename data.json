@@ -1151,5 +1151,14 @@
    "jogo": true
   }
  ],
- "textoPadrao": "Tênis em ótimo estado, usado poucas vezes."
+ "textoPadrao": "Tênis em ótimo estado, usado poucas vezes.",
+ "analytics": {
+  "apiKey": "AIzaSyBE5bWCK-kvNga0Anx1pNjU6g5m208dPrY",
+  "authDomain": "desapegos-3980d.firebaseapp.com",
+  "projectId": "desapegos-3980d",
+  "storageBucket": "desapegos-3980d.firebasestorage.app",
+  "messagingSenderId": "439701926121",
+  "appId": "1:439701926121:web:c52feb2a77c4414f02c078",
+  "measurementId": "G-TMCHDQZJ8Q"
+ }
 }
