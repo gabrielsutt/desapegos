@@ -267,7 +267,7 @@ function filtros(){
   const nP = conta("promo", t=>promo(t)&&!t.vendido), nN = conta("novo", t=>t.novo&&!t.vendido);
   document.getElementById("destaques").innerHTML =
     (TENIS.some(t=>promo(t)&&!t.vendido)?`<button class="dchip promo ${F.promo?'on':''}" id="dPromo" title="Em promoção">🏷️<span class="dl"> Promoção</span> <b>${nP}</b></button>`:"") +
-    (TENIS.some(t=>t.raro&&!t.vendido)?`<button class="dchip raro ${F.raro?'on':''}" id="dRaro" title="Raros">💎<span class="dl"> Raros</span> <b>${conta("raro", t=>t.raro&&!t.vendido)}</b></button>`:"") +
+    (TENIS.some(t=>t.raro&&!t.vendido)?`<button class="dchip raro ${F.raro?'on':''}" id="dRaro" title="Exclusivos">💎<span class="dl"> Exclusivos</span> <b>${conta("raro", t=>t.raro&&!t.vendido)}</b></button>`:"") +
     (TENIS.some(t=>t.novo&&!t.vendido)?`<button class="dchip novo ${F.novo?'on':''}" id="dNovo" title="Novidades">🆕<span class="dl"> Novidades</span> <b>${nN}</b></button>`:"");
   const dp=document.getElementById("dPromo"); if(dp) dp.onclick=()=>{ F.promo=!F.promo; atualiza(); };
   const dr=document.getElementById("dRaro"); if(dr) dr.onclick=()=>{ F.raro=!F.raro; atualiza(); };
@@ -290,7 +290,7 @@ function cardHTML(t){ return `
         ${t.fotos.length>1?`<span class="nfotos">${t.fotos.length} fotos</span>`:""}
         ${t.interesse&&!t.vendido?`<span class="quente">🔥 Interessados</span>`:""}
         <div class="tagscapa">
-          ${t.raro&&!t.vendido?'<span class="raro">💎 RARO</span>':""}
+          ${t.raro&&!t.vendido?'<span class="raro">💎 EXCLUSIVO</span>':""}
           ${t.novo&&!t.vendido?'<span class="novo">NEW</span>':""}
           ${t.vendido?'<span class="selo">VENDIDO</span>':(t.defeito?'<span class="selo def">COM DEFEITO</span>':"")}
           ${promo(t)&&!t.vendido?`<span class="desc">🏷️ DESCONTO -${pct(t)}%</span>`:""}
@@ -332,7 +332,7 @@ function abrir(id, empurrar = true){
         ${t.tamanho?`<span class="tam">Nº ${esc(t.tamanho)}</span>`:"<span></span>"}
         <span class="valor">${precoHTML(t)}</span>
       </div>
-      ${t.raro&&!t.vendido?`<div class="aviso raro">💎 Par raro: collab ou edição de tiragem limitada, difícil de achar por aí.</div>`:""}
+      ${t.raro&&!t.vendido?`<div class="aviso raro">💎 Par exclusivo: collab ou edição de tiragem limitada, difícil de achar por aí.</div>`:""}
       ${promo(t)&&!t.vendido?`<div class="aviso promo">🏷️ Em promoção: de ${brl(t.preco)} por ${brl(promo(t))} (${pct(t)}% off).</div>`:""}
       ${t.interesse&&!t.vendido?`<div class="aviso">🔥 Tem gente interessada e negociando esse tênis. Se gostou, chama logo!</div>`:""}
       ${est?`<div class="bloco"><b>Estado</b><p>${esc(est)}</p></div>`:""}
