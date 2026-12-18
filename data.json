@@ -390,7 +390,7 @@
    "fotos": [
     "fotos/23-1.jpg"
    ],
-   "vendido": false,
+   "vendido": true,
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
@@ -978,8 +978,7 @@
    "tamanho": "42",
    "preco": 450,
    "fotos": [
-    "fotos/56-1.jpg",
-    "fotos/56-2.jpg"
+    "fotos/56-1.jpg"
    ],
    "vendido": false,
    "descricao": "",
