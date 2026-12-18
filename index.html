@@ -163,10 +163,10 @@
   <label class="ordem-wrap">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/></svg>
   <select id="ordem" aria-label="Ordenar por">
+    <option value="menor" selected>Menor preço</option>
     <option value="relevancia">Relevantes</option>
     <option value="recentes">Recentes</option>
     <option value="desconto">Descontos</option>
-    <option value="menor">Menor preço</option>
     <option value="maior">Maior preço</option>
   </select>
   <svg class="seta-f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
@@ -182,7 +182,7 @@
 </div>
 
 <script>
-let TENIS = [], PADRAO = "", ordem = "relevancia";
+let TENIS = [], PADRAO = "", ordem = "menor";
 const F = { tam:new Set(), marca:new Set(), preco:"", cond:"todos", promo:false, novo:false, raro:false, jogo:false };
 const promo = t => (t.precoPromo && t.preco && t.precoPromo < t.preco) ? t.precoPromo : null;
 const pf = t => promo(t) || t.preco;
