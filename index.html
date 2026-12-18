@@ -262,11 +262,12 @@ function filtros(){
   </div>`;
   const p = document.getElementById("painel");
   const tog = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
-  p.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ tog(F.tam,b.dataset.t); atualiza(); });
-  p.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ tog(F.marca,b.dataset.m); atualiza(); });
-  p.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ F.preco = F.preco==b.dataset.p ? "" : b.dataset.p; atualiza(); });
-  p.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ F.cond = F.cond==b.dataset.c ? "todos" : b.dataset.c; atualiza(); });
-  document.getElementById("limpar").onclick=()=>{ F.tam.clear(); F.marca.clear(); F.preco=""; F.cond="todos"; atualiza(); };
+  const evF = (tipo, valor, on) => { if (on) ev("filtro", { tipo, valor }); };
+  p.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ tog(F.tam,b.dataset.t); evF("tamanho", b.dataset.t, F.tam.has(b.dataset.t)); atualiza(); });
+  p.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ tog(F.marca,b.dataset.m); evF("marca", b.dataset.m, F.marca.has(b.dataset.m)); atualiza(); });
+  p.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ F.preco = F.preco==b.dataset.p ? "" : b.dataset.p; evF("preco", F.preco && FAIXAS.find(x=>x[0]==F.preco)[1], !!F.preco); atualiza(); });
+  p.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ F.cond = F.cond==b.dataset.c ? "todos" : b.dataset.c; evF("condicao", F.cond, F.cond!="todos"); atualiza(); });
+  document.getElementById("limpar").onclick=()=>{ ev("limpar_filtros", {}); F.tam.clear(); F.marca.clear(); F.preco=""; F.cond="todos"; atualiza(); };
   document.getElementById("verRes").onclick=()=>{ fechaPainel(); document.getElementById("lista").scrollIntoView({behavior:"smooth", block:"start"}); };
   // destaques (fora do painel)
   const nP = conta("promo", t=>promo(t)&&!t.vendido), nN = conta("novo", t=>t.novo&&!t.vendido);
@@ -287,7 +288,7 @@ function filtros(){
 }
 function atualiza(){ filtros(); render(); }
 function fechaPainel(){ document.getElementById("painel").classList.remove("on"); document.getElementById("btnFiltros").setAttribute("aria-expanded", false); filtros(); }
-document.getElementById("btnFiltros").onclick = e => { const p=document.getElementById("painel"); const on=p.classList.toggle("on"); e.currentTarget.setAttribute("aria-expanded", on); filtros(); };
+document.getElementById("btnFiltros").onclick = e => { const p=document.getElementById("painel"); const on=p.classList.toggle("on"); if (on) ev("abrir_filtros", {}); e.currentTarget.setAttribute("aria-expanded", on); filtros(); };
 
 function cardHTML(t){ return `
     <div class="card ${t.vendido?'vendido':''}" data-id="${t.id}" role="button" tabindex="0">
@@ -317,16 +318,18 @@ function render(){
   const base = TENIS.filter(t => passa(t)).sort((a,b)=> (a.vendido-b.vendido) || (ordem=="relevancia" ? (b.relevancia||0)-(a.relevancia||0) : ordem=="recentes" ? b.id-a.id : ordem=="desconto" ? ((promo(b)?pct(b):0)-(promo(a)?pct(a):0)) || (b.relevancia||0)-(a.relevancia||0) : porPreco(a,b)));
   const bons = base.filter(t => !t.defeito), ruins = base.filter(t => t.defeito);
   const el = document.getElementById("lista");
-  if (!base.length) { el.innerHTML = '<p class="vazio">Nenhum tênis com esses filtros. Tente tirar algum.</p>'; return; }
+  if (!base.length) { ev("sem_resultado", { tamanhos: [...F.tam].join(","), marcas: [...F.marca].join(","), preco: F.preco, condicao: F.cond, promo: F.promo, exclusivo: F.raro, pra_jogar: F.jogo, novidades: F.novo }); el.innerHTML = '<p class="vazio">Nenhum tênis com esses filtros. Tente tirar algum.</p>'; return; }
   el.innerHTML = bons.map(cardHTML).join("") + (ruins.length ? `
     <div class="secao ${bons.length?'':'topo'}"><h2>Com defeito</h2><p>Tênis com algum problema (ex.: sola descolando), por isso o preço mais baixo. O defeito está descrito em cada um. Ótimos pra quem conserta ou quer um par pra usar sem dó.</p></div>
     ${ruins.map(cardHTML).join("")}` : "");
 }
 
-function abrir(id, empurrar = true){
+let _aberto = null;
+function abrir(id, empurrar = true, origem = "historico", posicao = null){
   const t = TENIS.find(x => String(x.id) === String(id)); if (!t) return;
   const est = estadoTxt(t);
-  ev("ver_tenis", evT(t));
+  ev("ver_tenis", { ...evT(t), origem, ...(posicao!=null?{posicao}:{}), ordem, com_desconto: !!promo(t), exclusivo: !!t.raro, pra_jogar: !!t.jogo, com_defeito: !!t.defeito, vendido: !!t.vendido });
+  _aberto = { t, ini: Date.now(), vistas: new Set([0]) };
   document.getElementById("sheet").innerHTML = `
     <button class="fechar" aria-label="Fechar">×</button>
     <div class="carrossel">
@@ -348,7 +351,7 @@ function abrir(id, empurrar = true){
     </div>
     <div class="rodape"><a class="zap ${t.vendido?'off':''}" data-dm="${t.id}" href="${linkZap(t)}" target="_blank" rel="noopener">${zap}${t.vendido?"Já foi vendido":"Tenho interesse · chamar na DM"}</a></div>`;
   const slides = document.querySelector(".slides"), dots = document.querySelectorAll(".dots i");
-  slides.addEventListener("scroll", () => { const i = Math.round(slides.scrollLeft / slides.clientWidth); dots.forEach((d,k)=>d.classList.toggle("on", k==i)); });
+  slides.addEventListener("scroll", () => { const i = Math.round(slides.scrollLeft / slides.clientWidth); dots.forEach((d,k)=>d.classList.toggle("on", k==i)); if (_aberto && !_aberto.vistas.has(i)) { _aberto.vistas.add(i); ev("ver_foto", { ...evT(t), foto: i+1, total_fotos: t.fotos.length }); } });
   document.querySelectorAll(".seta").forEach(b => b.onclick = () => slides.scrollBy({ left: (b.classList.contains("d") ? 1 : -1) * slides.clientWidth, behavior:"smooth" }));
   document.querySelector(".fechar").onclick = () => fechar();
   document.getElementById("modal").classList.add("on");
@@ -359,13 +362,14 @@ function abrir(id, empurrar = true){
 function fechar(voltar = true){
   if (!document.getElementById("modal").classList.contains("on")) return;
   document.getElementById("modal").classList.remove("on");
+  if (_aberto) { const { t, ini, vistas } = _aberto; ev("fechou_tenis", { ...evT(t), segundos: Math.round((Date.now()-ini)/1000), fotos_vistas: vistas.size, total_fotos: t.fotos.length }); _aberto = null; }
   document.body.classList.remove("travado");
   if (voltar && location.hash) history.back();
 }
 
-document.getElementById("lista").addEventListener("click", e => { if (e.target.closest(".zapmini")) return; const c = e.target.closest(".card"); if (c) abrir(c.dataset.id); });
-document.getElementById("lista").addEventListener("keydown", e => { const c = e.target.closest(".card"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrir(c.dataset.id); } });
-document.getElementById("ordem").onchange = e => { ordem = e.target.value; render(); };
+document.getElementById("lista").addEventListener("click", e => { if (e.target.closest(".zapmini")) return; const c = e.target.closest(".card"); if (c) abrir(c.dataset.id, true, "lista", [...document.querySelectorAll("#lista .card")].indexOf(c) + 1); });
+document.getElementById("lista").addEventListener("keydown", e => { const c = e.target.closest(".card"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrir(c.dataset.id, true, "lista"); } });
+document.getElementById("ordem").onchange = e => { ordem = e.target.value; ev("ordenar", { ordem }); render(); };
 document.getElementById("modal").addEventListener("click", e => { if (e.target.id === "modal") fechar(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
 window.addEventListener("popstate", () => { if (location.hash) abrir(location.hash.slice(1), false); else fechar(false); });
@@ -386,15 +390,18 @@ async function iniciaAnalytics(cfg){
 const evT = t => ({ tenis_id: String(t.id), tenis_nome: t.nome, tamanho: String(t.tamanho||""), preco: pf(t)||0 });
 document.addEventListener("click", e => {
   const a = e.target.closest("a[data-dm]"); if (a) { const t = TENIS.find(x => String(x.id) == a.dataset.dm); if (t) ev("clique_dm", { ...evT(t), origem: a.classList.contains("zapmini") ? "card" : "detalhe" }); return; }
-  const d = e.target.closest(".dchip"); if (d) ev("filtro_destaque", { filtro: d.id.replace(/^d/, "").toLowerCase() });
-  const ig = e.target.closest("a[href*='instagram.com']"); if (ig) ev("clique_instagram", {});
+  const d = e.target.closest(".dchip"); if (d && !d.classList.contains("on")) ev("filtro_destaque", { filtro: ({dPromo:"promocao",dRaro:"exclusivos",dJogo:"pra_jogar",dNovo:"novidades"})[d.id] || d.id });
+  const ig = e.target.closest("a[href*='instagram.com']"); if (ig) ev("clique_instagram", { local: ig.closest("footer") ? "rodape" : "topo" });
 });
+
+let _fim = false;
+addEventListener("scroll", () => { if (_fim || !TENIS.length || scrollY < 200) return; if (innerHeight + scrollY >= document.body.scrollHeight - 150) { _fim = true; ev("fim_da_lista", { tenis_na_lista: document.querySelectorAll("#lista .card").length }); } }, { passive: true });
 
 fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   TENIS = d.tenis.filter(t => !t.oculto); PADRAO = d.textoPadrao || "Tênis em ótimo estado, usado poucas vezes.";
   filtros(); render();
   if (d.analytics && d.analytics.apiKey && d.analytics.measurementId) iniciaAnalytics(d.analytics);
-  if (location.hash) abrir(location.hash.slice(1), false);
+  if (location.hash) abrir(location.hash.slice(1), false, "link_direto");
 });
 </script>
 </body>
