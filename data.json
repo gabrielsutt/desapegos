@@ -665,7 +665,7 @@
     "fotos/38-1.jpg"
    ],
    "vendido": false,
-   "descricao": "A sola está começando a descolar. Dá pra resolver com uma colagem num sapateiro.",
+   "descricao": "A sola está começando a descolar. Dá pra resolver com uma colagem num sapateiro. Por isso está com R$ 150 de desconto.",
    "otimoEstado": false,
    "caixa": false,
    "sobre": "Lançado no All-Star de 2020, o primeiro em Chicago desde 1988, ano do próprio AJ3. Couro vermelho granulado com o clássico elephant print do Black Cement, tudo nas cores da cidade de Michael Jordan. Um Jordan 3 diferente de tudo que já tinha saído. Cores oficiais: Fire Red/Cement Grey/Black.",
@@ -673,7 +673,8 @@
    "interesse": false,
    "relevancia": 8,
    "oculto": false,
-   "novo": true
+   "novo": true,
+   "precoPromo": 450
   },
   {
    "id": 39,
