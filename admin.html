@@ -148,7 +148,7 @@ function render(){
       return `<div class="linha ${t.vendido ? 'vendido' : ''} ${t.oculto ? 'oculto' : ''}" data-abrir="${t.id}">
         ${t.fotos[0] ? `<img src="${src(t.fotos[0])}" alt="" loading="lazy">` : `<div class="semfoto"></div>`}
         <div class="info"><b>${esc(t.nome)}</b><small>#${t.id}${det ? " · " + det : ""}${falta ? ` · <span class="falta">${falta}</span>` : ""}</small></div>
-        <div class="tags">${t.oculto ? "🙈" : ""}${t.vendido ? "✅" : ""}${t.interesse ? "🔥" : ""}${t.precoPromo ? "🏷️" : ""}${t.novo ? "✨" : ""}${t.defeito ? "⚠️" : ""}</div>
+        <div class="tags">${t.oculto ? "🙈" : ""}${t.vendido ? "✅" : ""}${t.interesse ? "🔥" : ""}${t.precoPromo ? "🏷️" : ""}${t.novo ? "🆕" : ""}${t.defeito ? "⚠️" : ""}</div>
         <span class="chev">›</span>
       </div>`;
     }
@@ -160,7 +160,7 @@ function render(){
         <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end">
           <label class="tog" style="color:#93c5fd"><input type="checkbox" data-k="oculto" ${t.oculto ? "checked" : ""} style="accent-color:#3b82f6"> 🙈 Oculto (não aparece no site)</label>
           <label class="tog"><input type="checkbox" data-k="vendido" ${t.vendido ? "checked" : ""}> Vendido (indisponível)</label>
-          <label class="tog" style="color:#93c5fd"><input type="checkbox" data-k="novo" ${t.novo ? "checked" : ""} style="accent-color:#3b82f6"> ✨ Recém-chegado (etiqueta no site)</label>
+          <label class="tog" style="color:#93c5fd"><input type="checkbox" data-k="novo" ${t.novo ? "checked" : ""} style="accent-color:#3b82f6"> 🆕 Novo (etiqueta NEW)</label>
           <label class="tog" style="color:#fdba74"><input type="checkbox" data-k="interesse" ${t.interesse ? "checked" : ""} style="accent-color:#f97316"> 🔥 Tem interessados</label>
         </div>
       </div>

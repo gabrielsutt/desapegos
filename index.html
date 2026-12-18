@@ -251,7 +251,7 @@ function filtros(){
   const nP = conta("promo", t=>promo(t)&&!t.vendido), nN = conta("novo", t=>t.novo&&!t.vendido);
   document.getElementById("destaques").innerHTML =
     (TENIS.some(t=>promo(t)&&!t.vendido)?`<button class="dchip promo ${F.promo?'on':''}" id="dPromo">🏷️ Em promoção <b>${nP}</b></button>`:"") +
-    (TENIS.some(t=>t.novo&&!t.vendido)?`<button class="dchip novo ${F.novo?'on':''}" id="dNovo">✨ Recém-chegados <b>${nN}</b></button>`:"");
+    (TENIS.some(t=>t.novo&&!t.vendido)?`<button class="dchip novo ${F.novo?'on':''}" id="dNovo">🆕 Novidades <b>${nN}</b></button>`:"");
   const dp=document.getElementById("dPromo"); if(dp) dp.onclick=()=>{ F.promo=!F.promo; atualiza(); };
   const dn=document.getElementById("dNovo"); if(dn) dn.onclick=()=>{ F.novo=!F.novo; atualiza(); };
   // filtros ativos (pílulas removíveis)
@@ -272,7 +272,7 @@ function cardHTML(t){ return `
         ${t.fotos.length>1?`<span class="nfotos">${t.fotos.length} fotos</span>`:""}
         ${t.interesse&&!t.vendido?`<span class="quente">🔥 Interessados</span>`:""}
         <div class="tagscapa">
-          ${t.novo&&!t.vendido?'<span class="novo">✨ RECÉM-CHEGADO</span>':""}
+          ${t.novo&&!t.vendido?'<span class="novo">NEW</span>':""}
           ${t.vendido?'<span class="selo">VENDIDO</span>':(t.defeito?'<span class="selo def">COM DEFEITO</span>':"")}
           ${promo(t)&&!t.vendido?`<span class="desc">🏷️ DESCONTO -${pct(t)}%</span>`:""}
         </div>
