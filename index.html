@@ -17,7 +17,7 @@
   .insta { display:inline-flex; align-items:center; gap:7px; margin-top:12px; padding:7px 13px 7px 10px; border:1px solid var(--line); border-radius:999px; color:var(--txt); text-decoration:none; font-size:14px; font-weight:600; }
   .insta svg { width:18px; height:18px; }
   header p { color:var(--mute); margin-top:10px; font-size:14px; line-height:1.45; max-width:460px; }
-  .barra { max-width:1100px; margin:0 auto; padding:14px 12px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .barra { max-width:1100px; margin:0 auto; padding:14px 12px 10px; display:flex; align-items:center; gap:8px; }
   .btn-filtros { font-family:inherit; }
   .btn-filtros .seta-f { transition:transform .2s; }
   .btn-filtros[aria-expanded=true] .seta-f { transform:rotate(180deg); }
@@ -40,9 +40,9 @@
   .pfoot button { flex:1; height:42px; border-radius:999px; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
   .pfoot .lp { background:transparent; border:1px solid var(--line); color:var(--txt); flex:0 0 auto; padding:0 18px; }
   .pfoot .ver { background:var(--txt); color:var(--bg); border:0; }
-  .destaques { max-width:1100px; margin:0 auto; padding:0 12px 10px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; }
+  .destaques { flex:1; min-width:0; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent); mask-image:linear-gradient(90deg,#000 85%,transparent); padding-right:14px; }
   .destaques::-webkit-scrollbar { display:none; }
-  .dchip { flex:none; height:34px; display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:0 13px; font:inherit; font-size:13px; font-weight:700; cursor:pointer; border:1px solid; }
+  .dchip { flex:none; height:38px; display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:0 12px; font:inherit; font-size:13px; font-weight:700; cursor:pointer; border:1px solid; }
   .dchip.promo { color:#4ade80; border-color:#22c55e66; background:#22c55e14; }
   .dchip.promo.on { background:#22c55e; color:#052e14; border-color:#22c55e; }
   .dchip.novo { color:#93c5fd; border-color:#3b82f666; background:#3b82f614; }
@@ -54,8 +54,19 @@
   .chip { flex:none; height:38px; display:inline-flex; align-items:center; border:1px solid var(--line); background:var(--card); color:var(--txt); padding:0 14px; border-radius:999px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
   .chip.on { background:var(--txt); color:var(--bg); border-color:var(--txt); }
 
-  .btn-filtros, .ordem-wrap { height:38px; display:inline-flex; align-items:center; gap:7px; background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:999px; padding:0 14px; font-size:14px; font-weight:600; cursor:pointer; }
+  .btn-filtros, .ordem-wrap { flex:none; height:38px; display:inline-flex; align-items:center; gap:7px; background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:999px; padding:0 14px; font-size:14px; font-weight:600; cursor:pointer; }
   .ordem-wrap { position:relative; }
+  @media (max-width:600px){
+    .barra { gap:6px; }
+    .destaques { gap:5px; -webkit-mask-image:none; mask-image:none; padding-right:0; }
+    .dchip { padding:0 10px; gap:4px; }
+    .dchip .dl { display:none; }
+    .btn-filtros { padding:0 12px; }
+    .btn-filtros .seta-f { display:none; }
+    .ordem-wrap { width:38px; padding:0; justify-content:center; }
+    .ordem-wrap .seta-f { display:none; }
+    .ordem-wrap select { position:absolute; inset:0; width:100%; height:100%; opacity:0; }
+  }
   .ordem-wrap svg, .btn-filtros svg { width:16px; height:16px; flex:none; }
   .ordem-wrap select { appearance:none; -webkit-appearance:none; background:transparent; border:0; color:inherit; font:inherit; font-weight:600; cursor:pointer; padding:0; outline:none; }
   .ordem-wrap select option { background:var(--card); color:var(--txt); }
@@ -145,12 +156,13 @@
     Filtros <span class="qtd" id="qtdFiltros"></span>
     <svg class="seta-f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
   </button>
+  <div class="destaques" id="destaques"></div>
   <label class="ordem-wrap">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/></svg>
   <select id="ordem" aria-label="Ordenar por">
-    <option value="relevancia">Mais relevantes</option>
-    <option value="recentes">Mais recentes</option>
-    <option value="desconto">Maiores descontos</option>
+    <option value="relevancia">Relevantes</option>
+    <option value="recentes">Recentes</option>
+    <option value="desconto">Descontos</option>
     <option value="menor">Menor preço</option>
     <option value="maior">Maior preço</option>
   </select>
@@ -158,7 +170,6 @@
   </label>
 </div>
 <div class="painel" id="painel"></div>
-<div class="destaques" id="destaques"></div>
 <div class="ativos" id="ativos"></div>
 <main id="lista"></main>
 <footer>Combinamos entrega ou envio pela DM do Instagram · <a href="https://instagram.com/gabrieloliveirashz" target="_blank" rel="noopener" style="color:var(--mute)">@gabrieloliveirashz</a></footer>
@@ -255,9 +266,9 @@ function filtros(){
   // destaques (fora do painel)
   const nP = conta("promo", t=>promo(t)&&!t.vendido), nN = conta("novo", t=>t.novo&&!t.vendido);
   document.getElementById("destaques").innerHTML =
-    (TENIS.some(t=>promo(t)&&!t.vendido)?`<button class="dchip promo ${F.promo?'on':''}" id="dPromo">🏷️ Em promoção <b>${nP}</b></button>`:"") +
-    (TENIS.some(t=>t.raro&&!t.vendido)?`<button class="dchip raro ${F.raro?'on':''}" id="dRaro">💎 Raros <b>${conta("raro", t=>t.raro&&!t.vendido)}</b></button>`:"") +
-    (TENIS.some(t=>t.novo&&!t.vendido)?`<button class="dchip novo ${F.novo?'on':''}" id="dNovo">🆕 Novidades <b>${nN}</b></button>`:"");
+    (TENIS.some(t=>promo(t)&&!t.vendido)?`<button class="dchip promo ${F.promo?'on':''}" id="dPromo" title="Em promoção">🏷️<span class="dl"> Promoção</span> <b>${nP}</b></button>`:"") +
+    (TENIS.some(t=>t.raro&&!t.vendido)?`<button class="dchip raro ${F.raro?'on':''}" id="dRaro" title="Raros">💎<span class="dl"> Raros</span> <b>${conta("raro", t=>t.raro&&!t.vendido)}</b></button>`:"") +
+    (TENIS.some(t=>t.novo&&!t.vendido)?`<button class="dchip novo ${F.novo?'on':''}" id="dNovo" title="Novidades">🆕<span class="dl"> Novidades</span> <b>${nN}</b></button>`:"");
   const dp=document.getElementById("dPromo"); if(dp) dp.onclick=()=>{ F.promo=!F.promo; atualiza(); };
   const dr=document.getElementById("dRaro"); if(dr) dr.onclick=()=>{ F.raro=!F.raro; atualiza(); };
   const dn=document.getElementById("dNovo"); if(dn) dn.onclick=()=>{ F.novo=!F.novo; atualiza(); };
