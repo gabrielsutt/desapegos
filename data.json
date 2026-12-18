@@ -939,7 +939,7 @@
    "caixa": false,
    "sobre": "O Jordan 13 foi inspirado na pantera negra, apelido do MJ, e o holograma no tornozelo imita o olho do felino. O \"Flint\" é a cor que ele usou no All-Star de 1997, voltando em 2020 com camurça cinza e mesh azul. Um dos 13 mais queridos. Cores oficiais: Navy/University Blue/Flint Grey.",
    "defeito": false,
-   "interesse": false,
+   "interesse": true,
    "relevancia": 8,
    "oculto": false,
    "novo": true,
