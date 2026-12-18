@@ -326,6 +326,7 @@ function render(){
 function abrir(id, empurrar = true){
   const t = TENIS.find(x => String(x.id) === String(id)); if (!t) return;
   const est = estadoTxt(t);
+  ev("ver_tenis", evT(t));
   document.getElementById("sheet").innerHTML = `
     <button class="fechar" aria-label="Fechar">×</button>
     <div class="carrossel">
@@ -369,9 +370,30 @@ document.getElementById("modal").addEventListener("click", e => { if (e.target.i
 document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
 window.addEventListener("popstate", () => { if (location.hash) abrir(location.hash.slice(1), false); else fechar(false); });
 
+// ===== Analytics (Firebase) =====
+let _an = null, _fila = [];
+function ev(nome, params){ if (_an) _an(nome, params); else _fila.push([nome, params]); }
+async function iniciaAnalytics(cfg){
+  try {
+    const V = "10.12.2";
+    const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    const { getAnalytics, logEvent } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-analytics.js`);
+    const a = getAnalytics(initializeApp(cfg));
+    _an = (n, p) => logEvent(a, n, p);
+    _fila.splice(0).forEach(([n, p]) => _an(n, p));
+  } catch (e) { console.warn("analytics", e); }
+}
+const evT = t => ({ tenis_id: String(t.id), tenis_nome: t.nome, tamanho: String(t.tamanho||""), preco: pf(t)||0 });
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-dm]"); if (a) { const t = TENIS.find(x => String(x.id) == a.dataset.dm); if (t) ev("clique_dm", { ...evT(t), origem: a.classList.contains("zapmini") ? "card" : "detalhe" }); return; }
+  const d = e.target.closest(".dchip"); if (d) ev("filtro_destaque", { filtro: d.id.replace(/^d/, "").toLowerCase() });
+  const ig = e.target.closest("a[href*='instagram.com']"); if (ig) ev("clique_instagram", {});
+});
+
 fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   TENIS = d.tenis.filter(t => !t.oculto); PADRAO = d.textoPadrao || "Tênis em ótimo estado, usado poucas vezes.";
   filtros(); render();
+  if (d.analytics && d.analytics.apiKey && d.analytics.measurementId) iniciaAnalytics(d.analytics);
   if (location.hash) abrir(location.hash.slice(1), false);
 });
 </script>

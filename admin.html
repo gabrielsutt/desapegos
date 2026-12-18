@@ -73,6 +73,9 @@
     <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap">
       <button class="btn" id="todosOn">Marcar em todos</button><button class="btn" id="todosOff">Desmarcar em todos</button>
     </div>
+    <div style="margin-top:14px"><label>📊 Firebase Analytics: cole aqui o bloco <b>firebaseConfig</b> do console do Firebase</label>
+      <textarea id="fbcfg" rows="5" style="width:100%;font-family:monospace;font-size:12px" placeholder="const firebaseConfig = { apiKey: ..., measurementId: 'G-...' };"></textarea>
+      <div id="fbstatus" style="font-size:12px;margin-top:4px;color:var(--mute)"></div></div>
   </details>
   <div style="display:flex; gap:8px;">
     <button class="btn acc" id="novo">+ Novo tênis</button>
@@ -123,6 +126,7 @@ async function carregar(){
     delete dados.whatsapp;
     dados.textoPadrao = dados.textoPadrao || "Tênis em ótimo estado, usado poucas vezes.";
     $("padrao").value = dados.textoPadrao;
+    mostraFb();
     render();
   } catch(e){
     $("setup").classList.remove("hide");
@@ -250,6 +254,21 @@ $("novo").onclick = () => {
 };
 $("busca").oninput = render;
 $("filtrosAdm").onclick = e => { const b = e.target.closest("button"); if (!b) return; filtroAdm = b.dataset.f; render(); };
+function mostraFb(){
+  const a = dados.analytics;
+  $("fbstatus").innerHTML = a && a.measurementId ? `✅ Ativo: projeto <b>${esc(a.projectId||"")}</b> · ${esc(a.measurementId)}. Para remover, apague o texto e salve.` : "Desativado.";
+  if (a && !$("fbcfg").value) $("fbcfg").value = JSON.stringify(a, null, 1);
+}
+$("fbcfg").onchange = e => {
+  const txt = e.target.value.trim();
+  if (!txt) { delete dados.analytics; marcar(); mostraFb(); return; }
+  const o = {};
+  for (const k of ["apiKey","authDomain","projectId","storageBucket","messagingSenderId","appId","measurementId"]) {
+    const m = txt.match(new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`)); if (m) o[k] = m[1];
+  }
+  if (!o.apiKey || !o.appId || !o.measurementId) { $("fbstatus").innerHTML = "⚠️ Não achei apiKey, appId e measurementId (G-...) nesse texto. Confere se o Analytics está ativado no projeto."; return; }
+  dados.analytics = o; marcar(); mostraFb();
+};
 $("padrao").onchange = e => { dados.textoPadrao = e.target.value.trim(); marcar(); render(); };
 $("todosOn").onclick = () => { dados.tenis.forEach(t => t.otimoEstado = true); marcar(); render(); };
 $("todosOff").onclick = () => { dados.tenis.forEach(t => t.otimoEstado = false); marcar(); render(); };
