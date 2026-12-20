@@ -1015,7 +1015,7 @@
    "fotos": [
     "fotos/56-1.jpg"
    ],
-   "vendido": false,
+   "vendido": true,
    "descricao": "",
    "otimoEstado": true,
    "caixa": false,
