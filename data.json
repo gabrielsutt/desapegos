@@ -1051,7 +1051,7 @@
    "id": 58,
    "nome": "Nike Ja 2 \"Tree Top\" (Christmas)",
    "tamanho": "44",
-   "preco": 650,
+   "preco": 1000,
    "fotos": [
     "fotos/58-1.jpg"
    ],
@@ -1065,7 +1065,8 @@
    "relevancia": 6,
    "oculto": false,
    "novo": true,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": 900
   },
   {
    "id": 59,
