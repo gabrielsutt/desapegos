@@ -649,7 +649,7 @@
    "interesse": false,
    "relevancia": 6,
    "oculto": false,
-   "novo": true
+   "novo": false
   },
   {
    "id": 37,
@@ -668,7 +668,7 @@
    "interesse": false,
    "relevancia": 5,
    "oculto": false,
-   "novo": true,
+   "novo": false,
    "precoPromo": 550
   },
   {
@@ -688,7 +688,7 @@
    "interesse": false,
    "relevancia": 8,
    "oculto": false,
-   "novo": true,
+   "novo": false,
    "precoPromo": 450
   },
   {
@@ -708,7 +708,7 @@
    "interesse": false,
    "relevancia": 7,
    "oculto": false,
-   "novo": true,
+   "novo": false,
    "raro": true,
    "jogo": true
   },
@@ -729,7 +729,7 @@
    "interesse": false,
    "relevancia": 6,
    "oculto": false,
-   "novo": true
+   "novo": false
   },
   {
    "id": 41,
@@ -748,7 +748,7 @@
    "interesse": false,
    "relevancia": 7,
    "oculto": false,
-   "novo": true
+   "novo": false
   },
   {
    "id": 42,
@@ -767,7 +767,7 @@
    "interesse": false,
    "relevancia": 5,
    "oculto": false,
-   "novo": true
+   "novo": false
   },
   {
    "id": 43,
@@ -786,7 +786,7 @@
    "interesse": false,
    "relevancia": 7,
    "oculto": false,
-   "novo": true
+   "novo": false
   },
   {
    "id": 44,
@@ -805,7 +805,7 @@
    "interesse": false,
    "relevancia": 4,
    "oculto": false,
-   "novo": true
+   "novo": false
   },
   {
    "id": 45,
@@ -824,7 +824,7 @@
    "interesse": false,
    "relevancia": 5,
    "oculto": false,
-   "novo": true
+   "novo": false
   },
   {
    "id": 46,
@@ -843,7 +843,7 @@
    "interesse": false,
    "relevancia": 5,
    "oculto": false,
-   "novo": true,
+   "novo": false,
    "jogo": true
   },
   {
@@ -863,7 +863,7 @@
    "interesse": false,
    "relevancia": 7,
    "oculto": false,
-   "novo": true,
+   "novo": false,
    "jogo": true
   },
   {
@@ -883,7 +883,7 @@
    "interesse": false,
    "relevancia": 3,
    "oculto": false,
-   "novo": true,
+   "novo": false,
    "precoPromo": 380
   },
   {
@@ -903,7 +903,7 @@
    "interesse": false,
    "relevancia": 6,
    "oculto": false,
-   "novo": true
+   "novo": false
   },
   {
    "id": 51,
@@ -922,7 +922,7 @@
    "interesse": false,
    "relevancia": 7,
    "oculto": false,
-   "novo": true,
+   "novo": false,
    "jogo": true
   },
   {
@@ -942,7 +942,7 @@
    "interesse": true,
    "relevancia": 8,
    "oculto": false,
-   "novo": true,
+   "novo": false,
    "jogo": true
   },
   {
@@ -962,7 +962,7 @@
    "interesse": false,
    "relevancia": 8,
    "oculto": false,
-   "novo": true,
+   "novo": false,
    "jogo": true
   },
   {
@@ -982,7 +982,7 @@
    "interesse": false,
    "relevancia": 9,
    "oculto": false,
-   "novo": true,
+   "novo": false,
    "precoPromo": 850,
    "jogo": true
   },
@@ -1003,7 +1003,7 @@
    "interesse": false,
    "relevancia": 8,
    "oculto": false,
-   "novo": true,
+   "novo": false,
    "precoPromo": 600,
    "jogo": true
   },
@@ -1024,7 +1024,7 @@
    "interesse": true,
    "relevancia": 6,
    "oculto": false,
-   "novo": true
+   "novo": false
   },
   {
    "id": 57,
@@ -1044,7 +1044,7 @@
    "relevancia": 6,
    "oculto": false,
    "precoPromo": 800,
-   "novo": true,
+   "novo": false,
    "jogo": true
   },
   {
@@ -1064,7 +1064,7 @@
    "interesse": false,
    "relevancia": 6,
    "oculto": false,
-   "novo": true,
+   "novo": false,
    "jogo": true,
    "precoPromo": 900
   },
@@ -1086,7 +1086,7 @@
    "relevancia": 6,
    "oculto": false,
    "precoPromo": 900,
-   "novo": true,
+   "novo": false,
    "raro": true,
    "jogo": true
   },
@@ -1107,7 +1107,7 @@
    "interesse": false,
    "relevancia": 6,
    "oculto": false,
-   "novo": true,
+   "novo": false,
    "jogo": true
   },
   {
@@ -1127,7 +1127,7 @@
    "interesse": false,
    "relevancia": 5,
    "oculto": false,
-   "novo": true,
+   "novo": false,
    "jogo": true
   },
   {
@@ -1148,7 +1148,7 @@
    "relevancia": 6,
    "oculto": false,
    "precoPromo": 900,
-   "novo": true,
+   "novo": false,
    "jogo": true
   }
  ],
