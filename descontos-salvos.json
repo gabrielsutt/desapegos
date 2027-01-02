@@ -27,7 +27,8 @@
    "nome": "Nike LeBron 21 multicolor",
    "preco": 900,
    "precoPromo": 750,
-   "vendido": false
+   "vendido": false,
+   "descricaoComDesconto": "Tem um pequeno pequeno rasgo na lateral, mas fora isso está em ótimo estado: foi usado só 3 vezes. Por causa do rasgo, está com R$ 150 de desconto."
   },
   {
    "id": 11,
@@ -104,7 +105,8 @@
    "nome": "Air Jordan 3 Retro SE \"Red Cement\" (Unite)",
    "preco": 600,
    "precoPromo": 450,
-   "vendido": false
+   "vendido": false,
+   "descricaoComDesconto": "A sola está começando a descolar. Dá pra resolver com uma colagem num sapateiro. Por isso está com R$ 150 de desconto."
   },
   {
    "id": 49,
