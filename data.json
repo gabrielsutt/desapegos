@@ -16,7 +16,8 @@
    "defeito": true,
    "interesse": false,
    "relevancia": 2,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 2,
@@ -34,7 +35,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 6,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 3,
@@ -52,7 +54,7 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 7,
-   "precoPromo": 850,
+   "precoPromo": null,
    "raro": true,
    "jogo": true
   },
@@ -72,7 +74,7 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 7,
-   "precoPromo": 900,
+   "precoPromo": null,
    "raro": true,
    "jogo": true
   },
@@ -92,7 +94,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 4,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 6,
@@ -110,7 +113,7 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 3,
-   "precoPromo": 350
+   "precoPromo": null
   },
   {
    "id": 7,
@@ -128,7 +131,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 5,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 8,
@@ -146,7 +150,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 6,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 9,
@@ -164,7 +169,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 5,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 10,
@@ -182,7 +188,7 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 5,
-   "precoPromo": 750,
+   "precoPromo": null,
    "jogo": true
   },
   {
@@ -201,7 +207,7 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 7,
-   "precoPromo": 900,
+   "precoPromo": null,
    "raro": true,
    "jogo": true
   },
@@ -221,7 +227,7 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 7,
-   "precoPromo": 1100,
+   "precoPromo": null,
    "raro": true,
    "jogo": true
   },
@@ -241,7 +247,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 4,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 14,
@@ -258,7 +265,8 @@
    "sobre": "Esse Air Max 90 homenageia quem faz Xangai funcionar: os entregadores. Faz parte do \"City Pack\" de 2020, e cada pé tem uma cor, azul de um lado e amarelo do outro, lembrando os dois maiores apps de entrega da cidade. No bico, no lugar do \"Air\", vem uma avaliação de 5 estrelas. Atrás da língua tem \"SHANGHAI\" bordado, e a palmilha traz desenhos de scooter.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 7
+   "relevancia": 7,
+   "precoPromo": null
   },
   {
    "id": 15,
@@ -277,7 +285,8 @@
    "interesse": false,
    "relevancia": 8,
    "raro": true,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 16,
@@ -294,7 +303,8 @@
    "sobre": "Feitiçaria em forma de Dunk. Lançado em outubro de 2025, o \"Wizard\" tem couro preto e roxo profundo, como o manto de um feiticeiro, e o swoosh turquesa marmorizado parece a fumaça saindo de um caldeirão. A sola translúcida completa o clima mágico.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 7
+   "relevancia": 7,
+   "precoPromo": null
   },
   {
    "id": 17,
@@ -312,7 +322,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 6,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 18,
@@ -329,7 +340,8 @@
    "sobre": "Clássico de 1985. Quando a Nike lançou o Dunk, a campanha \"Be True to Your School\" vestiu os maiores times universitários dos EUA com as próprias cores. O laranja e branco é da Universidade de Syracuse e virou um dos Dunks mais icônicos de todos os tempos.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 7
+   "relevancia": 7,
+   "precoPromo": null
   },
   {
    "id": 19,
@@ -346,7 +358,8 @@
    "sobre": "As cores que fizeram história. Preto e vermelho, as cores do Chicago Bulls, foram as do primeiro Jordan 1 em 1985. Conta a lenda que a NBA proibiu o tênis por fugir do padrão de uniforme, e a Nike transformou a \"proibição\" em uma das campanhas mais famosas do esporte. Essa é a versão Mid do clássico \"Bred\" (black + red).",
    "defeito": false,
    "interesse": false,
-   "relevancia": 6
+   "relevancia": 6,
+   "precoPromo": null
   },
   {
    "id": 20,
@@ -364,7 +377,7 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 8,
-   "precoPromo": 650
+   "precoPromo": null
   },
   {
    "id": 21,
@@ -382,7 +395,7 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 8,
-   "precoPromo": 800,
+   "precoPromo": null,
    "raro": true
   },
   {
@@ -401,7 +414,7 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 6,
-   "precoPromo": 750,
+   "precoPromo": null,
    "jogo": true
   },
   {
@@ -419,7 +432,8 @@
    "sobre": "Volta aos anos 80. A linha Dunk High 1985 recria o formato original do Dunk, e essa versão ganhou o efeito acid wash, o mesmo das calças jeans lavadas da época. Vermelho manchado com marrom e sola amarela, bem vintage.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 7
+   "relevancia": 7,
+   "precoPromo": null
   },
   {
    "id": 24,
@@ -436,7 +450,8 @@
    "sobre": "Jordan 1 Mid na combinação verde Pine Green, preto e branco. Uma das colorways mais queridas fora do vermelho e preto, com o logo Wings em vermelho fazendo contraste.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 5
+   "relevancia": 5,
+   "precoPromo": null
   },
   {
    "id": 25,
@@ -453,7 +468,8 @@
    "sobre": "Jordan 1 High OG \"Stage Haze\". O couro preto craquelado contrasta com o branco, e o calcanhar em camurça cinza lembra a névoa dos palcos que dá nome ao tênis. Combina com tudo.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 8
+   "relevancia": 8,
+   "precoPromo": null
   },
   {
    "id": 26,
@@ -470,7 +486,8 @@
    "sobre": "Da coleção \"Animal Pack\" de 2021, inspirada nos bichos da savana. O couro creme recebe camurça felpuda com pintinhas sutis de guepardo (cheetah) e o swoosh marrom escuro. Discreto de longe e cheio de detalhe de perto.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 5
+   "relevancia": 5,
+   "precoPromo": null
   },
   {
    "id": 27,
@@ -487,7 +504,8 @@
    "sobre": "Mais um clássico do \"Be True to Your School\" de 1985: o azul marinho e o amarelo da Universidade de Michigan. Um dos Dunks mais reconhecidos do mundo, sempre com procura.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 7
+   "relevancia": 7,
+   "precoPromo": null
   },
   {
    "id": 28,
@@ -505,7 +523,7 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 8,
-   "precoPromo": 550
+   "precoPromo": null
   },
   {
    "id": 29,
@@ -523,7 +541,7 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 9,
-   "precoPromo": 600,
+   "precoPromo": null,
    "raro": true
   },
   {
@@ -542,7 +560,7 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 10,
-   "precoPromo": 1200,
+   "precoPromo": null,
    "raro": true
   },
   {
@@ -561,7 +579,8 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 6,
-   "raro": true
+   "raro": true,
+   "precoPromo": null
   },
   {
    "id": 32,
@@ -578,7 +597,8 @@
    "sobre": "Homenagem à Rucker Park, a quadra de rua mais famosa do mundo, no Harlem, em Nova York, onde lendas do streetball e da NBA já jogaram. Couro branco com costuras e solado laranja, e no calcanhar vem bordado o \"10039\", o CEP da quadra. Lançado em 2020.",
    "defeito": false,
    "interesse": true,
-   "relevancia": 6
+   "relevancia": 6,
+   "precoPromo": null
   },
   {
    "id": 33,
@@ -596,7 +616,7 @@
    "defeito": false,
    "interesse": false,
    "relevancia": 8,
-   "precoPromo": 600
+   "precoPromo": null
   },
   {
    "id": 34,
@@ -613,7 +633,8 @@
    "sobre": "Jordan 1 Low em couro branco com o vermelho \"Gym Red\", a cor do Chicago Bulls. Simples, clássico e fácil de combinar.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 5
+   "relevancia": 5,
+   "precoPromo": null
   },
   {
    "id": 35,
@@ -630,7 +651,8 @@
    "sobre": "Em 2018 o Paris Saint-Germain virou o primeiro time de futebol a ter parceria com a Jordan Brand, e esse é um dos frutos. Couro preto, detalhes em vermelho e a etiqueta \"Paris\" que entrega a origem. Pra quem curte basquete e futebol.",
    "defeito": false,
    "interesse": false,
-   "relevancia": 6
+   "relevancia": 6,
+   "precoPromo": null
   },
   {
    "id": 36,
@@ -649,7 +671,8 @@
    "interesse": false,
    "relevancia": 6,
    "oculto": false,
-   "novo": false
+   "novo": false,
+   "precoPromo": null
   },
   {
    "id": 37,
@@ -669,7 +692,7 @@
    "relevancia": 5,
    "oculto": false,
    "novo": false,
-   "precoPromo": 550
+   "precoPromo": null
   },
   {
    "id": 38,
@@ -689,7 +712,7 @@
    "relevancia": 8,
    "oculto": false,
    "novo": false,
-   "precoPromo": 450
+   "precoPromo": null
   },
   {
    "id": 39,
@@ -710,7 +733,8 @@
    "oculto": false,
    "novo": false,
    "raro": true,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 40,
@@ -729,7 +753,8 @@
    "interesse": false,
    "relevancia": 6,
    "oculto": false,
-   "novo": false
+   "novo": false,
+   "precoPromo": null
   },
   {
    "id": 41,
@@ -748,7 +773,8 @@
    "interesse": false,
    "relevancia": 7,
    "oculto": false,
-   "novo": false
+   "novo": false,
+   "precoPromo": null
   },
   {
    "id": 42,
@@ -767,7 +793,8 @@
    "interesse": false,
    "relevancia": 5,
    "oculto": false,
-   "novo": false
+   "novo": false,
+   "precoPromo": null
   },
   {
    "id": 43,
@@ -786,7 +813,8 @@
    "interesse": false,
    "relevancia": 7,
    "oculto": false,
-   "novo": false
+   "novo": false,
+   "precoPromo": null
   },
   {
    "id": 44,
@@ -805,7 +833,8 @@
    "interesse": false,
    "relevancia": 4,
    "oculto": false,
-   "novo": false
+   "novo": false,
+   "precoPromo": null
   },
   {
    "id": 45,
@@ -824,7 +853,8 @@
    "interesse": false,
    "relevancia": 5,
    "oculto": false,
-   "novo": false
+   "novo": false,
+   "precoPromo": null
   },
   {
    "id": 46,
@@ -844,7 +874,8 @@
    "relevancia": 5,
    "oculto": false,
    "novo": false,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 47,
@@ -864,7 +895,8 @@
    "relevancia": 7,
    "oculto": false,
    "novo": false,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 49,
@@ -884,7 +916,7 @@
    "relevancia": 3,
    "oculto": false,
    "novo": false,
-   "precoPromo": 380
+   "precoPromo": null
   },
   {
    "id": 50,
@@ -903,7 +935,8 @@
    "interesse": false,
    "relevancia": 6,
    "oculto": false,
-   "novo": false
+   "novo": false,
+   "precoPromo": null
   },
   {
    "id": 51,
@@ -923,7 +956,8 @@
    "relevancia": 7,
    "oculto": false,
    "novo": false,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 52,
@@ -943,7 +977,8 @@
    "relevancia": 8,
    "oculto": false,
    "novo": false,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 53,
@@ -963,7 +998,8 @@
    "relevancia": 8,
    "oculto": false,
    "novo": false,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 54,
@@ -983,7 +1019,7 @@
    "relevancia": 9,
    "oculto": false,
    "novo": false,
-   "precoPromo": 850,
+   "precoPromo": null,
    "jogo": true
   },
   {
@@ -1004,7 +1040,7 @@
    "relevancia": 8,
    "oculto": false,
    "novo": false,
-   "precoPromo": 600,
+   "precoPromo": null,
    "jogo": true
   },
   {
@@ -1024,7 +1060,8 @@
    "interesse": true,
    "relevancia": 6,
    "oculto": false,
-   "novo": false
+   "novo": false,
+   "precoPromo": null
   },
   {
    "id": 57,
@@ -1043,7 +1080,7 @@
    "interesse": false,
    "relevancia": 6,
    "oculto": false,
-   "precoPromo": 800,
+   "precoPromo": null,
    "novo": false,
    "jogo": true
   },
@@ -1066,7 +1103,7 @@
    "oculto": false,
    "novo": false,
    "jogo": true,
-   "precoPromo": 900
+   "precoPromo": null
   },
   {
    "id": 59,
@@ -1085,7 +1122,7 @@
    "interesse": false,
    "relevancia": 6,
    "oculto": false,
-   "precoPromo": 900,
+   "precoPromo": null,
    "novo": false,
    "raro": true,
    "jogo": true
@@ -1108,7 +1145,8 @@
    "relevancia": 6,
    "oculto": false,
    "novo": false,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 61,
@@ -1128,7 +1166,8 @@
    "relevancia": 5,
    "oculto": false,
    "novo": false,
-   "jogo": true
+   "jogo": true,
+   "precoPromo": null
   },
   {
    "id": 62,
@@ -1147,7 +1186,7 @@
    "interesse": false,
    "relevancia": 6,
    "oculto": false,
-   "precoPromo": 900,
+   "precoPromo": null,
    "novo": false,
    "jogo": true
   }

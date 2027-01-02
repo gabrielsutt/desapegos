@@ -1,0 +1,159 @@
+{
+ "salvoEm": "2027-01-02",
+ "descontos": [
+  {
+   "id": 3,
+   "nome": "Puma MB.03 LaFrancé FOREVER.RARE",
+   "preco": 900,
+   "precoPromo": 850,
+   "vendido": false
+  },
+  {
+   "id": 4,
+   "nome": "adidas AE 1 Low \"3SSB\"",
+   "preco": 1000,
+   "precoPromo": 900,
+   "vendido": false
+  },
+  {
+   "id": 6,
+   "nome": "adidas ADI2000",
+   "preco": 400,
+   "precoPromo": 350,
+   "vendido": false
+  },
+  {
+   "id": 10,
+   "nome": "Nike LeBron 21 multicolor",
+   "preco": 900,
+   "precoPromo": 750,
+   "vendido": false
+  },
+  {
+   "id": 11,
+   "nome": "Adidas AE 1 Low \"Nick's Gift\"",
+   "preco": 1000,
+   "precoPromo": 900,
+   "vendido": false
+  },
+  {
+   "id": 12,
+   "nome": "BAPE x Adidas Dame 9 \"Black Scarlet”",
+   "preco": 1200,
+   "precoPromo": 1100,
+   "vendido": false
+  },
+  {
+   "id": 20,
+   "nome": "Air Jordan 1 Retro High OG \"Dark Marina Blue\"",
+   "preco": 900,
+   "precoPromo": 650,
+   "vendido": false
+  },
+  {
+   "id": 21,
+   "nome": "Air Jordan 1 High OG CO.JP \"Neutral Grey\"",
+   "preco": 1000,
+   "precoPromo": 800,
+   "vendido": false
+  },
+  {
+   "id": 22,
+   "nome": "Nike LeBron 20 \"South Beast\"",
+   "preco": 800,
+   "precoPromo": 750,
+   "vendido": false
+  },
+  {
+   "id": 28,
+   "nome": "Nike SB Dunk Low \"ACG Celadon\"",
+   "preco": 600,
+   "precoPromo": 550,
+   "vendido": false
+  },
+  {
+   "id": 29,
+   "nome": "Polaroid x Nike SB Dunk Low",
+   "preco": 700,
+   "precoPromo": 600,
+   "vendido": false
+  },
+  {
+   "id": 30,
+   "nome": "Concepts x Nike SB Dunk Low \"Orange Lobster\"",
+   "preco": 1450,
+   "precoPromo": 1200,
+   "vendido": false
+  },
+  {
+   "id": 33,
+   "nome": "Nike Dunk Low \"Siempre Familia\"",
+   "preco": 650,
+   "precoPromo": 600,
+   "vendido": false
+  },
+  {
+   "id": 37,
+   "nome": "adidas Crazy IIInfinity \"Chalk\"",
+   "preco": 700,
+   "precoPromo": 550,
+   "vendido": false
+  },
+  {
+   "id": 38,
+   "nome": "Air Jordan 3 Retro SE \"Red Cement\" (Unite)",
+   "preco": 600,
+   "precoPromo": 450,
+   "vendido": false
+  },
+  {
+   "id": 49,
+   "nome": "adidas Ozelia \"Off White\"",
+   "preco": 400,
+   "precoPromo": 380,
+   "vendido": false
+  },
+  {
+   "id": 54,
+   "nome": "Air Jordan 11 Retro \"Gratitude\" (DMP)",
+   "preco": 1000,
+   "precoPromo": 850,
+   "vendido": false
+  },
+  {
+   "id": 55,
+   "nome": "Air Jordan 11 Retro Low \"72-10\"",
+   "preco": 800,
+   "precoPromo": 600,
+   "vendido": false
+  },
+  {
+   "id": 57,
+   "nome": "Nike Book 1 \"Forrest Gump\"",
+   "preco": 1000,
+   "precoPromo": 800,
+   "vendido": false
+  },
+  {
+   "id": 58,
+   "nome": "Nike Ja 2 \"Tree Top\" (Christmas)",
+   "preco": 1000,
+   "precoPromo": 900,
+   "vendido": false
+  },
+  {
+   "id": 59,
+   "nome": "Nike Ja 1 \"Year of the Dragon\" (Chinese New Year)",
+   "preco": 1000,
+   "precoPromo": 900,
+   "vendido": false
+  },
+  {
+   "id": 62,
+   "nome": "Nike KD 18 \"Slim Reaper\"",
+   "preco": 1000,
+   "precoPromo": 900,
+   "vendido": false
+  }
+ ]
+}
